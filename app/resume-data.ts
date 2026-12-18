@@ -127,7 +127,7 @@ export const resumeData: Record<ResumeLocale, ResumeData> = {
         role: "产品与开发",
         period: "2026.06 — 至今",
         highlights: [
-          "参与小程序需求分析、产品设计、开发协同与测试，梳理从文件上传、系统处理到连接 3D 打印机的服务流程。",
+          "参与微信小程序的需求分析和产品设计，协调开发与测试，梳理自有 STL 模型审核报价和社区模型直接下单两条流程。",
         ],
       },
       {
@@ -229,7 +229,7 @@ export const resumeData: Record<ResumeLocale, ResumeData> = {
         role: "Product & Development",
         period: "Jun 2026 — Present",
         highlights: [
-          "Map the upload-to-printer workflow, coordinate development, and test the mini program.",
+          "Help design and test a WeChat mini program for campus 3D printing. Coordinate development for custom STL uploads and direct orders from the model library.",
         ],
       },
       {

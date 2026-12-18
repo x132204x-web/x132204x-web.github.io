@@ -97,7 +97,7 @@ export function Snapshots({ locale }: { locale: Locale }) {
 
 export function HomeLanguageLink({ locale }: { locale: Locale }) {
   const hash = useSyncExternalStore(subscribeHash, () => window.location.hash, () => "");
-  const allowed = ["top", "about", "experience", "internship", "xinjiang", "volunteering", "lab", "projects", "collaboration", "exploration", "process", "notebook", "travel", "reading", "writing", "updates", "contact"];
+  const allowed = ["top", "about", "experience", "internship", "xinjiang", "volunteering", "lab", "projects", "campus-3d-printing", "collaboration", "exploration", "process", "notebook", "travel", "reading", "writing", "updates", "contact"];
   const safeHash = allowed.includes(hash.slice(1)) ? hash : "";
   useEffect(() => {
     const openPersonalNotes = () => {

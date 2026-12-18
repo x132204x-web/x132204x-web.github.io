@@ -131,15 +131,45 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
               );
             })}
           </div>
-          {printing && <article className="pf-printing">
-            <h3>{printing.organization}</h3>
-            <div>
-              <p>{zh
-                ? "从上传文件到打印出实物，中间要经过哪些步骤？我参与小程序的产品设计，协调开发和测试，梳理文件处理和连接打印机的流程。"
-                : "How does a student get a model from a laptop to a campus printer? I help design the mini program, coordinate development, and test the steps from upload to printing."}</p>
-              <p>{zh ? "我学到，测试不能停在「上传成功」这一步，还得看打印机能不能接到任务。" : "The key distinction for me was between a file reaching the server and a job reaching the printer."}</p>
-            </div>
-          </article>}
+          {printing && (
+            <article className="pf-printing" id="campus-3d-printing" aria-labelledby="printing-title">
+              <div>
+                <h3 id="printing-title">{printing.organization}</h3>
+                <p className="printing-role">{zh ? "团队项目 · 微信小程序" : "Team project · WeChat mini program"}</p>
+                <p>{zh
+                  ? "有的同学自己建好了模型，有的只是想印个喜欢的小挂件。我参与了小程序的需求梳理和产品设计，也负责协调开发、测试下单流程。"
+                  : "Some students design their own models. Others just want to print a keychain they like. I helped define what each group needed, worked on the mini program’s design, coordinated development and tested both ordering paths."}</p>
+                <h4>{zh ? "上传自己的模型" : "Bring your own model"}</h4>
+                <p>{zh
+                  ? "从微信聊天中导入 STL 文件，旋转预览模型。调整尺寸、材料或填充率，预估费用和打印时间会跟着变。管理员审核并确认报价后，就能下单。"
+                  : "Students import an STL file from WeChat and rotate the model to inspect it. Changing the size, material or infill updates the cost and time estimates. An operator reviews the file and confirms the price before checkout."}</p>
+                <h4>{zh ? "从模型社区挑一件" : "Choose a community design"}</h4>
+                <p>{zh
+                  ? "社区里已审核的模型有固定单价，选好颜色就能下单。学生可以选择校内自提或配送，线下付款，之后在小程序里查看进度。"
+                  : "Pre-approved designs have fixed prices. Students can pick a color, choose campus pickup or delivery, pay offline and track the order in WeChat."}</p>
+                <p className="printing-lesson">{zh
+                  ? "测试时我发现，「预估多少钱」和「现在能不能下单」是两个问题，界面要把它们分开讲清楚。"
+                  : "One thing I learned from testing was how easily a price estimate can look like a final quote. Students need to know when they can place the order."}</p>
+              </div>
+              <figure className="printing-previews">
+                <div>
+                  <a href="/printing-home.png" target="_blank" rel="noopener noreferrer">
+                    <img src="/printing-home.png" alt={zh ? "从微信选择 STL 模型文件" : "STL file picker in WeChat"} width="750" height="1580" loading="lazy" />
+                    <span>{zh ? "上传模型" : "Upload an STL"} ↗</span>
+                  </a>
+                  <a href="/printing-community.png" target="_blank" rel="noopener noreferrer">
+                    <img src="/printing-community.png" alt={zh ? "模型社区里的挂件、单价和预计打印时间" : "Keychains with prices and print times in the community library"} width="750" height="1580" loading="lazy" />
+                    <span>{zh ? "模型社区" : "Model library"} ↗</span>
+                  </a>
+                </div>
+                <figcaption>
+                  {zh ? "小程序界面预览。挂件模型来自 " : "Interface previews. Keychains by "}
+                  <a href="https://github.com/Obijuan/freecad-key-chain-library">Obijuan {zh ? "及贡献者" : "& contributors"}</a>
+                  {" · "}<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+                </figcaption>
+              </figure>
+            </article>
+          )}
           <div className="pf-experiments">
             <h3>{zh ? "小实验" : "Experiments"}</h3>
             <div>{experiments[locale].map(item => (
@@ -180,10 +210,30 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
 
         <section className="pb-notes pb-wrap" id="notebook" aria-labelledby="pb-notes-title">
           <div className="pb-section-head"><h2 id="pb-notes-title">{zh ? "随手记" : "Notes"}</h2></div>
-          <div id="writing">{articles.slice(0, 3).map(article => <a className="pf-note-row" href={`${base}articles/${article.slug}/`} key={article.slug}><time dateTime={article.date.replace(".", "-")}>{article.date}</time><h3>{article.title}</h3><span aria-hidden="true">↗</span></a>)}
-            <details className="pb-personal pf-more-notes"><summary>{zh ? "更多文字" : "More writing"}<span aria-hidden="true">＋</span></summary>{articles.slice(3).map(article => <a className="pf-note-row" href={`${base}articles/${article.slug}/`} key={article.slug}><time dateTime={article.date.replace(".", "-")}>{article.date}</time><h3>{article.title}</h3><span aria-hidden="true">↗</span></a>)}</details>
+          <div id="writing">
+            {articles.slice(0, 3).map(article => (
+              <a className="pf-note-row" href={`${base}articles/${article.slug}/`} key={article.slug}>
+                <time dateTime={article.date.replace(".", "-")}>{article.date}</time>
+                <h3>{article.title}</h3>
+                <span aria-hidden="true">↗</span>
+              </a>
+            ))}
           </div>
-          <details className="pb-personal pf-personal-notes"><summary>{zh ? "读书与旧文" : "Reading & earlier notes"}<span aria-hidden="true">＋</span></summary><div className="pb-personal-content"><section id="reading"><h3>{zh ? "读过之后留下的" : "What stayed with me"}</h3><ReadingAnnotations locale={locale} entries={readingEntries[locale]} /></section><a id="updates" className="fn-text-link" href="/updates/">{zh ? "更早的记录" : "Earlier notes (Chinese)"} ↗</a></div></details>
+          <details className="pb-personal pf-personal-notes">
+            <summary>{zh ? "读书与旧文" : "Reading & earlier notes"}<span aria-hidden="true">＋</span></summary>
+            <div className="pb-personal-content">
+              <section id="reading">
+                <h3>{zh ? "读过之后留下的" : "What stayed with me"}</h3>
+                <ReadingAnnotations locale={locale} entries={readingEntries[locale]} />
+              </section>
+              <nav className="earlier-notes" aria-label={zh ? "旧文" : "Earlier notes"}>
+                {articles.slice(3).map(article => (
+                  <a className="fn-text-link" href={`${base}articles/${article.slug}/`} key={article.slug}>{article.title} ↗</a>
+                ))}
+                <a id="updates" className="fn-text-link" href="/updates/">{zh ? "更早的记录" : "Earlier notes (Chinese)"} ↗</a>
+              </nav>
+            </div>
+          </details>
         </section>
 
         <section className="pf-contact pb-wrap" id="contact">

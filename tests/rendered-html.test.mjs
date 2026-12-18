@@ -186,7 +186,13 @@ test("portfolio leads with Ashley, combines work and experiments, and keeps six 
     assert.match(work, /Mac Notch/);
     assert.match(work, locale === "en" ? /Campus 3D Printing Platform/ : /校园 3D 打印平台/);
     hasLink(work, "https://finalace.online/#product-proof");
-    const featured = html.slice(html.indexOf('id="writing"'), html.indexOf('class="pb-personal pf-more-notes"'));
+    assert.doesNotMatch(html, /pf-more-notes|更多文字|More writing/);
+    assert.match(work, /id="campus-3d-printing"/);
+    assert.match(work, /STL/);
+    hasLink(work, "/printing-home.png");
+    hasLink(work, "/printing-community.png");
+    const featured = html.slice(html.indexOf('id="writing"'), html.indexOf('class="pb-personal pf-personal-notes"'));
+    assert.equal(featured.match(/class="pf-note-row"/g).length, 3);
     for (const slug of ["finalace-from-zero-to-one", "my-ai-workflow", "ai-and-encounter"]) {
       hasLink(featured, `/${locale}/full/articles/${slug}/`);
     }

@@ -41,12 +41,12 @@ FONT_FILENAME = "NotoSansSC-VF-Sans2.004.ttf"
 PAGE_WIDTH, PAGE_HEIGHT = A4
 MARGIN = 42
 CONTENT_WIDTH = PAGE_WIDTH - 2 * MARGIN
-INK = HexColor("#19383e")
-BODY = HexColor("#344e53")
-MUTED = HexColor("#62777b")
-ACCENT = HexColor("#426f76")
-RULE = HexColor("#c9dddd")
-HEADER = HexColor("#edf6f5")
+INK = HexColor("#282420")
+BODY = HexColor("#423c36")
+MUTED = HexColor("#675e57")
+ACCENT = HexColor("#963d26")
+RULE = HexColor("#e6d7cc")
+HEADER = HexColor("#fcf4eb")
 
 LABELS = {
     "zh": {

@@ -3,6 +3,14 @@
     "date": "2026-12-18",
     "scope": "app",
     "genre": "editorial",
+    "macrostructure": "Photo journal with campus printing previews and three selected essays",
+    "theme": "Warm paper and terracotta",
+    "brief": "Show the two campus printing workflows and simplify the writing section"
+  },
+  {
+    "date": "2026-12-18",
+    "scope": "app",
+    "genre": "editorial",
     "macrostructure": "Interactive photo journal with paired project previews and an experience timeline",
     "theme": "Warm paper and blue ink",
     "brief": "Bilingual portfolio for AI product work, personal stories and internship opportunities"
