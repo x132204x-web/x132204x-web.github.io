@@ -1,59 +1,24 @@
-# Design — Ashley Xia: building & exploring
+# Ashley Xia · Portfolio
 
-The bilingual portfolio is a typographic personal landing with a combined work index. Ashley is a
-university student exploring through projects. The résumé is a secondary document.
+## Editorial direction
+
+Treat the bilingual portfolio like an open photo journal. Give the first screen a clear reading order. Ashley’s name, a candid portrait and the invitation to explore her work come first. Use ink blue for handwritten marks and actions, warm white for the page and charcoal for reading. Small paper details belong to the photographs. Use a clean reading surface for long work.
 
 ## Structure
 
-- Home: a simple “Hi, I’m Ashley.” opening with Ashley’s supplied main photo
-  and direct links to work, résumé and LinkedIn.
-  selected products, experiments and an experience and education timeline.
-  portrait, six fun facts and a two-photo personal strip with brief travel and volunteer teaching stories;
-  three visible writing links; optional other writing, travel and reading; contact.
-- Homepage copy is brief. Longer project reasoning stays in existing case studies.
-- Project: annotated case study with problem, idea, build, role, decisions, lessons.
-- Article: quiet long document with a readable measure.
-- Navigation: Work, Experience, About, Notes, Contact and language switch; no header branding.
-  Work and Lab share one section. Old lab/about/collaboration fragments remain.
-- Footer: copyright, résumé and return link.
-- Root entrance: English portfolio. Existing bilingual and legacy routes remain.
+- A flower mark, signed name, chapter links, language switch and contact link form the shared masthead.
+- Home opens with the greeting, AI product interests, GIS studies, UC San Diego exchange and internship search. Visitors can turn through a stack of personal photographs at their own pace.
+- Pair FinalACE and Cloud Catalog with large product previews on lavender and sage. Follow with a compact printing project and expandable experiments. Keep longer reasoning on the detail pages.
+- Present experience as a chronology, personal stories as a photo spread, travel as three postcards that open a bilingual album, and dated essays as a reading list. Finish with a direct email invitation.
+- Give case studies an editorial title and a column for role and status. Use a narrower reading width for articles. Keep the résumé legible for scanning and printing.
+- English is the default. Keep the Chinese and English routes, previous fragment links, résumé return paths and archived notes.
 
-## Visual system
+## Typography and interaction
 
-All shared values live in `tokens.css`, scoped to `.full-site`.
-Warm off-white paper, charcoal ink, vermilion accent on small signals.
-The opening reverses the same paper and ink colors for a charcoal typographic panel.
-Display: locally hosted Space Grotesk 600. Body: locally hosted IBM Plex Sans 400.
-Chinese text uses PingFang SC / Microsoft YaHei. Headings stay upright.
-The existing named 4-point spacing scale remains. Layouts use asymmetric grids
-and plain rules. Product screenshots retain their aspect ratio. No fake browser
-chrome, invented product UI, gradients, or generated impact claims.
+Use locally hosted Newsreader for display and italic emphasis, DM Sans for navigation and prose, and Caveat for short pen marks. Use Songti and PingFang fallbacks for Chinese. Shared ink, paper, accent, typography, spacing, corners and motion live in tokens.css. Buttons have generous touch targets and links have visible keyboard focus. Use the original project images and the silent user-controlled video. No autoplay, hidden introductions or scroll reveals. Reduced motion disables movement.
 
-## Voice and evidence
+On phones, keep navigation available, stack the featured projects and shift the photos into the reading flow. Test long titles, language changes, gallery controls and reduced motion from 320px to desktop.
 
-First person, short, natural, concrete. Student builder, explorer, problem solver.
-The personal facts describe Russia, role models, cleanliness and writing with a
-pen, a build-first habit and the joy of giving. Mention GIS at China Agricultural University and the International Business exchange at UC San Diego in the introduction and résumé. Name contributions precisely; distinguish team work from
-solo work. Experiments disclose their stage. AI visibility and browser-tool
-explorations are user-supplied, without published results or launch claims.
-The 3D-printing contribution is grounded in existing résumé facts.
+## Evidence
 
-## Motion and accessibility
-
-All text and evidence visible before hydration. No hero sequence or scroll reveal.
-Native disclosure for experiment notes, books and the optional personal notebook.
-Travel album keeps explicit touch and keyboard controls and loading/error states.
-Language switching preserves safe fragments. Old personal-note fragments open
-the notebook. Focus rings are immediate. Reduced motion removes spatial motion.
-
-## Responsive behaviour
-
-At 320–767px, sections become one column. Navigation remains visible and wraps
-by row, not within a link. Clickable prose and article titles can wrap naturally;
-short action labels remain on one line. Images use minmax(0, 1fr) grid tracks.
-Root overflow-x uses clip. Test 320, 375, 414, 768 and desktop widths in both languages.
-
-## Exports
-
-`tokens.css` is the implementation export, with complete palette, font, spacing,
-type and motion tokens. Existing Tailwind and résumé entry styles stay intact.
+Keep the difference between independent projects and contributions to a team explicit. Use the approved public biography, photographs and project materials. Omit unverified results, dates and metrics.

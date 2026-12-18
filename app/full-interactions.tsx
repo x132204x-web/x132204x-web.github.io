@@ -13,13 +13,95 @@ function subscribeHash(callback: () => void) {
   return () => { window.removeEventListener("hashchange", callback); window.removeEventListener("popstate", callback); };
 }
 
+export function MenuToggle({ locale }: { locale: Locale }) {
+  const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const close = (event: Event) => {
+      if (!toggle.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggle.current?.focus();
+      }
+    };
+    const leave = (event: FocusEvent) => {
+      if (!toggle.current?.closest("header")?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener("keydown", escape);
+    document.addEventListener("click", close);
+    document.addEventListener("focusin", leave);
+    return () => {
+      document.removeEventListener("keydown", escape);
+      document.removeEventListener("click", close);
+      document.removeEventListener("focusin", leave);
+    };
+  }, [open]);
+  return (
+    <button type="button" className="menu-toggle" ref={toggle} aria-controls="portfolio-nav"
+      aria-expanded={open} onClick={() => setOpen(!open)}>
+      {locale === "zh" ? (open ? "关闭" : "菜单") : (open ? "Close" : "Menu")}
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.65">
+        <path d={open ? "M4 4l12 12M16 4 4 16" : "M2 7h16M2 13h16"} />
+      </svg>
+    </button>
+  );
+}
+
+const snapshots = [
+  { src: "/ashley-main-clean.jpg", en: "Ashley in a green cap, holding a snack on a city street", zh: "戴着绿帽子，拿着面包的夏诗淇" },
+  { src: "/travel-boat.webp", en: "Ashley looking back from the rail of a boat", zh: "夏诗淇在船上回头微笑" },
+  { src: "/portrait-xinjiang-stage.jpg", en: "In the mountains of Ili, Xinjiang", zh: "新疆伊犁的山间" },
+  { src: "/portrait-st-petersburg-crop.jpg", en: "At the Hermitage in St. Petersburg", zh: "圣彼得堡冬宫" },
+];
+
+export function Snapshots({ locale }: { locale: Locale }) {
+  const [index, setIndex] = useState(0);
+  const [unavailable, setUnavailable] = useState<string[]>([]);
+  const photos = snapshots.filter(photo => !unavailable.includes(photo.src));
+  if (!photos.length) return null;
+  const current = index % photos.length;
+  const zh = locale === "zh";
+  return (
+    <div className="snapshots">
+      <button type="button" className="photo-stack" disabled={photos.length === 1}
+        aria-label={zh ? "翻到下一张照片" : "Show next snapshot"}
+        onClick={() => setIndex(current + 1)}>
+        {photos.map((photo, position) => {
+          const layer = (position - current + photos.length) % photos.length;
+          return (
+            <span className="print" data-layer={layer} key={photo.src}>
+              <img src={photo.src} alt="" width="640" height="800"
+                srcSet={photo === snapshots[0] ? "/ashley-main-clean-small.jpg 640w, /ashley-main-clean.jpg 1151w" : undefined}
+                sizes={photo === snapshots[0] ? "(max-width: 700px) 230px, 340px" : undefined}
+                fetchPriority={layer === 0 ? "high" : "low"}
+                onError={() => setUnavailable(prev => [...prev, photo.src])} />
+            </span>
+          );
+        })}
+        <span className="tape" aria-hidden="true" />
+        <svg className="ink-rays" aria-hidden="true" viewBox="0 0 64 65">
+          <path d="M7 32Q10 17 10 5M23 39Q35 23 47 14M35 53Q47 48 59 49" />
+        </svg>
+        {photos.length > 1 && <span className="flip-note" aria-hidden="true">
+          {zh ? "翻一翻" : "click to flip"}
+          <svg viewBox="0 0 86 62"><path d="M4 55C25 53 52 35 39 25C28 17 17 38 41 39C61 40 75 20 79 6M66 12 80 4 82 20" /></svg>
+        </span>}
+      </button>
+      <span role="status" className="fd-sr-only">{photos[current][locale]} ({current + 1}/{photos.length})</span>
+    </div>
+  );
+}
+
 export function HomeLanguageLink({ locale }: { locale: Locale }) {
   const hash = useSyncExternalStore(subscribeHash, () => window.location.hash, () => "");
   const allowed = ["top", "about", "experience", "internship", "xinjiang", "volunteering", "lab", "projects", "collaboration", "exploration", "process", "notebook", "travel", "reading", "writing", "updates", "contact"];
   const safeHash = allowed.includes(hash.slice(1)) ? hash : "";
   useEffect(() => {
     const openPersonalNotes = () => {
-      if (["#travel", "#reading", "#updates"].includes(window.location.hash)) {
+      if (["#reading", "#updates"].includes(window.location.hash)) {
         const details = document.querySelector<HTMLDetailsElement>(".pf-personal-notes");
         if (details) { details.open = true; const targetId = window.location.hash.slice(1); requestAnimationFrame(() => document.getElementById(targetId)?.scrollIntoView()); }
       }
@@ -83,6 +165,7 @@ export function NotebookAlbum({ locale, entries }: { locale: Locale; entries: Tr
   const [previous, setPrevious] = useState<number | null>(null);
   const [pending, setPending] = useState<number | null>(null);
   const [error, setError] = useState(false);
+  const album = useRef<HTMLDetailsElement>(null);
   const activeRef = useRef(0);
   const requestedRef = useRef(0);
   const requestId = useRef(0);
@@ -90,7 +173,7 @@ export function NotebookAlbum({ locale, entries }: { locale: Locale; entries: Tr
   const pointerStart = useRef<{ x: number; y: number } | null>(null);
   useEffect(() => () => { requestId.current++; if (exitTimer.current) clearTimeout(exitTimer.current); }, []);
 
-  async function choose(index: number) {
+  async function choose(index: number, animate = true) {
     const next = (index + entries.length) % entries.length;
     requestedRef.current = next;
     const request = ++requestId.current;
@@ -103,26 +186,72 @@ export function NotebookAlbum({ locale, entries }: { locale: Locale; entries: Tr
     catch { if (request === requestId.current) { setPending(null); setError(true); requestedRef.current = activeRef.current; } return; }
     if (request !== requestId.current) return;
     if (exitTimer.current) clearTimeout(exitTimer.current);
-    setPrevious(activeRef.current);
+    setPrevious(animate ? activeRef.current : null);
     activeRef.current = next;
     setActive(next);
     setPending(null);
-    exitTimer.current = setTimeout(() => setPrevious(null), 320);
+    if (animate) exitTimer.current = setTimeout(() => setPrevious(null), 320);
   }
   const item = entries[active];
   const oldItem = previous === null ? null : entries[previous];
-  return <div className="fn-album">
-    <div className="fn-album-stage" aria-busy={pending !== null}
-      onPointerDown={event => { if (event.pointerType !== "mouse") pointerStart.current = { x: event.clientX, y: event.clientY }; }}
-      onPointerCancel={() => { pointerStart.current = null; }}
-      onPointerUp={event => { const start = pointerStart.current; pointerStart.current = null; if (start && Math.abs(event.clientX - start.x) > 45 && Math.abs(event.clientX - start.x) > Math.abs(event.clientY - start.y) * 1.5) void choose(requestedRef.current + (event.clientX < start.x ? 1 : -1)); }}>
-      {oldItem && <img className="fn-album-photo fn-album-exit" src={oldItem.image} alt="" style={{ objectPosition: oldItem.position ?? "center" }} aria-hidden="true" />}
-      <img className={`fn-album-photo${oldItem ? " fn-album-enter" : ""}`} key={item.id} src={item.image} alt={item.alt} width="1400" height="1000" loading="lazy" style={{ objectPosition: item.position ?? "center" }} />
-      <span className="fn-album-count">{String(active + 1).padStart(2, "0")} / {String(entries.length).padStart(2, "0")}</span>
+  function openPhoto(index: number) {
+    if (!album.current) return;
+    album.current.open = true;
+    album.current.querySelector("summary")?.focus({ preventScroll: true });
+    album.current.scrollIntoView({ block: "start" });
+    void choose(index, false);
+  }
+
+  return <>
+    <h2 id="travel-title">{zh ? "旅途明信片" : "Travel postcards"}</h2>
+    <details ref={album} className="travel-album">
+      <summary>
+        <span className="show-album">{zh ? `查看全部 ${entries.length} 张照片` : `View all ${entries.length} photos`}</span>
+        <span className="hide-album">{zh ? "收起相册" : "Close album"}</span>
+        <span aria-hidden="true">＋</span>
+      </summary>
+      <div className="fn-album">
+        <div className="fn-album-stage" aria-busy={pending !== null}
+          onPointerDown={event => { if (event.pointerType !== "mouse") pointerStart.current = { x: event.clientX, y: event.clientY }; }}
+          onPointerCancel={() => { pointerStart.current = null; }}
+          onPointerUp={event => { const start = pointerStart.current; pointerStart.current = null; if (start && Math.abs(event.clientX - start.x) > 45 && Math.abs(event.clientX - start.x) > Math.abs(event.clientY - start.y) * 1.5) void choose(requestedRef.current + (event.clientX < start.x ? 1 : -1)); }}>
+          {oldItem && <img className="fn-album-photo fn-album-exit" src={oldItem.image} alt="" style={{ objectPosition: oldItem.position ?? "center" }} aria-hidden="true" />}
+          <img className={`fn-album-photo${oldItem ? " fn-album-enter" : ""}`} key={item.id} src={item.image} alt={item.alt} width="1400" height="1000" loading="lazy" style={{ objectPosition: item.position ?? "center" }} />
+          <span className="fn-album-count">{String(active + 1).padStart(2, "0")} / {String(entries.length).padStart(2, "0")}</span>
+        </div>
+        <div className="fn-album-caption">
+          <div aria-live="polite" aria-atomic="true">
+            <p className="fn-eyebrow">{item.date || (zh ? "旅行手记" : "TRAVEL NOTES")}</p>
+            <h3>{item.place}</h3>
+            <p>{item.note}</p>
+            {error && <small role="status">{zh ? "这张照片暂时没能加载，请再试一次。" : "This photo did not load. Please try again."}</small>}
+          </div>
+          <div className="fn-album-controls">
+            <button type="button" onClick={() => void choose(requestedRef.current - 1)} aria-label={zh ? "上一张照片" : "Previous photo"}>←</button>
+            <button type="button" onClick={() => void choose(requestedRef.current + 1)} aria-label={zh ? "下一张照片" : "Next photo"}>→</button>
+          </div>
+        </div>
+        <div className="fn-album-thumbnails" role="group" aria-label={zh ? "选择旅行照片" : "Choose a travel photo"}>
+          {entries.map((entry, index) => (
+            <button type="button" key={entry.id} aria-label={`${zh ? "查看" : "View"} ${entry.place}`}
+              aria-pressed={active === index} onClick={() => void choose(index)}>
+              <img src={entry.image} alt="" loading="lazy" width="140" height="100" />
+              <span>{entry.place}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </details>
+    <div className="travel-postcards">
+      {entries.slice(0, 3).map((entry, index) => (
+        <button type="button" key={entry.id} onClick={() => openPhoto(index)}
+          aria-label={zh ? `在相册中查看${entry.place}` : `Open ${entry.place} in the album`}>
+          <img src={entry.image} alt={entry.alt} loading="lazy" />
+          <span>{entry.place}</span>
+        </button>
+      ))}
     </div>
-    <div className="fn-album-caption" aria-live="polite" aria-atomic="true"><div><p className="fn-eyebrow">{item.date || (zh ? "旅行手记" : "TRAVEL NOTES")}</p><h4>{item.place}</h4><p>{item.note}</p>{error && <small role="status">{zh ? "这张照片暂时没能加载，请再试一次。" : "This photo did not load. Please try again."}</small>}</div><div className="fn-album-controls"><button type="button" onClick={() => void choose(requestedRef.current - 1)} aria-label={zh ? "上一张照片" : "Previous photo"}>←</button><button type="button" onClick={() => void choose(requestedRef.current + 1)} aria-label={zh ? "下一张照片" : "Next photo"}>→</button></div></div>
-    <div className="fn-album-thumbnails" aria-label={zh ? "选择旅行照片" : "Choose a travel photo"}>{entries.map((entry, index) => <button type="button" key={entry.id} aria-label={`${zh ? "查看" : "View"} ${entry.place}`} aria-pressed={active === index} onClick={() => void choose(index)}><img src={entry.image} alt="" loading="lazy" width="140" height="100" /><span>{entry.place}</span></button>)}</div>
-  </div>;
+  </>;
 }
 
 export function ReadingAnnotations({ locale, entries }: { locale: Locale; entries: ReadingEntry[] }) {

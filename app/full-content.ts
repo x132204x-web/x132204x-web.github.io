@@ -246,6 +246,12 @@ export const fullArticles: Record<FullLocale, Article[]> = {
 // Captions retain the locations already associated with these personal photos.
 export const travelEntries: Record<FullLocale, TravelEntry[]> = {
   zh: [
+    { id: "skydive", image: "/travel-skydive.webp", alt: "夏诗淇在夏威夷双人跳伞时用手比心", place: "夏威夷上空", date: "", note: "人在半空中，也没忘记比个心。" },
+    { id: "river-bend", image: "/travel-river-bend.webp", alt: "夏诗淇坐在峡谷边回望，身后是蜿蜒的河道", place: "河流拐弯的地方", date: "", note: "平时在地图上看河道，这次坐在崖边，看它在脚下拐了个大弯。" },
+    { id: "dinner", image: "/travel-dinner.webp", alt: "夏诗淇在热闹的厨房里端着一盘饭菜", place: "一起吃饭", date: "", note: "翻旅行相册，厨房里的照片也很值得留一张。" },
+    { id: "boat", image: "/travel-boat.webp", alt: "夏诗淇倚着船栏，身后是蓝色海面和白色浪花", place: "出海", date: "", note: "从天到海，三种蓝。船尾还拖着一条长长的白线。" },
+    { id: "ice", image: "/travel-ice.webp", alt: "夏诗淇站在峡谷的冰雪和岩壁前", place: "冬日峡谷", date: "", note: "树枝上挂满了冰，抬头看，岩壁还是红的。" },
+    { id: "sandstone", image: "/travel-sandstone.webp", alt: "夏诗淇躺在暖光下的红色砂岩上", place: "在岩石上躺一会儿", date: "", note: "看风景的好位置，原来就是脚下这块石头。" },
     { id: "mestia", image: "/travel-georgia-mestia.jpg", alt: "夏诗淇在格鲁吉亚梅斯蒂亚徒步", place: "格鲁吉亚 · 梅斯蒂亚", date: "", note: "在梅斯蒂亚徒步，留下一张山里的照片。" },
     { id: "batumi", image: "/travel-georgia-batumi.jpg", alt: "夏诗淇在巴统的黑海边", place: "格鲁吉亚 · 巴统", date: "", note: "走到巴统，去黑海边看一看。" },
     { id: "xinjiang", image: "/portrait-xinjiang-stage.jpg", alt: "夏诗淇在新疆伊犁的山地旅行", place: "新疆 · 伊犁", date: "2026.04", note: "一个人开车出发，路线在变，天山经常留在远处。", position: "center 60%" },
@@ -254,6 +260,12 @@ export const travelEntries: Record<FullLocale, TravelEntry[]> = {
     { id: "izu", image: "/travel-sea.jpg", alt: "日本伊豆海边的旅行照片", place: "日本 · 伊豆", date: "", note: "沿着伊豆的海边走一走。" },
   ],
   en: [
+    { id: "skydive", image: "/travel-skydive.webp", alt: "Ashley making a heart with her hands during a tandem skydive in Hawaii", place: "Hawaii, midair", date: "", note: "It takes two hands to make a heart, even in free fall." },
+    { id: "river-bend", image: "/travel-river-bend.webp", alt: "Ashley looking back from a canyon rim above a bend in the river", place: "Above the bend", date: "", note: "I study bends like this on maps. Here I could sit above one." },
+    { id: "dinner", image: "/travel-dinner.webp", alt: "Ashley holding a plate of rice and vegetables in a busy kitchen", place: "Dinner together", date: "", note: "A plate of rice and vegetables, and a kitchen full of people." },
+    { id: "boat", image: "/travel-boat.webp", alt: "Ashley leaning on a boat rail beside a trail of white foam", place: "Out at sea", date: "", note: "Three shades of blue and a white line all the way back." },
+    { id: "ice", image: "/travel-ice.webp", alt: "Ashley in front of ice and snow below tall canyon walls", place: "A canyon in winter", date: "", note: "Ice on the trees, red rock overhead." },
+    { id: "sandstone", image: "/travel-sandstone.webp", alt: "Ashley lying on a wide expanse of red sandstone in warm light", place: "A place to rest", date: "", note: "The best seat for this view was a patch of sandstone." },
     { id: "mestia", image: "/travel-georgia-mestia.jpg", alt: "Ashley hiking in Mestia, Georgia", place: "Mestia, Georgia", date: "", note: "A photograph from a hike in the mountains around Mestia." },
     { id: "batumi", image: "/travel-georgia-batumi.jpg", alt: "Ashley beside the Black Sea in Batumi", place: "Batumi, Georgia", date: "", note: "In Batumi, a walk down to the Black Sea." },
     { id: "xinjiang", image: "/portrait-xinjiang-stage.jpg", alt: "Ashley traveling in the mountains of Ili, Xinjiang", place: "Ili, Xinjiang", date: "2026.04", note: "A drive on my own. The route changed; the Tian Shan often stayed in view.", position: "center 60%" },

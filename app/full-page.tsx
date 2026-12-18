@@ -2,7 +2,7 @@ import { fullArticles, fullProjects, travelEntries, readingEntries, experiments 
 import { resumeData, type ResumeLocale } from "./resume-data";
 import { FullHeader, FullFooter } from "./full-shell";
 import { CloudCatalogDemo } from "./cloud-catalog-demo";
-import { NotebookAlbum, ReadingAnnotations } from "./full-interactions";
+import { NotebookAlbum, ReadingAnnotations, Snapshots } from "./full-interactions";
 import "./full.css";
 import "./portfolio.css";
 
@@ -74,48 +74,58 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
       <div id="main-content" tabIndex={-1}>
         <section className="pf-landing pb-wrap" aria-labelledby="pf-title">
           <div className="pf-intro">
-            <p className="pf-kicker">{zh ? "AI 产品设计与开发" : "AI product builder"}</p>
-            <h1 id="pf-title">{zh ? <>你好，<span>我是夏诗淇。</span></> : "Hi, I’m Ashley."}</h1>
-            <p>{zh
-              ? "我喜欢用 AI 解决自己遇到的小麻烦。我在中国农业大学读地理信息科学，曾到加州大学圣迭戈分校交换一学期，学习国际商务。"
-              : "I build AI products around problems I run into. I study Geographic Information Science at China Agricultural University and spent a semester studying International Business at UC San Diego."}</p>
-            <p>{zh
-              ? "我在寻找 AI 产品或商务方向的实习机会，也想和你聊聊正在做的项目。"
-              : "I’m looking for AI product and business internships, and I’d love to meet people building interesting things."}</p>
+            <p className="availability">{zh ? "正在寻找 AI 产品或商务方向的实习" : "Open to AI product and business internships"}</p>
+            <h1 id="pf-title">
+              {zh ? "你好，我是" : "Hi, I’m "}<em>{zh ? "夏诗淇" : "Ashley"}
+                <svg aria-hidden="true" viewBox="0 0 298 23" preserveAspectRatio="none">
+                  <path d="M3 17C58 5 209 -4 295 11M57 20C114 13 209 9 250 14" />
+                </svg>
+              </em>{zh ? "。" : "."}
+            </h1>
+            <p className="pf-bio">{zh
+              ? <>我喜欢从身边的小麻烦出发，做实用的 <strong>AI 产品</strong>。我在中国农业大学读地理信息科学，曾到加州大学圣迭戈分校交换一学期，学习国际商务。</>
+              : <>I build <strong>AI products</strong> around problems I run into. I study Geographic Information Science at China Agricultural University and spent a semester studying International Business at UC San Diego.</>}</p>
             <nav className="pf-links" aria-label={zh ? "从这里开始" : "Start here"}>
-              <a href="#projects">{zh ? "看看我的项目" : "Explore my work"} ↓</a>
-              <a href={`/${locale}/`}>{zh ? "简历" : "Résumé"} ↗</a>
-              <a href={data.contact.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a className="work-link" href="#projects">{zh ? "看看我的项目" : "Explore my work"} <span aria-hidden="true">↓</span></a>
+              <a href={`/${locale}/`}>{zh ? "简历" : "Résumé"} <span aria-hidden="true">↗</span></a>
+              <a href={data.contact.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
             </nav>
           </div>
-          <figure className="pf-main-photo">
-            <img src="/ashley-main-clean.jpg" srcSet="/ashley-main-clean-small.jpg 640w, /ashley-main-clean.jpg 1151w" sizes="(max-width: 700px) 128px, 360px" width="1151" height="1440" alt={zh ? "夏诗淇戴着绿色帽子，在街上拿着一块面包" : "Ashley in a green cap, holding a snack on a city street"} fetchPriority="high" />
-          </figure>
+          <Snapshots locale={locale} />
         </section>
 
         <section className="pf-work pb-wrap" id="projects" aria-labelledby="pf-work-title">
           <span id="lab" className="pb-anchor" /><span id="exploration" className="pb-anchor" /><span id="collaboration" className="pb-anchor" /><span id="process" className="pb-anchor" />
-          <div className="pb-section-head"><h2 id="pf-work-title">{zh ? "精选项目" : "Selected work"}</h2></div>
+          <div className="pb-section-head">
+            <svg viewBox="0 0 54 52" className="ink-star" aria-hidden="true">
+              <path d="M26 4C24 18 25 35 27 48M5 26Q28 23 49 26M10 9Q28 24 43 43M9 42Q24 25 43 9" />
+            </svg>
+            <h2 id="pf-work-title">{zh ? "精选项目" : "Selected work"}</h2>
+          </div>
           <div className="pf-project-grid">
             {projects.map(project => {
               const isStudy = project.slug === "finalace";
               const path = `${base}projects/${project.slug}/`;
               return (
-                <article className="pf-project" key={project.slug}>
-                  {isStudy ? (
-                    <a className="pf-project-image" href={path} aria-label={zh ? "查看 FinalACE 项目" : "Read about FinalACE"}>
-                      <img src="/finalace-home.png" alt={zh ? "FinalACE 早期版本首页" : "An early version of the FinalACE homepage"} width="1353" height="1070" loading="lazy" />
-                    </a>
-                  ) : (
-                    <div className="pf-project-image"><CloudCatalogDemo locale={locale} compact /></div>
-                  )}
-                  <p className="pf-kicker">{isStudy ? (zh ? "独立设计与开发" : "Independent build") : (zh ? "团队项目 · 微信小程序" : "Team project · WeChat")}</p>
-                  <h3><a href={path}>{project.name}{!isStudy && (zh ? " · Cloud Catalog" : " · 云品册")}</a></h3>
+                <article className="pf-project" key={project.slug} data-project={project.slug}>
+                  <div className="pf-project-image">
+                    <h3>
+                      <a href={path}>{project.name}
+                        <span className="project-arrow" aria-hidden="true">↗</span>
+                      </a>
+                    </h3>
+                    <p>{isStudy ? (zh ? "根据课件生成练习的 AI 复习工具" : "AI study companion") : (zh ? "商家与客户的共享商品目录 · 16 秒演示" : "Merchant catalog · 16s demo")}</p>
+                    {isStudy ? (
+                      <a className="study-shot" href={path} tabIndex={-1} aria-hidden="true">
+                        <img src="/finalace-home.png" alt="" width="1353" height="1070" loading="lazy" />
+                      </a>
+                    ) : <CloudCatalogDemo locale={locale} compact />}
+                  </div>
+                  <p className="project-role">{isStudy ? (zh ? "独立设计与开发" : "Independent design & development") : (zh ? "团队项目 · 微信小程序" : "Team project · WeChat mini program")}</p>
                   <p>{project.summary}</p>
-                  <p>{project.learning}</p>
                   <div className="pf-links">
-                    {project.publicUrl && <a href={`${project.publicUrl}/#product-proof`} target="_blank" rel="noopener noreferrer">{zh ? "免登录试做一题" : "Try a practice question"} ↗</a>}
-                    <a href={path}>{zh ? "项目手记" : "Read the case study"} →</a>
+                    <a href={path}>{zh ? "项目手记" : "Read the case study"} <span aria-hidden="true">→</span></a>
+                    {project.publicUrl && <a href={`${project.publicUrl}/#product-proof`} target="_blank" rel="noopener noreferrer">{zh ? "免登录试做一题" : "Try a question"} <span aria-hidden="true">↗</span></a>}
                   </div>
                 </article>
               );
@@ -164,17 +174,21 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
           </div>
         </section>
 
+        <section id="travel" className="pf-travel pb-wrap" aria-labelledby="travel-title">
+          <NotebookAlbum locale={locale} entries={travelEntries[locale]} />
+        </section>
+
         <section className="pb-notes pb-wrap" id="notebook" aria-labelledby="pb-notes-title">
           <div className="pb-section-head"><h2 id="pb-notes-title">{zh ? "随手记" : "Notes"}</h2></div>
-          <div id="writing">{articles.slice(0, 3).map(article => <a className="pf-note-row" href={`${base}articles/${article.slug}/`} key={article.slug}><h3>{article.title}</h3><span aria-hidden="true">↗</span></a>)}
-            <details className="pb-personal pf-more-notes"><summary>{zh ? "更多文字" : "More writing"}<span aria-hidden="true">＋</span></summary>{articles.slice(3).map(article => <a className="pf-note-row" href={`${base}articles/${article.slug}/`} key={article.slug}><h3>{article.title}</h3><span aria-hidden="true">↗</span></a>)}</details>
+          <div id="writing">{articles.slice(0, 3).map(article => <a className="pf-note-row" href={`${base}articles/${article.slug}/`} key={article.slug}><time dateTime={article.date.replace(".", "-")}>{article.date}</time><h3>{article.title}</h3><span aria-hidden="true">↗</span></a>)}
+            <details className="pb-personal pf-more-notes"><summary>{zh ? "更多文字" : "More writing"}<span aria-hidden="true">＋</span></summary>{articles.slice(3).map(article => <a className="pf-note-row" href={`${base}articles/${article.slug}/`} key={article.slug}><time dateTime={article.date.replace(".", "-")}>{article.date}</time><h3>{article.title}</h3><span aria-hidden="true">↗</span></a>)}</details>
           </div>
-          <details className="pb-personal pf-personal-notes"><summary>{zh ? "旅行和书页" : "Places & pages"}<span aria-hidden="true">＋</span></summary><div className="pb-personal-content"><section id="travel"><h3>{zh ? "在路上" : "On the road"}</h3><NotebookAlbum locale={locale} entries={travelEntries[locale]} /></section><section id="reading"><h3>{zh ? "读过之后留下的" : "What stayed with me"}</h3><ReadingAnnotations locale={locale} entries={readingEntries[locale]} /></section><a id="updates" className="fn-text-link" href="/updates/">{zh ? "更早的记录" : "Earlier notes (Chinese)"} ↗</a></div></details>
+          <details className="pb-personal pf-personal-notes"><summary>{zh ? "读书与旧文" : "Reading & earlier notes"}<span aria-hidden="true">＋</span></summary><div className="pb-personal-content"><section id="reading"><h3>{zh ? "读过之后留下的" : "What stayed with me"}</h3><ReadingAnnotations locale={locale} entries={readingEntries[locale]} /></section><a id="updates" className="fn-text-link" href="/updates/">{zh ? "更早的记录" : "Earlier notes (Chinese)"} ↗</a></div></details>
         </section>
 
         <section className="pf-contact pb-wrap" id="contact">
           <div>
-            <h2>{zh ? "聊聊你在做的事吧。" : "What are you working on?"}</h2>
+            <h2>{zh ? "来聊聊吧。" : "Let’s talk."}</h2>
             <p>{zh ? "如果你有 AI 产品或商务实习机会，或是想找人一起试试新点子，欢迎给我写信。" : "I’d love to hear about AI product and business internships, or an idea you’d like to try together."}</p>
           </div>
           <div>

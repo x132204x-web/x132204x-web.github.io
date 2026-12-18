@@ -198,6 +198,11 @@ test("portfolio leads with Ashley, combines work and experiments, and keeps six 
     assert.match(work, locale === "en" ? /Technology Intern · AI Health/ : /技术实习生 · AI 健康方向/);
     assert.match(work, /finalace-home\.png/);
     assert.match(html, /pf-personal-notes/);
+    hasLink(html, `/${locale}/full/#travel`);
+    assert.match(html, /class="travel-postcards"/);
+    for (const photo of ["boat", "skydive", "dinner", "river-bend", "ice", "sandstone"]) {
+      assert.ok(html.includes(`/travel-${photo}.webp`));
+    }
     assert.match(html, /ashley-main-clean\.jpg/);
     assert.match(html, /portrait-xinjiang-stage\.jpg/);
     assert.match(html, /teaching-workshop\.jpg/);
@@ -209,6 +214,10 @@ test("portfolio leads with Ashley, combines work and experiments, and keeps six 
     hasLink(landing, `/${locale}/`);
     hasLink(landing, "https://www.linkedin.com/in/ashley-xia17/");
     assert.match(landing, locale === "en" ? /AI product and business internships/ : /AI 产品或商务方向的实习/);
+    assert.match(landing, /class="photo-stack"/);
+    assert.match(landing, locale === "en" ? /Show next snapshot/ : /翻到下一张照片/);
+    assert.match(html, /aria-controls="portfolio-nav"/);
+    assert.match(html, /id="portfolio-nav"/);
     assert.doesNotMatch(landing, /pf-landing-projects|A university student trying out ideas|大学生。用 AI/);
     assert.doesNotMatch(landing, /Build first\.|Polish later\.|先做出来。|再慢慢打磨。/);
     assert.doesNotMatch(html, /Usually making or trying something|Proof I went|确实去过|大学生。爱动手/);
