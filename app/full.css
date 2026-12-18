@@ -205,7 +205,6 @@ html:has(.full-site) { scroll-behavior: smooth; }
   .fn-monogram { font-size: 36px; margin-right: 3px; }
   .fn-header-links { gap: var(--space-sm); font-size: 11px; }
   .fn-language { padding-left: var(--space-sm); }
-  .fn-header-links > a:nth-child(2) { display: none; }
   .fn-opening { display: block; padding-top: var(--space-xl); }
   .fn-opening-copy { padding: 0; }
   .fn-opening h1 { font-size: clamp(45px, 11vw, 68px); margin-top: var(--space-md); }

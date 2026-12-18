@@ -15,7 +15,7 @@ function subscribeHash(callback: () => void) {
 
 export function HomeLanguageLink({ locale }: { locale: Locale }) {
   const hash = useSyncExternalStore(subscribeHash, () => window.location.hash, () => "");
-  const allowed = ["top", "about", "lab", "projects", "collaboration", "exploration", "process", "notebook", "travel", "reading", "writing", "updates", "contact"];
+  const allowed = ["top", "about", "experience", "internship", "xinjiang", "volunteering", "lab", "projects", "collaboration", "exploration", "process", "notebook", "travel", "reading", "writing", "updates", "contact"];
   const safeHash = allowed.includes(hash.slice(1)) ? hash : "";
   useEffect(() => {
     const openPersonalNotes = () => {
@@ -55,7 +55,7 @@ export function HeroNotebook({ locale }: { locale: Locale }) {
       <span className="fn-hero-margin" aria-hidden="true">WORK / LIFE / IN BETWEEN</span>
       <figure className="fn-hero-photo fn-hero-photo-one"><img src="/portrait-xinjiang-stage.jpg" alt={zh ? "夏诗淇在新疆的山间" : "Ashley in the mountains of Xinjiang"} width="1255" height="760" fetchPriority="high" /><figcaption><span>{zh ? "在山里" : "In the mountains"}</span><small>XINJIANG / 2026</small></figcaption></figure>
       <figure className="fn-hero-photo fn-hero-photo-two"><img src="/portrait-st-petersburg-crop.jpg" alt={zh ? "在圣彼得堡冬宫看展" : "A visit to the Hermitage in St Petersburg"} width="920" height="1260" /><figcaption><span>{zh ? "慢慢看" : "Taking it in"}</span><small>ST. PETERSBURG</small></figcaption></figure>
-      <figure className="fn-hero-photo fn-hero-photo-three"><img src="/finalace-home.png" alt={zh ? "我参与设计与开发的 FinalAce" : "FinalAce, a product I designed and built"} width="1353" height="1070" /><figcaption><span>{zh ? "动手做" : "Making things"}</span><small>FINALACE</small></figcaption></figure>
+      <figure className="fn-hero-photo fn-hero-photo-three"><img src="/finalace-home.png" alt={zh ? "我参与设计与开发的 FinalACE" : "FinalACE, a product I designed and built"} width="1353" height="1070" /><figcaption><span>{zh ? "动手做" : "Making things"}</span><small>FINALACE</small></figcaption></figure>
       <span className="fn-hero-handnote" aria-hidden="true">{zh ? "从屏幕前，也从路上。" : "At my desk. Out in the world."}<span>↖</span></span>
     </div>
   );

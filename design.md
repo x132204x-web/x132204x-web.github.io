@@ -6,17 +6,17 @@ university student exploring through projects. The résumé is a secondary docum
 ## Structure
 
 - Home: a simple “Hi, I’m Ashley.” opening with Ashley’s supplied main photo
-  and compact links to work and Fun Facts;
-  one combined project/experiment section with a compact internship entry;
+  and direct links to work, résumé and LinkedIn.
+  selected products, experiments and an experience and education timeline.
   portrait, six fun facts and a two-photo personal strip with brief travel and volunteer teaching stories;
-  two visible writing links; optional other writing, travel and reading; contact.
+  three visible writing links; optional other writing, travel and reading; contact.
 - Homepage copy is brief. Longer project reasoning stays in existing case studies.
 - Project: annotated case study with problem, idea, build, role, decisions, lessons.
 - Article: quiet long document with a readable measure.
-- Navigation: Work, Notes, Contact and language switch; no header branding.
+- Navigation: Work, Experience, About, Notes, Contact and language switch; no header branding.
   Work and Lab share one section. Old lab/about/collaboration fragments remain.
 - Footer: copyright, résumé and return link.
-- Root entrance: Chinese portfolio. Existing bilingual and legacy routes remain.
+- Root entrance: English portfolio. Existing bilingual and legacy routes remain.
 
 ## Visual system
 
@@ -33,7 +33,7 @@ chrome, invented product UI, gradients, or generated impact claims.
 
 First person, short, natural, concrete. Student builder, explorer, problem solver.
 The personal facts describe Russia, role models, cleanliness and writing with a
-pen, a build-first habit and the joy of giving. GIS stays in the résumé education details, not the homepage introduction. Name contributions precisely; distinguish team work from
+pen, a build-first habit and the joy of giving. Mention GIS at China Agricultural University and the International Business exchange at UC San Diego in the introduction and résumé. Name contributions precisely; distinguish team work from
 solo work. Experiments disclose their stage. AI visibility and browser-tool
 explorations are user-supplied, without published results or launch claims.
 The 3D-printing contribution is grounded in existing résumé facts.

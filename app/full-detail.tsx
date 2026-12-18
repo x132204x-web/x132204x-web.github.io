@@ -32,14 +32,14 @@ const words = {
     materials: "项目里的真实界面",
     viewImage: "查看大图",
     learning: "我学到的",
-    visit: "打开项目",
+    visit: "免登录试做一题",
     newTab: "（在新标签页打开）",
     nextProject: "下一份项目手记",
     nextArticle: "继续翻一页",
     author: "夏诗淇",
     writtenBy: "写于",
     notes: "手记选页",
-    imageCaptions: ["FinalAce 产品首页", "首页中的复习流程", "文件上传与课程创建", "练习题与答题反馈"],
+    imageCaptions: ["FinalACE 产品首页", "首页中的复习流程", "文件上传与课程创建", "练习题与答题反馈"],
   },
   en: {
     case: "Project notes",
@@ -52,14 +52,14 @@ const words = {
     materials: "Screens from the project",
     viewImage: "View full image",
     learning: "What I learned",
-    visit: "Visit the project",
+    visit: "Try a practice question",
     newTab: " (opens in a new tab)",
     nextProject: "Another project",
     nextArticle: "Read another note",
-    author: "Shiqi Xia",
+    author: "Ashley Xia",
     writtenBy: "Noted in",
     notes: "Notebook",
-    imageCaptions: ["The FinalAce homepage", "The study path", "File upload and course creation", "Practice questions and answer feedback"],
+    imageCaptions: ["The FinalACE homepage", "The study path", "File upload and course creation", "Practice questions and answer feedback"],
   },
 } as const;
 
@@ -103,7 +103,7 @@ export function FullProjectPage({ locale, slug }: DetailProps) {
               <h2>{w.status}</h2>
               <p className="fd-status"><span aria-hidden="true" />{project.status}</p>
             </div>
-            {project.publicUrl && <a className="fd-text-link" href={project.publicUrl} target="_blank" rel="noopener noreferrer">{w.visit}<span aria-hidden="true"> ↗</span><span className="fd-sr-only">{w.newTab}</span></a>}
+            {project.publicUrl && <a className="fd-text-link" href={`${project.publicUrl}/#product-proof`} target="_blank" rel="noopener noreferrer">{w.visit}<span aria-hidden="true"> ↗</span><span className="fd-sr-only">{w.newTab}</span></a>}
           </aside>
 
           <div className="fd-project-body">

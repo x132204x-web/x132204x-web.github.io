@@ -9,7 +9,7 @@ export function fullMetadata(locale: ResumeLocale, title: string, description: s
     description,
     alternates: {
       canonical: route(locale),
-      languages: { "zh-CN": route("zh"), en: route("en"), "x-default": route("zh") },
+      languages: { "zh-CN": route("zh"), en: route("en"), "x-default": route("en") },
     },
     openGraph: {
       title,
@@ -18,8 +18,8 @@ export function fullMetadata(locale: ResumeLocale, title: string, description: s
       locale: locale === "zh" ? "zh_CN" : "en_US",
       alternateLocale: locale === "zh" ? "en_US" : "zh_CN",
       type: "website",
-      images: ["/og-builder.png"],
+      images: [`/ashley-${locale}.jpg`],
     },
-    twitter: { card: "summary_large_image", title, description, images: ["/og-builder.png"] },
+    twitter: { card: "summary_large_image", title, description, images: [`/ashley-${locale}.jpg`] },
   };
 }

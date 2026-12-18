@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import ResumePage from "../resume-page";
 
+const title = "Ashley Xia | Résumé";
+const description = "Ashley Xia’s AI product work, GIS studies at China Agricultural University, International Business exchange at UC San Diego, and internship experience.";
+const images = ["/ashley-en.jpg"];
+
 export const metadata: Metadata = {
-  title: "Ashley Xia | Résumé",
-  description: "Student builder exploring AI, product, data, and creative technology. Ashley Xia’s projects, education, and campus experience.",
-  alternates: { canonical: "/en/", languages: { "zh-CN": "/zh/", en: "/en/", "x-default": "/zh/" } },
-  openGraph: { title: "Ashley Xia | Résumé", description: "Education, selected product projects, and experience.", url: "/en/", locale: "en_US" },
-  twitter: { card: "summary_large_image", title: "Ashley Xia | Résumé", description: "Education, selected product projects, and experience." },
+  title,
+  description,
+  alternates: { canonical: "/en/", languages: { "zh-CN": "/zh/", en: "/en/", "x-default": "/en/" } },
+  openGraph: { title, description, images, url: "/en/", locale: "en_US" },
+  twitter: { card: "summary_large_image", title, description, images },
 };
 
 export default function EnglishResume() {

@@ -12,6 +12,8 @@ export function FullHeader({ locale, page = "home", slug }: { locale: Locale; pa
       <a className="fn-skip" href="#main-content">{zh ? "跳到正文" : "Skip to content"}</a>
       <nav className="fn-header-links" aria-label={zh ? "网站导航" : "Site navigation"}>
         <a href={`${base}#projects`}>{zh ? "项目" : "Work"}</a>
+        <a href={`${base}#experience`}>{zh ? "经历" : "Experience"}</a>
+        <a href={`${base}#about`}>{zh ? "关于我" : "About"}</a>
         <a href={`${base}#notebook`}>{zh ? "随手记" : "Notes"}</a>
         <a href={`${base}#contact`}>{zh ? "联系" : "Contact"}</a>
         <span className="fn-language">

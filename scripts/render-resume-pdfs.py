@@ -176,6 +176,7 @@ class ResumePage:
         )
         self.paragraph(first_contact, size=8.1, leading=12, color=BODY, gap=2)
         self.paragraph(
+            f'<link href="{escape(contact["linkedin"])}">LinkedIn</link>  ·  '
             f'<link href="{escape(contact["github"])}">GitHub: {markup(contact["githubLabel"])}</link>'
             f'  ·  {markup(self.labels["wechat"])}', size=8.1, leading=12, color=MUTED,
         )
@@ -186,7 +187,10 @@ class ResumePage:
         for education in data["education"]:
             self.dated_heading(education["school"], education["period"])
             self.paragraph(markup(education["degree"]), gap=1)
-            self.paragraph(markup("  ·  ".join(education["notes"])), size=8.5, leading=12, color=MUTED)
+            if education["notes"]:
+                self.paragraph(markup("  ·  ".join(education["notes"])), size=8.5, leading=12, color=MUTED)
+            else:
+                self.y -= 5
 
         self.section(self.labels["projects"])
         for index, project in enumerate(data["projects"]):

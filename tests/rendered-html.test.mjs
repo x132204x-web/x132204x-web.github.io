@@ -29,10 +29,21 @@ test("default entrance leads to the portfolio and former profile retains the res
   for (const path of ["/", "/profile"]) {
     const response = await render(path);
     assert.ok([301, 302, 303, 307, 308].includes(response.status), `${path} must redirect`);
-    assert.equal(new URL(response.headers.get("location"), "http://localhost").pathname.replace(/\/$/, ""), path === "/" ? "/zh/full" : "/zh");
+    assert.equal(new URL(response.headers.get("location"), "http://localhost").pathname.replace(/\/$/, ""), path === "/" ? "/en/full" : "/zh");
     const html = await output(path === "/" ? "" : path);
     assert.match(html, /http-equiv="refresh"/);
-    hasLink(html, path === "/" ? "/zh/full/" : "/zh/");
+    hasLink(html, path === "/" ? "/en/full/" : "/zh/");
+  }
+});
+
+test("root and localized sharing previews point to published cards", async () => {
+  for (const route of ["", "/en", "/zh", "/en/full", "/zh/full"]) {
+    const lang = route.startsWith("/zh") ? "zh" : "en";
+    const html = await output(route);
+    if (!route) assert.match(html, /<html lang="en">/);
+    const image = `/ashley-${lang}.jpg`;
+    assert.ok(html.includes(`property="og:image" content="https://x132204x-web.github.io${image}"`), route);
+    assert.ok((await readFile(new URL(`../out${image}`, import.meta.url))).length > 0);
   }
 });
 
@@ -42,12 +53,15 @@ test("both resumes retain their facts, matching PDFs and language-specific full-
     assert.equal(response.status, 200);
     const html = visibleHtml(await response.text());
     assert.ok(html.includes(school));
-    assert.match(html, /FinalAce/);
+    assert.match(html, /FinalACE/);
     assert.match(html, /3\.56/);
     assert.match(html, /6\.5/);
     assert.match(html, /2024.*2028/);
     hasLink(html, "mailto:Ashleyx17@proton.me");
-    assert.match(html, /智健启能科技有限公司/);
+    assert.match(html, locale === "en" ? /Zhijian Qineng Technology/ : /智健启能科技有限公司/);
+    assert.match(html, /UC San Diego/);
+    assert.match(html, locale === "en" ? /International Business · Exchange student/ : /国际商务 · 交换生/);
+    hasLink(html, "https://www.linkedin.com/in/ashley-xia17/");
     hasLink(html, `/${otherLocale}/`);
     hasLink(html, `/${locale}/full/`);
     hasLink(html, `/resume-xia-shiqi-${locale}.pdf`);
@@ -168,10 +182,20 @@ test("portfolio leads with Ashley, combines work and experiments, and keeps six 
     assert.ok(html.indexOf('id="pf-title"') < html.indexOf('id="projects"') && html.indexOf('id="projects"') < html.indexOf('id="about"'));
     const work = html.slice(html.indexOf('id="projects"'), html.indexOf('id="notebook"'));
     assert.match(work, /id="lab"/);
+    assert.match(work, /id="experience"/);
+    assert.match(work, /Mac Notch/);
+    assert.match(work, locale === "en" ? /Campus 3D Printing Platform/ : /校园 3D 打印平台/);
+    hasLink(work, "https://finalace.online/#product-proof");
+    const featured = html.slice(html.indexOf('id="writing"'), html.indexOf('class="pb-personal pf-more-notes"'));
+    for (const slug of ["finalace-from-zero-to-one", "my-ai-workflow", "ai-and-encounter"]) {
+      hasLink(featured, `/${locale}/full/articles/${slug}/`);
+    }
+    const facts = html.match(/<div class="pf-facts">[\s\S]*?<\/ol>/)[0];
+    assert.equal(facts.match(/<li>/g).length, 6);
     assert.match(work, /pf-experiment/);
     assert.match(work, /id="internship"/);
-    assert.match(work, /智健启能科技有限公司/);
-    assert.match(work, locale === "en" ? /Technical Intern · AI Health/ : /技术实习生 · AI 健康方向/);
+    assert.match(work, locale === "en" ? /Zhijian Qineng Technology/ : /智健启能科技有限公司/);
+    assert.match(work, locale === "en" ? /Technology Intern · AI Health/ : /技术实习生 · AI 健康方向/);
     assert.match(work, /finalace-home\.png/);
     assert.match(html, /pf-personal-notes/);
     assert.match(html, /ashley-main-clean\.jpg/);
@@ -181,18 +205,22 @@ test("portfolio leads with Ashley, combines work and experiments, and keeps six 
     assert.match(html, /id="xinjiang"/);
     assert.match(html, locale === "en" ? /instant noodles taste better after a hike/ : /徒步后的一碗方便面/);
     const landing = html.slice(html.indexOf('class="pf-landing '), html.indexOf('id="projects"'));
+    hasLink(landing, "#projects");
+    hasLink(landing, `/${locale}/`);
+    hasLink(landing, "https://www.linkedin.com/in/ashley-xia17/");
+    assert.match(landing, locale === "en" ? /AI product and business internships/ : /AI 产品或商务方向的实习/);
     assert.doesNotMatch(landing, /pf-landing-projects|A university student trying out ideas|大学生。用 AI/);
     assert.doesNotMatch(landing, /Build first\.|Polish later\.|先做出来。|再慢慢打磨。/);
     assert.doesNotMatch(html, /Usually making or trying something|Proof I went|确实去过|大学生。爱动手/);
     assert.match(html, locale === "en" ? /Fun Facts/ : /有趣的小事/);
     assert.match(html, locale === "en" ? /I designed and taught geography, cooking, and science lessons/ : /我设计、试讲并教授地理、烹饪和科学课程/);
-    assert.match(html, locale === "en" ? /I get more joy from giving than receiving/ : /比起得到，我更享受付出带来的快乐/);
+    assert.match(html, locale === "en" ? /I get more joy from giving than receiving/ : /比起收到礼物，我更喜欢送礼物/);
     const resume = await output(`/${locale}`);
     assert.match(resume, locale === "en" ? /Volunteer Teacher · Documentation Lead/ : /课程导师 · 队记总负责人/);
     if (locale === "en") {
       assert.match(html.replace(/<[^>]+>/g, ""), /Hi, I’m Ashley/);
       hasLink(html, "mailto:Ashleyx17@proton.me");
-      for (const fact of ["Russia", "role models", "cleanliness", "pen to a keyboard", "build first, polish later", "joy from giving"]) assert.ok(html.includes(fact));
+      for (const fact of ["Russia", "their habits", "tidy", "pen in my hand", "rough first version", "joy from giving"]) assert.ok(html.includes(fact));
       assert.match(html, /No published results yet/);
       const navigation = html.match(/<nav class="fn-header-links"[\s\S]*?<\/nav>/)[0];
       assert.doesNotMatch(navigation, /#lab/);

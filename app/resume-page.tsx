@@ -51,6 +51,7 @@ export default function ResumePage({ locale }: { locale: ResumeLocale }) {
             <p className="resume-location">{data.location}</p>
             <div className="resume-intro-actions">
               <a className="resume-download" href={pdf} download>{copy.pdf}</a>
+              <a className="resume-inline-link" href={data.contact.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
               <a className="resume-inline-link" href={`mailto:${data.contact.email}`}>{data.contact.email}</a>
             </div>
           </div>
@@ -72,7 +73,7 @@ export default function ResumePage({ locale }: { locale: ResumeLocale }) {
               <article key={item.school} className="resume-entry">
                 <div className="resume-entry-heading"><h3>{item.school}</h3><span>{item.period}</span></div>
                 <p className="resume-subtitle">{item.degree} · {item.location}</p>
-                <p className="resume-education-notes">{item.notes.join(" · ")}</p>
+                {item.notes.length > 0 && <p className="resume-education-notes">{item.notes.join(" · ")}</p>}
               </article>
             ))}
           </div>
@@ -122,6 +123,7 @@ export default function ResumePage({ locale }: { locale: ResumeLocale }) {
           <dl>
             <div><dt>{copy.email}</dt><dd><a href={`mailto:${data.contact.email}`}>{data.contact.email}</a></dd></div>
             <div><dt>{copy.phone}</dt><dd><a href={`tel:${data.contact.phone}`}>{data.contact.phone}</a></dd></div>
+            <div><dt>LinkedIn</dt><dd><a href={data.contact.linkedin} target="_blank" rel="noreferrer">Ashley Xia ↗</a></dd></div>
             <div><dt>{copy.github}</dt><dd><a href={data.contact.github} target="_blank" rel="noreferrer">{data.contact.githubLabel}</a></dd></div>
           </dl>
         </section>

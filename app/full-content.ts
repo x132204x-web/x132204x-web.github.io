@@ -7,9 +7,14 @@ export type TravelEntry = { id: string; image: string; alt: string; place: strin
 export type ReadingEntry = { id: string; title: string; author?: string; note: string };
 export type FieldNote = { id: string; label: string; title: string; body: string };
 
+export const portfolioTitle = {
+  en: "Ashley Xia | AI Product Builder",
+  zh: "夏诗淇｜AI 产品设计与开发",
+};
+
 export const personalSummary: Record<FullLocale, string> = {
-  zh: "我喜欢把想法做成能试用的东西。目前在 AI、产品、数据和创意技术之间探索，遇到不会的，就边做边学。",
-  en: "I like turning ideas into things people can try. I’m exploring AI, product, data, and creative technology, learning the next piece as I build.",
+  zh: "夏诗淇的 AI 产品作品集。试用 FinalACE，看看云品册如何帮商家分享商品，也读读我在中国农业大学和加州大学圣迭戈分校的学习与实践。",
+  en: "Ashley Xia builds AI products. Try FinalACE, watch the Cloud Catalog demo, and explore her work across product design, GIS, and international business.",
 };
 
 // Project facts follow the shared résumé and existing project records.
@@ -17,23 +22,23 @@ export const fullProjects: Record<FullLocale, FullProject[]> = {
   zh: [
     {
       slug: "finalace",
-      name: "FinalAce",
+      name: "FinalACE",
       type: "大学生 AI 复习工作台",
       status: "已上线，持续迭代",
       tone: "blue",
       question: "资料都在，下一步该复习什么？",
-      summary: "我从自己的期末复习出发，做了一个上传资料、整理知识、练习和复盘错题的工作台。",
-      solution: "复习时，我会整理课程 PPT 和笔记，再集中做题。但资料多起来之后，很难判断哪些已经掌握、哪些还需要回头看。我从这段具体的使用经历开始做 FinalAce：上传课程资料，整理知识结构，生成练习，再把答题反馈留给下一轮复习。",
+      summary: "期末复习时，课件堆了一桌，我却不知道哪里还没学会。我做了 FinalACE，让 AI 根据课件出题，把答错的题留给下一轮复习。",
+      solution: "我用五天时间做出了第一版。最费心的地方是做题前后的几步。课件解析失败了怎么办？做错题以后，怎样让人看懂解析，愿意再试一次？",
       role: ["产品定位与需求分析", "PRD 与交互流程", "AI Workflow", "全栈开发", "测试与版本迭代"],
       progress: "已上线多文件上传、课程资料管理、知识整理、智能练习与错题复盘等核心流程，并邀请朋友试用。接下来继续检查学习反馈是否清楚、备考流程是否顺手，以及集中在期末的需求怎样持续被满足。",
       features: ["多文件上传与管理", "AI 知识整理", "智能练习", "错题与学习反馈"],
-      learning: "最初我关心能不能做出来。做出第一个版本后，问题变成了：多少人会遇到这个困难，多久遇到一次，又愿意为解决它付出什么？",
+      learning: "朋友试用时，我留意他们在哪一步停了下来。现在每做完一道题，我都会想，答错的人能不能看懂原因，知道接下来该练什么？",
       images: ["/finalace-home.png", "/finalace-study-path.png", "/finalace-upload.png", "/finalace-quiz.png"],
       publicUrl: "https://finalace.online",
       decisions: [
         { title: "从一门课的资料开始", body: "以学生手上已有的 PPT、笔记和课程文件作为入口，让知识整理与练习围绕正在复习的内容展开。" },
         { title: "把答错之后的路接上", body: "将练习、答题反馈和错题复盘放在同一条路径里，让一次答题的结果能进入下一轮学习。" },
-        { title: "把能运行交给真实使用检验", body: "先完成可用版本，再邀请朋友试用，继续处理文件解析、登录、答题反馈和稳定性等实际使用中的问题。" },
+        { title: "请朋友从头试一遍", body: "先完成可用版本，再邀请朋友试用，继续处理文件解析、登录、答题反馈和稳定性等实际使用中的问题。" },
       ],
     },
     {
@@ -43,33 +48,33 @@ export const fullProjects: Record<FullLocale, FullProject[]> = {
       status: "持续迭代",
       tone: "wheat",
       question: "客户要资料时，还要翻多少聊天记录？",
-      summary: "团队做了一个管理商品图片、SKU、价格和规格的共享目录。我参与表单、导入和协作流程的梳理。",
-      solution: "商家的商品资料往往散落在相册、聊天和表格里，修改和分享都需要反复整理。云品册将这些信息集中到一个目录，由团队共同维护，并生成客户可以直接查看的分享页面。我参与梳理小程序里的商品表单、保存操作、批量导入、企业入驻和成员邀请流程。",
+      summary: "客户问起一款商品，商家得在相册、表格和聊天记录里找资料。我和团队一起做了共享目录，参与设计商品表单、批量导入和成员协作流程。",
+      solution: "比如，有客户想定制一批保温杯。业务员可以在微信小程序里搜到对应款式，确认材质、价格和能否印标，再把只读画册发给客户。供应商和内部备注只对团队可见。",
       role: ["需求与体验梳理", "商品表单设计", "保存操作", "批量导入流程", "企业协作流程"],
       progress: "产品已完成商品目录、批量导入、企业入驻、成员邀请和客户只读分享等主要流程，继续优化资料录入与团队协作体验。",
       features: ["商品资料集中管理", "相册与表格批量导入", "企业成员协作", "客户只读分享"],
-      learning: "这个项目让我把注意力放到细小的操作上：一份资料怎样录入、保存、修改和发出去。商家要临时给客户看产品时，这些步骤才会真正连在一起。",
+      learning: "同一个保温杯，业务员和客户需要看的信息不同。设计分享流程时，我学会了先逐项确认，哪些资料给客户看，哪些只留在团队里。",
       decisions: [
         { title: "让图片和规格待在一起", body: "将图片与名称、SKU、材质、颜色、价格等字段放在同一份商品资料里，减少维护时在不同地方来回查找。" },
         { title: "把现有资料接进来", body: "围绕相册与表格整理批量导入流程，让已有商品资料能够进入目录，并继续维护。" },
-        { title: "分清团队维护与客户查看", body: "梳理企业入驻和成员邀请，让团队协作维护目录；对外通过只读页面分享，保留清楚的查看与编辑边界。" },
+        { title: "分清团队维护与客户查看", body: "梳理企业入驻和成员邀请，让团队协作维护目录。对外通过只读页面分享，保留清楚的查看与编辑边界。" },
       ],
     },
   ],
   en: [
     {
       slug: "finalace",
-      name: "FinalAce",
+      name: "FinalACE",
       type: "AI study workspace for university students",
       status: "Live · Iterating",
       tone: "blue",
       question: "All the material is here. What should I study next?",
-      summary: "I built a workspace to upload course files, organize topics, practice, and revisit mistakes. It started with my own exam preparation.",
-      solution: "My exam routine involved sorting lecture slides and notes, then working through questions. As the material grew, it became harder to tell what I understood and what needed another look. I built FinalAce around that experience: upload course files, organize the topics, generate practice, and carry the feedback into the next study session.",
+      summary: "I had a stack of lecture slides and no idea what I still needed to study. I built FinalACE to turn my course files into practice questions and save mistakes for another try.",
+      solution: "I spent five days building the first version. Some of the hardest decisions came just before and after a question. What happens if a slide deck fails to upload? After a wrong answer, how do I make the explanation useful enough for another attempt?",
       role: ["Product idea and requirements", "User flows and interface design", "AI workflow", "Full-stack development", "Testing and iteration"],
       progress: "The live product includes multi-file upload, course material management, knowledge organization, practice, and mistake review. I have invited friends to try it and continue to refine the feedback and study flow, while examining how to serve a need that peaks around exams.",
       features: ["Multi-file upload and management", "AI knowledge organization", "Practice questions", "Mistake review and feedback"],
-      learning: "At first, I wanted to know whether I could build it. After the first version, I had different questions: how many people face this problem, how often, and what are they willing to give to solve it?",
+      learning: "When friends tried the beta, I watched where they paused. It changed what I looked for after each answer. Could they tell why they had missed a question and what to practice next?",
       images: ["/finalace-home.png", "/finalace-study-path.png", "/finalace-upload.png", "/finalace-quiz.png"],
       publicUrl: "https://finalace.online",
       decisions: [
@@ -85,12 +90,12 @@ export const fullProjects: Record<FullLocale, FullProject[]> = {
       status: "Iterating",
       tone: "wheat",
       question: "How many chats do you search before sending a customer a product?",
-      summary: "The team built a shared catalog for images, SKUs, prices, and specifications. I worked on the forms, import, and collaboration flows.",
-      solution: "A merchant’s product information can be scattered across photo albums, chats, and spreadsheets. Updating or sharing it means assembling it again. Cloud Catalog brings that material into a shared catalog with customer-facing pages. I contributed to the mini program’s product forms, save interactions, bulk import, business onboarding, and member invitations.",
+      summary: "A customer asks for a price. The photo is on a phone and the specs are in a spreadsheet. Our team built a shared catalog, and I worked on product forms, bulk imports, and team invitations.",
+      solution: "Take a custom tumbler order. In the WeChat mini program, a sales rep can look up the material, check the price and confirm whether a logo can be added. The customer gets a read-only page with the product details. Supplier information and internal notes stay with the team.",
       role: ["Requirements and user flows", "Product forms", "Save interactions", "Bulk import flows", "Team collaboration flows"],
       progress: "The product supports catalogs, bulk import, business onboarding, member invitations, and read-only customer sharing. Work continues on making data entry and team maintenance easier.",
       features: ["Centralized product information", "Photo and spreadsheet import", "Team collaboration", "Read-only customer sharing"],
-      learning: "The work brought my attention to small operations: entering, saving, changing, and sending a product’s details. Those steps become one experience when a customer asks to see something right away.",
+      learning: "A colleague and a customer can be looking at the same tumbler and need different information. I learned to ask who will see each field before deciding how to share a product record.",
       decisions: [
         { title: "Keep images beside their specifications", body: "Put images, names, SKUs, materials, colors, and prices in one product record, reducing the need to find and maintain them in separate places." },
         { title: "Bring existing material into the catalog", body: "Map bulk import around photo albums and spreadsheets, so merchants can reuse the product information they already have." },
@@ -105,11 +110,11 @@ export const fullArticles: Record<FullLocale, Article[]> = {
   zh: [
     {
       slug: "finalace-from-zero-to-one", category: "项目复盘", date: "2026.05",
-      title: "五天做出 FinalAce，接下来呢？",
+      title: "五天做出 FinalACE，接下来呢？",
       excerpt: "第一个版本带来的是兴奋。朋友开始试用后，那些没做完的小问题才逐个显现。",
-      cover: "/finalace-home.png", coverAlt: "FinalAce 产品首页", coverPosition: "center top",
+      cover: "/finalace-home.png", coverAlt: "FinalACE 产品首页", coverPosition: "center top",
       paragraphs: [
-        "FinalAce 起于一次期末复习。我习惯先根据课程资料整理重点，再集中做题。找不到完全贴合这套方式的工具，就决定自己试着做一个。最早的想法很直接：把资料传进去，让 AI 帮忙整理内容、生成练习，再把错题留下来。",
+        "FinalACE 起于一次期末复习。我习惯先根据课程资料整理重点，再集中做题。找不到完全贴合这套方式的工具，就决定自己试着做一个。最早的想法很直接：把资料传进去，让 AI 帮忙整理内容、生成练习，再把错题留下来。",
         "最初的五天，我几乎一直抱着电脑。前面推进得很快，越接近完成，剩下的问题越难：一个按钮放在哪里，登录注册是否顺手，答完题之后能否看懂反馈。还有文件解析、模型调用和稳定性，要一件件处理。",
         "这是我第一次完整经历从想法到 Web App。能亲手把一个念头变成可以打开的页面，确实很快乐。AI 帮我写界面、连数据和调试，但我仍然要决定先做什么、哪里需要改，以及现在的结果是否足够好。",
         "Beta 版本做出来后，我邀请朋友试用。自己熟悉的路径，在别人手里不一定顺畅。我开始从“我已经做了哪些功能”，转向看“一个人真正复习时，会在哪一步停下来”。",
@@ -120,7 +125,7 @@ export const fullArticles: Record<FullLocale, Article[]> = {
       slug: "my-ai-workflow", category: "工作方法", date: "2026.07",
       title: "一个新 AI 工具，先拿来做一件事",
       excerpt: "收藏之前先试一次。我想留下能进入实际工作的工具，也练习把问题交代清楚。",
-      cover: "/finalace-upload.png", coverAlt: "FinalAce 的文件上传与课程创建界面", coverPosition: "center top",
+      cover: "/finalace-upload.png", coverAlt: "FinalACE 的文件上传与课程创建界面", coverPosition: "center top",
       paragraphs: [
         "重新关注 AI 后，我很快被信息淹没。模型、Agent、开源项目，每天都能看到新东西。收藏夹越来越长，却不等于我知道怎样使用它们。",
         "现在看到一个工具，我先问它解决什么问题，再拿手边的真实任务试一次。能用的留下，暂时用不上的保留印象。有时试完才发现，演示里看起来很顺的流程，放到自己的材料和限制里会卡住。这个发现也有价值。",
@@ -172,11 +177,11 @@ export const fullArticles: Record<FullLocale, Article[]> = {
   en: [
     {
       slug: "finalace-from-zero-to-one", category: "Project reflection", date: "2026.05",
-      title: "Five days to build FinalAce. What next?",
+      title: "Five days to build FinalACE. What next?",
       excerpt: "The first version was exciting. Once friends started using it, the unfinished details began to show.",
-      cover: "/finalace-home.png", coverAlt: "The FinalAce home screen", coverPosition: "center top",
+      cover: "/finalace-home.png", coverAlt: "The FinalACE home screen", coverPosition: "center top",
       paragraphs: [
-        "FinalAce began during exam preparation. I usually organized the key points from my course material, then worked through questions. When I couldn’t find a tool that quite fit, I decided to try building one. The first idea was straightforward: upload the material, let AI help organize it and generate practice, and keep the mistakes for review.",
+        "FinalACE began during exam preparation. I usually organized the key points from my course material, then worked through questions. When I couldn’t find a tool that quite fit, I decided to try building one. The first idea was straightforward: upload the material, let AI help organize it and generate practice, and keep the mistakes for review.",
         "For the first five days, I was almost always at my computer. Progress was fast at the beginning. Near the end, the remaining problems got harder: where a button should go, whether sign-up felt straightforward, and whether the feedback made sense after an answer. File parsing, model calls, and reliability each needed attention too.",
         "It was my first complete experience of taking an idea into a web app. Seeing a thought become a page I could open was a particular kind of joy. AI helped me write interfaces, connect data, and debug, while I still had to decide what came first, what needed changing, and whether the result was good enough.",
         "Once the beta was ready, I asked friends to try it. A path that felt familiar to me wasn’t always easy for someone else. I began paying less attention to my list of finished features and more to where someone actually paused while studying.",
@@ -187,7 +192,7 @@ export const fullArticles: Record<FullLocale, Article[]> = {
       slug: "my-ai-workflow", category: "Working methods", date: "2026.07",
       title: "A new AI tool? First, give it one real task",
       excerpt: "Try it before saving it. I want tools that fit actual work, and to get better at explaining the problem.",
-      cover: "/finalace-upload.png", coverAlt: "File upload and course creation in FinalAce", coverPosition: "center top",
+      cover: "/finalace-upload.png", coverAlt: "File upload and course creation in FinalACE", coverPosition: "center top",
       paragraphs: [
         "When I started following AI again, the volume of information quickly became overwhelming. There was a new model, agent, or open-source project every day. A longer list of saved links didn’t mean I knew how to use any of them.",
         "Now, when I find a tool, I first ask what problem it solves and try it on a real task. Useful ones stay; the others can wait. Sometimes a flow that looks effortless in a demo gets stuck on my own material and constraints. That is useful to learn too.",
@@ -276,12 +281,12 @@ export const readingEntries: Record<FullLocale, ReadingEntry[]> = {
 export const fieldNotes: Record<FullLocale, FieldNote[]> = {
   zh: [
     { id: "basket", label: "工作中的观察", title: "什么时候递一个购物篮", body: "顾客手上已经拿着商品时，递篮子更容易被接受；还在观望时，往往会拒绝。有些人喜欢自己逛，有些人希望有人讲解。我开始先观察，再决定什么时候靠近。" },
-    { id: "worth-solving", label: "8 月 19 日 · 记录", title: "先判断，这个问题值得做吗", body: "开始之前，问清多少人遇到、多久遇到一次、愿意付出什么。判断之后就尽快动手，让现实告诉我对不对。FinalAce 也让我继续想：集中在期末的需要，能怎样被满足？" },
+    { id: "worth-solving", label: "8 月 19 日 · 记录", title: "先判断，这个问题值得做吗", body: "开始之前，问清多少人遇到、多久遇到一次、愿意付出什么。判断之后就尽快动手，让现实告诉我对不对。FinalACE 也让我继续想：集中在期末的需要，能怎样被满足？" },
     { id: "cloudy-lake", label: "4 月 · 新疆", title: "阴天的赛里木湖也很好", body: "连续开车累了，就不赶日出。湖面雾蒙蒙的，坐在旁边发呆也很好。售票口保安担心我找不到入口，让我迷路时打视频给他；我把这份善意也记下来了。" },
   ],
   en: [
     { id: "basket", label: "An observation at work", title: "When to offer a shopping basket", body: "People were more likely to take a basket once they were already holding products, and often declined while still browsing. Some wanted space; others wanted an explanation. I began watching first, then deciding when to approach." },
-    { id: "worth-solving", label: "August 19 · A note", title: "First, is this problem worth solving?", body: "Before starting, ask how many people face it, how often, and what they would give to solve it. Then act quickly enough for reality to test the judgment. FinalAce keeps me thinking about a need concentrated around exams." },
+    { id: "worth-solving", label: "August 19 · A note", title: "First, is this problem worth solving?", body: "Before starting, ask how many people face it, how often, and what they would give to solve it. Then act quickly enough for reality to test the judgment. FinalACE keeps me thinking about a need concentrated around exams." },
     { id: "cloudy-lake", label: "April · Xinjiang", title: "Sayram Lake was lovely under clouds, too", body: "Tired from driving, I let the sunrise go. Sitting beside the misty lake was enough. A guard at the ticket office worried I might miss the entrance and offered to take a video call if I got lost. I kept a note of that kindness too." },
   ],
 };
@@ -292,11 +297,11 @@ export const experiments: Record<FullLocale, Experiment[]> = {
   en: [
     { id: "ai-visibility", name: "AI visibility", area: "AI / brand analysis", question: "How do AI answers describe a brand?", status: "Exploration", note: "Exploring how AI answers describe brands. No published results yet." },
     { id: "browser-tools", name: "Browser tools", area: "Everyday utilities", question: "Which small browser tasks could be easier?", status: "Exploration", note: "Small browser tools for repetitive tasks. Still figuring out which ones are worth keeping." },
-    { id: "3d-printing", name: "Campus 3D printing", area: "Digital → physical", question: "How does an uploaded file become a printed object?", status: "In progress", note: "Helping connect file uploads to campus printers through product design and testing." },
+    { id: "mac-notch", name: "Mac Notch", area: "macOS", question: "What can fit around the Mac notch?", status: "Desktop tool", note: "A small Mac utility built around the display notch. I shared a look at it in the Featured section of my LinkedIn profile." },
   ],
   zh: [
     { id: "ai-visibility", name: "AI 可见度", area: "AI / 品牌分析", question: "AI 的回答会怎样描述一个品牌？", status: "探索中", note: "看看 AI 的回答怎样描述品牌。还在探索，暂时没有公开结果。" },
     { id: "browser-tools", name: "浏览器小工具", area: "日常小问题", question: "浏览器里的哪些重复操作可以省下来？", status: "探索中", note: "给浏览器里的重复操作做点小工具。还在试哪些值得留下。" },
-    { id: "3d-printing", name: "校园 3D 打印", area: "从屏幕到实物", question: "一个上传的文件，怎样变成手里的实物？", status: "正在参与", note: "参与产品设计和测试，把文件上传接到校园里的打印机。" },
+    { id: "mac-notch", name: "Mac Notch", area: "macOS", question: "屏幕刘海附近能放些什么？", status: "桌面工具", note: "一个围绕 Mac 屏幕刘海做的小工具。我在领英的精选内容里分享了它的样子。" },
   ],
 };

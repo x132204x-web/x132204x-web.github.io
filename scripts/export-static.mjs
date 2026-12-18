@@ -1,6 +1,7 @@
 import { cp, mkdir, rm, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { portfolioTitle, personalSummary } from "../app/full-content.ts";
 import { retiredRoutes, routes } from "./static-routes.mjs";
 import { staticNavigationScript } from "./static-navigation.mjs";
 
@@ -21,13 +22,22 @@ function escapeHtml(value) {
 
 function redirectPage(target) {
   const safeTarget = escapeHtml(target);
-  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=${safeTarget}"><link rel="canonical" href="${safeTarget}"><title>正在跳转 · Redirecting</title></head><body><p><a href="${safeTarget}">继续浏览 · Continue</a></p></body></html>`;
+  const home = target === "/en/full/";
+  const title = home ? escapeHtml(portfolioTitle.en) : "正在跳转";
+  const preview = home ? `
+    <meta name="description" content="${escapeHtml(personalSummary.en)}">
+    <meta property="og:title" content="${title}">
+    <meta property="og:description" content="${escapeHtml(personalSummary.en)}">
+    <meta property="og:url" content="https://x132204x-web.github.io/en/full/">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://x132204x-web.github.io/ashley-en.jpg">
+    <meta name="twitter:card" content="summary_large_image">` : "";
+  return `<!doctype html><html><head><meta charset="utf-8">${preview}<meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=${safeTarget}"><link rel="canonical" href="${safeTarget}"><title>${title}</title></head><body><p><a href="${safeTarget}">继续浏览 · Continue</a></p></body></html>`;
 }
 
 async function writePage(route, html) {
-  // The shared layout defaults to Chinese; exported English documents need the
-  // language on the root element as well as on their localized content.
-  const language = /^\/en(?:\/|$)/.test(route) ? "en" : "zh-CN";
+  // Give each exported document the language of its destination.
+  const language = route === "/" || /^\/en(?:\/|$)/.test(route) ? "en" : "zh-CN";
   html = html.replace(/<html\b([^>]*)>/i, (_, attributes) => {
     const cleanAttributes = attributes.replace(/\s+lang=(?:"[^"]*"|'[^']*')/i, "");
     return `<html${cleanAttributes} lang="${language}">`;
