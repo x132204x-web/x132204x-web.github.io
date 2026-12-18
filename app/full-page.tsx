@@ -1,6 +1,7 @@
 import { fullArticles, fullProjects, travelEntries, readingEntries, experiments } from "./full-content";
 import { resumeData, type ResumeLocale } from "./resume-data";
 import { FullHeader, FullFooter } from "./full-shell";
+import { CloudCatalogDemo } from "./cloud-catalog-demo";
 import { NotebookAlbum, ReadingAnnotations } from "./full-interactions";
 import "./full.css";
 import "./portfolio.css";
@@ -50,10 +51,13 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
           <span id="lab" className="pb-anchor" /><span id="exploration" className="pb-anchor" /><span id="collaboration" className="pb-anchor" /><span id="process" className="pb-anchor" />
           <div className="pb-section-head"><h2 id="pf-work-title">{zh ? "做过的，和正在试的。" : "Things I’ve made & tried."}</h2></div>
           <div className="pf-project-grid">{projects.map(project => <article className="pf-project" key={project.slug}>
-            <a className="pf-project-image" href={`${base}projects/${project.slug}/`} aria-label={zh ? `查看${project.name}项目` : `Read about ${project.name}`}>
-              {project.images?.length ? <img src="/finalace-home.png" alt={zh ? "FinalAce 复习工作台首页" : "FinalAce study workspace homepage"} width="1353" height="1070" loading="lazy" />
-                : <div className="pf-catalog-flow"><span>{zh ? "云品册" : "Cloud Catalog"}</span><p>{zh ? "商品资料\n↓\n团队维护\n↓\n分享给客户" : "Product details\n↓\nTeam updates\n↓\nShare with customers"}</p><small>{zh ? "工作流程示意" : "A workflow sketch"}</small></div>}
-            </a>
+            {project.slug === "cloud-catalog" ? (
+              <div className="pf-project-image"><CloudCatalogDemo locale={locale} compact /></div>
+            ) : (
+              <a className="pf-project-image" href={`${base}projects/${project.slug}/`} aria-label={zh ? `查看${project.name}项目` : `Read about ${project.name}`}>
+                <img src="/finalace-home.png" alt={zh ? "FinalAce 复习工作台首页" : "FinalAce study workspace homepage"} width="1353" height="1070" loading="lazy" />
+              </a>
+            )}
             <div className="pf-project-heading"><h3><a href={`${base}projects/${project.slug}/`}>{project.name} ↗</a></h3><span className="pb-status">{project.status}</span></div>
             <p>{project.slug === "finalace" ? (zh ? "期末资料越堆越多，我就做了一个 AI 复习工具。上传、整理、练习，再看看哪里还没学会。" : "My lecture slides were piling up, so I built an AI study tool. Upload, organize, practice, and find what needs another look.") : (zh ? "帮商家把商品资料放在一起。我参与表单、批量导入和团队协作流程。" : "A shared product catalog for small merchants. I worked on forms, bulk import, and team flows.")}</p>
           </article>)}</div>

@@ -72,6 +72,23 @@ test("both full sites publish the notebook and all project and article entrances
   }
 });
 
+test("Cloud Catalog plays on demand in both work sections and case studies", async () => {
+  for (const locale of ["zh", "en"]) {
+    for (const route of [`/${locale}/full`, `/${locale}/full/projects/cloud-catalog`]) {
+      const html = await output(route);
+      const video = html.match(/<video\b[^>]*>/)?.[0];
+      assert.ok(video, route);
+      assert.match(video, /src="\/cloud-catalog\.mp4"/);
+      assert.match(video, /poster="\/cloud-catalog\.jpg"/);
+      assert.match(video, /\bcontrols\b/i);
+      assert.match(video, /\bplaysinline\b/i);
+      assert.match(video, /preload="none"/);
+      assert.doesNotMatch(video, /\bautoplay\b/i);
+      assert.match(html, locale === "zh" ? /保温杯/ : /tumbler/);
+    }
+  }
+});
+
 test("all localized details render their content, collection return and language counterpart", async () => {
   for (const locale of ["zh", "en"]) {
     const other = locale === "zh" ? "en" : "zh";

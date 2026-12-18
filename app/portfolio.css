@@ -203,10 +203,15 @@
 .pf-project-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--space-xl); }
 .pf-project-image { display: block; background: var(--color-wash); padding: var(--space-lg); border-radius: var(--radius-card); }
 .pf-project-image img { width: 100%; height: auto; aspect-ratio: 1353 / 1070; object-fit: contain; }
-.pf-catalog-flow { aspect-ratio: 1353 / 1070; display: flex; flex-direction: column; justify-content: space-between; }
-.pf-catalog-flow > span { font: 600 var(--text-md)/1.4 var(--font-display); }
-.pf-catalog-flow p { white-space: pre-line; font: 600 clamp(1.3rem, 2.3vw, 2rem)/1.25 var(--font-display); letter-spacing: -.025em; }
-.pf-catalog-flow small { font-size: var(--text-xs); color: var(--color-ink-2); }
+.catalog-demo { display: flex; flex-direction: column; gap: var(--space-sm); font-size: var(--text-sm); }
+.catalog-demo figcaption { display: flex; justify-content: space-between; align-items: baseline; }
+.catalog-demo figcaption span:first-child { font: 600 var(--text-md)/1.4 var(--font-display); }
+.catalog-demo figcaption span:last-child { color: var(--color-ink-2); font-size: var(--text-xs); }
+.catalog-demo video { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--radius-card); }
+.catalog-demo video:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.pf-project-image .catalog-demo { aspect-ratio: 1353 / 1070; justify-content: center; }
+.full-detail .catalog-demo { max-width: 960px; margin: var(--space-lg) auto 0; }
+.full-detail .catalog-demo p { max-width: 80ch; line-height: 1.7; color: var(--color-ink-2); }
 .pf-project-heading { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm); margin-top: var(--space-md); }
 .pf-project h3 { font: 600 var(--text-xl)/1.4 var(--font-display); letter-spacing: -.035em; }
 .pf-project-heading > span { font-size: var(--text-xs); color: var(--color-ink-2); }
@@ -247,7 +252,6 @@
   .pf-project-image { padding: var(--space-sm); }
   .pf-project-heading { flex-wrap: nowrap; }
   .pf-project h3 { font-size: var(--text-lg); }
-  .pf-catalog-flow p { font-size: var(--text-xl); }
   .pf-experiments { grid-template-columns: minmax(0,1fr); gap: var(--space-sm); }
   .pf-work { padding-bottom: var(--space-xl); }
   .pf-contact { display: grid; grid-template-columns: minmax(0,1fr); gap: var(--space-xs); }
