@@ -12,8 +12,7 @@ export type ResumeProject = {
   slug: string;
   name: string;
   category: string;
-  status: string;
-  summary: string;
+  period?: string;
   role: string;
   highlights: readonly string[];
   publicUrl?: string;
@@ -30,12 +29,14 @@ export type ResumeExperience = {
 export type ResumeData = {
   name: string;
   alternateName: string;
+  downloadName: string;
   title: string;
   summary: string;
   location: string;
   education: readonly ResumeEducation[];
   projects: readonly ResumeProject[];
-  experiences: readonly ResumeExperience[];
+  internships: readonly ResumeExperience[];
+  activities: readonly ResumeExperience[];
   skills: readonly { category: string; items: readonly string[] }[];
   contact: {
     email: string;
@@ -47,9 +48,7 @@ export type ResumeData = {
   };
 };
 
-// Both resume pages and their print views use this module. Facts come from the
-// existing home/profile pages, project-data.ts, and Ashley’s confirmed internship;
-// no impact metrics are added.
+// The homepage, online résumés and both downloads share these records.
 const contact: ResumeData["contact"] = {
   email: "Ashleyx17@proton.me",
   phone: "13725293628",
@@ -59,84 +58,87 @@ const contact: ResumeData["contact"] = {
   linkedin: "https://www.linkedin.com/in/ashley-xia17/",
 };
 
-const universityPeriod = "2024 — 2028";
 const finalAceUrl = "https://finalace.online";
 
 export const resumeData: Record<ResumeLocale, ResumeData> = {
   zh: {
     name: "夏诗淇",
     alternateName: "Ashley Xia",
-    title: "AI 产品设计与开发 · 中英双语",
-    summary:
-      "我独立设计并上线了 AI 复习工具 FinalACE，也参与了云品册和校园 3D 打印平台的产品设计。正在寻找 AI 产品或商务方向的实习机会。",
-    location: "北京，中国",
+    downloadName: "夏诗淇-中国农业大学-2028届-AI产品与商务运营实习.pdf",
+    title: "求职意向｜AI 产品经理实习生 · 商务运营实习生",
+    summary: "我喜欢拿自己的问题试新工具。备考时，我想知道 AI 能不能帮我找出没学懂的地方，于是做了 FinalACE，再请朋友试用，看看他们在哪一步卡住。",
+    location: "北京",
     education: [
+      {
+        school: "中国农业大学",
+        degree: "地理信息科学 · 本科",
+        period: "2024 — 2028（预计毕业）",
+        location: "北京",
+        notes: ["GPA 3.56 / 4.0"],
+      },
       {
         school: "加州大学圣迭戈分校（UC San Diego）",
         degree: "国际商务 · 交换生",
         period: "2026.09 — 2026.12",
         location: "美国圣迭戈",
-        notes: [],
+        notes: ["在 GIS 空间分析课程中用 ArcGIS 完成租金制图、洪泛区叠加分析与地址匹配。"],
       },
+    ],
+    internships: [
       {
-        school: "中国农业大学",
-        degree: "本科 · 地理信息科学",
-        period: universityPeriod,
-        location: "北京",
-        notes: ["GPA 3.56 / 4.0", "IELTS 6.5 · 大学英语四、六级 600+"],
+        id: "zhijian-internship",
+        organization: "智健启能科技有限公司",
+        role: "技术实习生 · AI 健康方向",
+        period: "2026.07 — 2026.09",
+        highlights: [
+          "参与 AI 健康类应用和微信小程序的界面设计与开发，调整网站页面布局，协助处理数据库相关任务。",
+        ],
       },
     ],
     projects: [
       {
         slug: "finalace",
         name: "FinalACE",
-        category: "大学生 AI 复习工作台",
-        status: "已上线，持续迭代",
-        summary: "将分散的课程资料转化为知识整理、练习和错题复盘的学习流程。",
-        role: "产品定位与需求分析 · PRD 与交互流程 · AI Workflow · 全栈开发",
+        category: "AI 备考工具",
+        role: "独立设计与开发",
         highlights: [
-          "从自己的复习习惯出发，编写需求文档，设计并开发了从上传课件到练习、复盘错题的完整流程。",
-          "邀请朋友试用，观察他们在哪一步停下来，继续改进注册、文件解析和答题反馈。",
+          "为帮助学生发现复习盲区，撰写产品需求文档（PRD），借助 AI 编程工具在 5 天内完成首版。",
+          "设计从课件上传、AI 按章节出题到错题复习的完整流程，支持学生查看答题解析并重练错题。",
+          "邀请朋友试用，记录登录和答题时遇到的问题。第二轮内测加入反馈入口，调整课程页、学习看板和 AI 助手。",
         ],
         publicUrl: finalAceUrl,
       },
       {
         slug: "cloud-catalog",
         name: "云品册",
-        category: "中小商家产品资料与协作工具",
-        status: "持续迭代",
-        summary: "集中管理商品图片、SKU、价格和规格，支持团队维护与客户只读分享。",
-        role: "需求与体验梳理 · 商品表单设计 · 批量导入与企业协作流程",
+        category: "中小商家商品画册小程序",
+        role: "团队项目 · 产品设计",
         highlights: [
-          "参与梳理小程序的商品表单、保存操作、批量导入、企业入驻和成员邀请流程。",
-          "产品已完成商品目录、批量导入、成员协作与客户只读分享等主要流程，持续优化录入和协作体验。",
+          "参与设计商品表单和批量导入流程，将相册图片与表格中的规格关联，支持按名称或 SKU 检索。",
+          "梳理企业入驻和成员邀请流程，区分团队可编辑信息与客户只读内容，避免在对外画册中展示供应商和内部备注。",
+        ],
+      },
+      {
+        slug: "campus-3d-printing",
+        name: "校园 3D 打印平台",
+        category: "校园服务小程序",
+        role: "团队项目 · 产品设计与测试",
+        period: "2026.06 — 至今",
+        highlights: [
+          "参与设计两种下单流程，协调开发并测试报价、审核和下单环节。",
+          "自带 STL 文件时，用户可先查看费用和耗时预估，待管理员核价后下单。已审核的社区模型可直接选色下单。",
         ],
       },
     ],
-    experiences: [
-      {
-        id: "zhijian-internship",
-        organization: "智健启能科技有限公司",
-        role: "技术实习生 · AI 健康方向",
-        period: "2026.07 — 2026.09",
-        highlights: ["参与 AI 健康方向的小程序和 App 设计与搭建。"],
-      },
-      {
-        id: "campus-3d-printing",
-        organization: "校园 3D 打印平台",
-        role: "产品与开发",
-        period: "2026.06 — 至今",
-        highlights: [
-          "参与微信小程序的需求分析和产品设计，协调开发与测试，梳理自有 STL 模型审核报价和社区模型直接下单两条流程。",
-        ],
-      },
+    activities: [
       {
         id: "career-office",
         organization: "中国农业大学就业创新办公室",
         role: "学生助管",
         period: "2025.09 — 至今",
         highlights: [
-          "负责企业信息审核、招聘会策划执行与数据整理，对接企业、师生和校内部门。",
+          "审核企业信息和招聘公告，使用 Excel 核对、分类并汇总招聘数据。",
+          "参与百余家企业到场的校园招聘会，协助解答企业咨询、办理签到和引导学生。",
         ],
       },
       {
@@ -145,100 +147,96 @@ export const resumeData: Record<ResumeLocale, ResumeData> = {
         role: "课程导师 · 队记总负责人",
         period: "2025.04 — 2025.07",
         highlights: [
-          "设计并教授地理、烹饪和科学课程，统筹活动记录与结项报告，组织每日团队复盘。",
+          "设计并讲授地理、烹饪和科学课程，根据试讲反馈调整教案。组织每日复盘，统筹活动记录并撰写结项报告。",
         ],
       },
     ],
     skills: [
-      {
-        category: "产品与设计",
-        items: ["需求分析", "PRD", "用户流程与信息架构", "交互设计与原型"],
-      },
-      {
-        category: "开发与 AI",
-        items: ["Next.js", "前端组件化", "Cursor / Codex", "Prompt Engineering / AI Workflow"],
-      },
-      {
-        category: "数据与协作",
-        items: ["Python（基础）/ SQL", "Excel", "空间数据", "结构化信息管理"],
-      },
+      { category: "产品与开发", items: ["需求分析与 PRD", "原型设计", "用户测试", "Cursor、Codex 辅助开发", "Next.js、TypeScript"] },
+      { category: "AI 工具实践", items: ["在开发中试用新工具，对照需求检查输出，分析偏差并调整提示词和上下文。"] },
+      { category: "数据分析", items: ["Excel 数据核对与统计", "SQL", "Python（基础）", "ArcGIS Pro", "QGIS"] },
+      { category: "语言能力", items: ["普通话", "粤语", "英语（雅思 6.5，大学英语四、六级均 600 分以上）"] },
     ],
     contact,
   },
   en: {
     name: "Ashley Xia",
     alternateName: "夏诗淇",
-    title: "AI product builder · Mandarin and English",
-    summary:
-      "I built FinalACE for exam prep and helped design a shared catalog for merchants. I am seeking internships in AI product or business.",
+    downloadName: "Ashley-Xia-Product-and-Business-Internships.pdf",
+    title: "AI Product Management & Business Operations Internships",
+    summary: "I try new AI tools on problems I can test myself. While studying for exams, I wondered whether AI could spot gaps in my understanding. I built FinalACE and invited friends to test it.",
     location: "Beijing, China",
     education: [
+      {
+        school: "China Agricultural University",
+        degree: "Undergraduate · Geographic Information Science",
+        period: "2024 — 2028 (expected)",
+        location: "Beijing, China",
+        notes: ["GPA 3.56 / 4.0"],
+      },
       {
         school: "UC San Diego",
         degree: "International Business · Exchange student",
         period: "Sep 2026 — Dec 2026",
         location: "San Diego, CA",
-        notes: [],
+        notes: ["Used ArcGIS to map census rent data, overlay floodplains and geocode addresses in GIS II labs."],
       },
+    ],
+    internships: [
       {
-        school: "China Agricultural University",
-        degree: "Undergraduate · Geographic Information Science",
-        period: universityPeriod,
-        location: "Beijing, China",
-        notes: ["GPA 3.56 / 4.0", "IELTS 6.5 · CET-4 / CET-6: 600+"],
+        id: "zhijian-internship",
+        organization: "Zhijian Qineng Technology Co., Ltd.",
+        role: "Technology Intern · AI Health",
+        period: "Jul 2026 — Sep 2026",
+        highlights: [
+          "Helped design and build interfaces for AI health apps and WeChat mini programs, revised website layouts and assisted with database work.",
+        ],
       },
     ],
     projects: [
       {
         slug: "finalace",
         name: "FinalACE",
-        category: "AI study workspace for university students",
-        status: "Live · Iterating",
-        summary: "Turns scattered course materials into a study flow for organizing knowledge, practicing, and reviewing mistakes.",
-        role: "Product definition · PRDs and user flows · AI workflows · Full-stack development",
+        category: "AI study tool",
+        role: "Independent product design and development",
         highlights: [
-          "Designed, built, and launched a tool that turns lecture files into practice questions and saves mistakes.",
-          "Watched friends try the beta to identify friction in sign-up and answer feedback.",
+          "Wrote a product requirements document and built the first version in five days with AI coding tools.",
+          "Designed a study flow that turns lecture files into chapter quizzes with explanations and repeat practice.",
+          "Watched friends test sign-in and quizzes. Added a feedback channel for the second beta and revised the course pages, dashboard and AI study assistant.",
         ],
         publicUrl: finalAceUrl,
       },
       {
         slug: "cloud-catalog",
         name: "Cloud Catalog",
-        category: "Product catalog and collaboration tool for small merchants",
-        status: "Iterating",
-        summary: "Centralizes product images, SKUs, prices, and specifications for team maintenance and read-only customer sharing.",
-        role: "Requirements and experience mapping · Product forms · Bulk import and team collaboration flows",
+        category: "WeChat catalog for merchants",
+        role: "Team · Product design",
         highlights: [
-          "Mapped product forms, saving, bulk imports, onboarding, and team invitations for a WeChat mini program.",
-          "The team can update product records and share a read-only catalog with customers.",
+          "Helped design product forms and bulk imports so sales teams could combine photos and spreadsheets in a catalog searchable by name or SKU.",
+          "Mapped team onboarding and invitations. Customer views kept supplier details and internal notes private.",
+        ],
+      },
+      {
+        slug: "campus-3d-printing",
+        name: "Campus 3D Printing Platform",
+        category: "WeChat mini program",
+        role: "Team · Design and testing",
+        period: "Jun 2026 — Present",
+        highlights: [
+          "Helped design two ordering flows, coordinated development and tested pricing and checkout.",
+          "Students can request a quote for an STL file or order a pre-approved model at a fixed price.",
         ],
       },
     ],
-    experiences: [
-      {
-        id: "zhijian-internship",
-        organization: "Zhijian Qineng Technology Co., Ltd.",
-        role: "Technology Intern · AI Health",
-        period: "Jul 2026 — Sep 2026",
-        highlights: ["Helped design and build mini programs and apps for AI health products."],
-      },
-      {
-        id: "campus-3d-printing",
-        organization: "Campus 3D Printing Platform",
-        role: "Product & Development",
-        period: "Jun 2026 — Present",
-        highlights: [
-          "Help design and test a WeChat mini program for campus 3D printing. Coordinate development for custom STL uploads and direct orders from the model library.",
-        ],
-      },
+    activities: [
       {
         id: "career-office",
-        organization: "Career & Innovation Office, China Agricultural University",
-        role: "Student Assistant",
+        organization: "China Agricultural University",
+        role: "Student Assistant · Employment and Innovation Office",
         period: "Sep 2025 — Present",
         highlights: [
-          "Review employer information and coordinate career fairs with companies and campus teams.",
+          "Verify employer listings and compile recruiting statistics in Excel.",
+          "Support employer check-in and guide students at career fairs with 100+ employers.",
         ],
       },
       {
@@ -247,23 +245,15 @@ export const resumeData: Record<ResumeLocale, ResumeData> = {
         role: "Volunteer Teacher · Documentation Lead",
         period: "Apr 2025 — Jul 2025",
         highlights: [
-          "Taught geography, cooking, and science. Led daily team reflections and prepared the final report.",
+          "Taught geography, cooking and science. Led daily team reviews and compiled the final report.",
         ],
       },
     ],
     skills: [
-      {
-        category: "Product & Design",
-        items: ["Requirements analysis", "PRDs", "User flows and information architecture", "Interaction design and prototyping"],
-      },
-      {
-        category: "Development & AI",
-        items: ["Next.js", "Frontend components", "Cursor / Codex", "Prompt engineering / AI workflows"],
-      },
-      {
-        category: "Data & Collaboration",
-        items: ["Python (basic) / SQL", "Excel", "Spatial data", "Structured information management"],
-      },
+      { category: "Product & code", items: ["PRDs", "Prototyping", "Usability testing", "Cursor", "Codex", "Next.js", "TypeScript"] },
+      { category: "AI workflow", items: ["Test new tools on coding tasks, check results against requirements and refine prompts."] },
+      { category: "Data", items: ["Excel", "SQL", "Basic Python", "ArcGIS Pro", "QGIS"] },
+      { category: "Languages", items: ["Mandarin", "Cantonese", "English (IELTS 6.5)"] },
     ],
     contact,
   },

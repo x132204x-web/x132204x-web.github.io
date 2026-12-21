@@ -27,37 +27,47 @@ const funFacts = {
 
 function Experience({ locale }: { locale: ResumeLocale }) {
   const zh = locale === "zh";
-  const { education, experiences } = resumeData[locale];
-  const [exchange, university] = education;
-  const timeline = [
-    exchange,
-    ...experiences.filter(item => item.id !== "campus-3d-printing"),
-    university,
+  const { education, internships, activities, downloadName } = resumeData[locale];
+  const groups = [
+    { id: "education", title: zh ? "教育背景" : "Education", items: education },
+    { id: "internship", title: zh ? "实习经历" : "Internship", items: internships },
+    { id: "activities", title: zh ? "校园与社会实践" : "Campus & volunteering", items: activities },
   ];
 
   return (
-    <section id="experience" className="pf-timeline pb-wrap" aria-labelledby="experience-title">
-      <div>
-        <h2 id="experience-title">{zh ? "学习与经历" : "Experience & education"}</h2>
-        <a className="pf-link" href={`/${locale}/`}>{zh ? "查看简历" : "View résumé"} ↗</a>
-      </div>
-      <ol>
-        {timeline.map(item => {
-          const job = "organization" in item;
-          const title = job ? item.organization : item.school;
-          return (
-            <li key={title} id={job && item.id === "zhijian-internship" ? "internship" : undefined}>
-              <span>{item.period}</span>
-              <div>
-                <h3>{title}</h3>
-                <p>{job ? item.role : item.degree}</p>
-                {job && <p>{item.highlights[0]}</p>}
+    <div className="pb-wrap pf-background" id="experience">
+      {groups.map(group => (
+        <section key={group.id} className="pf-timeline" id={group.id} aria-labelledby={`${group.id}-title`}>
+          <div>
+            <h2 id={`${group.id}-title`}>{group.title}</h2>
+            {group.id === "education" && (
+              <div className="pf-links">
+                <a className="pf-link" href={`/${locale}/`}>{zh ? "查看简历" : "View résumé"} ↗</a>
+                <a className="pf-link" href={`/resume-xia-shiqi-${locale}.pdf`} download={downloadName}>
+                  {zh ? "下载中文简历 PDF" : "Download PDF"} ↓
+                </a>
               </div>
-            </li>
-          );
-        })}
-      </ol>
-    </section>
+            )}
+          </div>
+          <ol>
+            {group.items.map(item => {
+              const job = "organization" in item;
+              const title = job ? item.organization : item.school;
+              return (
+                <li key={title}>
+                  <span>{item.period}</span>
+                  <div>
+                    <h3>{title}</h3>
+                    <p>{job ? item.role : item.degree}</p>
+                    {job && <p>{item.highlights[0]}</p>}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      ))}
+    </div>
   );
 }
 
@@ -65,7 +75,7 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
   const zh = locale === "zh";
   const data = resumeData[locale];
   const projects = fullProjects[locale];
-  const printing = data.experiences.find(item => item.id === "campus-3d-printing");
+  const printing = data.projects.find(item => item.slug === "campus-3d-printing");
   const articles = fullArticles[locale];
   const base = `/${locale}/full/`;
   return (
@@ -83,8 +93,11 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
               </em>{zh ? "。" : "."}
             </h1>
             <p className="pf-bio">{zh
-              ? <>我喜欢从身边的小麻烦出发，做实用的 <strong>AI 产品</strong>。我在中国农业大学读地理信息科学，曾到加州大学圣迭戈分校交换一学期，学习国际商务。</>
-              : <>I build <strong>AI products</strong> around problems I run into. I study Geographic Information Science at China Agricultural University and spent a semester studying International Business at UC San Diego.</>}</p>
+              ? <>每次发现新的 <strong>AI 工具</strong>，我都想拿手边的难题试一试。期末复习时，我好奇它能不能从课件里出题，帮我找到没学懂的地方。于是我做了 FinalACE。</>
+              : <>When I discover a new <strong>AI tool</strong>, I want to try it on a real problem. Could it quiz me on my lecture slides and show me what I’d missed? That question led me to build FinalACE.</>}</p>
+            <p className="pf-bio">{zh
+              ? "我在中国农业大学读地理信息科学，曾到加州大学圣迭戈分校交换，学习国际商务。"
+              : "I study Geographic Information Science at China Agricultural University and spent a semester studying International Business at UC San Diego."}</p>
             <nav className="pf-links" aria-label={zh ? "从这里开始" : "Start here"}>
               <a className="work-link" href="#projects">{zh ? "看看我的项目" : "Explore my work"} <span aria-hidden="true">↓</span></a>
               <a href={`/${locale}/`}>{zh ? "简历" : "Résumé"} <span aria-hidden="true">↗</span></a>
@@ -134,7 +147,7 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
           {printing && (
             <article className="pf-printing" id="campus-3d-printing" aria-labelledby="printing-title">
               <div>
-                <h3 id="printing-title">{printing.organization}</h3>
+                <h3 id="printing-title">{printing.name}</h3>
                 <p className="printing-role">{zh ? "团队项目 · 微信小程序" : "Team project · WeChat mini program"}</p>
                 <p>{zh
                   ? "有的同学自己建好了模型，有的只是想印个喜欢的小挂件。我参与了小程序的需求梳理和产品设计，也负责协调开发、测试下单流程。"
@@ -171,7 +184,11 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
             </article>
           )}
           <div className="pf-experiments">
-            <h3>{zh ? "小实验" : "Experiments"}</h3>
+            <div>
+              <h3>{zh ? "小实验" : "Experiments"}</h3>
+              <p>{zh ? "我喜欢试新东西，也会记下它在哪一步帮了忙，又在哪一步让我失望。" : "I keep notes on what surprised me, what worked and where I got stuck."}</p>
+              <a className="pf-link" href={`${base}articles/my-ai-workflow/`}>{zh ? "我怎么试用 AI 工具" : "How I test new AI tools"} ↗</a>
+            </div>
             <div>{experiments[locale].map(item => (
               <details className="pf-experiment" key={item.id}>
                 <summary><span>{item.name}</span><small>{item.status}</small><span className="pb-plus" aria-hidden="true">＋</span></summary>

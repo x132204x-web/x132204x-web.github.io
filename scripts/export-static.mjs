@@ -53,6 +53,8 @@ async function writePage(route, html) {
 await rm(outputDir, { recursive: true, force: true });
 await mkdir(outputDir, { recursive: true });
 await cp(join(projectDir, "dist/client"), outputDir, { recursive: true });
+// Preserve the original Chinese download URL for bookmarks and shared applications.
+await cp(join(outputDir, "resume-xia-shiqi-zh.pdf"), join(outputDir, "resume-xia-shiqi.pdf"));
 await rm(join(outputDir, "_headers"), { force: true });
 await rm(join(outputDir, ".assetsignore"), { force: true });
 await rm(join(outputDir, ".vite"), { recursive: true, force: true });

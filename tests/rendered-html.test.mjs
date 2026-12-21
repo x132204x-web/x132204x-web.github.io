@@ -70,6 +70,37 @@ test("both resumes retain their facts, matching PDFs and language-specific full-
   }
 });
 
+test("résumés distinguish education, employment, projects and campus activities", async () => {
+  for (const locale of ["zh", "en"]) {
+    const html = await output(`/${locale}`);
+    const sections = Array.from(html.matchAll(/<section class="resume-section" id="([^"]+)"[\s\S]*?<\/section>/g));
+    assert.deepEqual(sections.map(match => match[1]), ["education", "experience", "work", "activities", "skills"]);
+    const [education, internship, work, activities] = sections.map(match => match[0]);
+    const school = locale === "zh" ? "中国农业大学" : "China Agricultural University";
+    assert.ok(education.indexOf(school) >= 0 && education.indexOf(school) < education.indexOf("UC San Diego"));
+    assert.equal(internship.match(/<article /g).length, 1);
+    assert.match(internship, /Zhijian Qineng|智健启能/);
+    assert.match(work, /FinalACE/);
+    assert.match(work, /Cloud Catalog|云品册/);
+    hasLink(work, `/${locale}/full/#campus-3d-printing`);
+    assert.match(activities, /Student Assistant|学生助管/);
+    assert.match(activities, /Volunteer Teacher|课程导师/);
+    assert.match(html, /求职意向|AI Product Management/);
+    const homepage = await output(`/${locale}/full`);
+    for (const id of ["education", "internship", "activities"]) {
+      assert.ok(homepage.includes(`id="${id}"`));
+    }
+    hasLink(homepage, `/resume-xia-shiqi-${locale}.pdf`);
+  }
+});
+
+test("the original Chinese PDF link serves the current résumé", async () => {
+  const [legacy, current] = await Promise.all(["resume-xia-shiqi.pdf", "resume-xia-shiqi-zh.pdf"].map(
+    file => readFile(new URL(`../out/${file}`, import.meta.url))
+  ));
+  assert.ok(legacy.equals(current));
+});
+
 test("both full sites publish the notebook and all project and article entrances", async () => {
   for (const locale of ["zh", "en"]) {
     const response = await render(`/${locale}/full`);

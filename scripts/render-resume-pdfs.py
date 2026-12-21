@@ -39,7 +39,7 @@ FONT_URL = (
 FONT_SHA256 = "d68bafcb48a2707749396aa12bbbd833cb70401f3a9a689fd2902c7e0d295964"
 FONT_FILENAME = "NotoSansSC-VF-Sans2.004.ttf"
 PAGE_WIDTH, PAGE_HEIGHT = A4
-MARGIN = 42
+MARGIN = 36
 CONTENT_WIDTH = PAGE_WIDTH - 2 * MARGIN
 INK = HexColor("#282420")
 BODY = HexColor("#423c36")
@@ -51,17 +51,19 @@ HEADER = HexColor("#fcf4eb")
 LABELS = {
     "zh": {
         "education": "教育背景",
-        "projects": "精选项目",
-        "experience": "实践经历",
-        "skills": "技能与工具",
-        "wechat": "微信同号",
+        "internship": "实习经历",
+        "projects": "项目经历",
+        "activities": "校园与社会实践",
+        "skills": "专业技能",
+        "portfolio": "作品集",
     },
     "en": {
         "education": "EDUCATION",
+        "internship": "INTERNSHIP",
         "projects": "SELECTED PROJECTS",
-        "experience": "EXPERIENCE",
-        "skills": "SKILLS & TOOLS",
-        "wechat": "WeChat: same as phone",
+        "activities": "CAMPUS & VOLUNTEERING",
+        "skills": "SKILLS & LANGUAGES",
+        "portfolio": "Portfolio",
     },
 }
 
@@ -97,7 +99,7 @@ def source_font():
 
 def register_fonts(data, directory):
     all_text = clean(json.dumps(data, ensure_ascii=False)) + json.dumps(LABELS, ensure_ascii=False)
-    all_text += string.printable + " · ："
+    all_text += string.printable + " · •"
     font = SourceFont(source_font())
     missing = set(ord(char) for char in all_text if not char.isspace()) - set(font.getBestCmap())
     if missing:
@@ -109,6 +111,11 @@ def register_fonts(data, directory):
     subsetter.subset(font)
     for name, weight in [("Resume", 400), ("ResumeStrong", 600)]:
         instance = instantiateVariableFont(copy.deepcopy(font), {"wght": weight}, inplace=True)
+        # ReportLab caches faces by PostScript name, which both weights inherit.
+        postscript_name = "NotoSansSC-Regular" if weight == 400 else "NotoSansSC-SemiBold"
+        for record in instance["name"].names:
+            if record.nameID == 6:
+                record.string = postscript_name.encode(record.getEncoding())
         instance.recalcTimestamp = False
         destination = directory / f"{name}.ttf"
         instance.save(destination)
@@ -128,8 +135,8 @@ class ResumePage:
         self.canvas.setCreator("Personal site / shared resume data")
         self.y = PAGE_HEIGHT - MARGIN
 
-    def paragraph(self, text, size=9.3, leading=None, color=BODY, bold=False, gap=0, width=None, x=None):
-        leading = leading or (13.7 if self.locale == "zh" else 12.6)
+    def paragraph(self, text, size=10, leading=None, color=BODY, bold=False, gap=0, width=None, x=None):
+        leading = leading or (16.5 if self.locale == "zh" else 14.1)
         style = ParagraphStyle(
             "resume", fontName="ResumeStrong" if bold else "Resume",
             fontSize=size, leading=leading, textColor=color, alignment=TA_LEFT,
@@ -145,84 +152,91 @@ class ResumePage:
         self.y -= gap
 
     def section(self, title):
-        self.y -= 8
-        self.paragraph(markup(title), size=10.2, leading=14, color=ACCENT, bold=True, gap=3)
+        self.y -= 15 if self.locale == "zh" else 12
+        self.paragraph(markup(title), size=11.6, leading=16, color=ACCENT, bold=True, gap=4)
         self.canvas.setStrokeColor(RULE)
-        self.canvas.setLineWidth(0.65)
-        self.canvas.line(MARGIN, self.y + 2, PAGE_WIDTH - MARGIN, self.y + 2)
+        self.canvas.setLineWidth(0.7)
+        self.canvas.line(MARGIN, self.y + 1, PAGE_WIDTH - MARGIN, self.y + 1)
         self.y -= 5
 
-    def dated_heading(self, title, period):
-        date_size = 8.2
-        date_width = pdfmetrics.stringWidth(clean(period), "Resume", date_size)
-        self.canvas.setFillColor(MUTED)
-        self.canvas.setFont("Resume", date_size)
-        self.canvas.drawRightString(PAGE_WIDTH - MARGIN, self.y - 11, clean(period))
-        self.paragraph(markup(title), size=10, leading=14, color=INK, bold=True,
-                       width=CONTENT_WIDTH - date_width - 16, gap=2)
+    def entry(self, name, role, period="", url=None):
+        # Emit the title before its dates so the extracted text follows reading order.
+        top = self.y
+        date_size = 9
+        right_text = url.removeprefix("https://") if url else clean(period)
+        date_width = pdfmetrics.stringWidth(right_text, "Resume", date_size)
+        heading = f'<b>{markup(name)}</b>  <font color="#675e57" size="9.4">  /  {markup(role)}</font>'
+        self.paragraph(heading, size=10.6, leading=15, color=INK,
+                       width=CONTENT_WIDTH - date_width - 10, gap=3)
+        if right_text:
+            self.canvas.setFillColor(ACCENT if url else MUTED)
+            self.canvas.setFont("Resume", date_size)
+            right = PAGE_WIDTH - MARGIN
+            self.canvas.drawRightString(right, top - 11, right_text)
+            if url:
+                self.canvas.linkURL(url, (right - date_width, top - 14, right, top))
+
+    def bullets(self, highlights):
+        for text in highlights:
+            self.canvas.setFont("Resume", 9)
+            self.canvas.setFillColor(ACCENT)
+            self.canvas.drawString(MARGIN, self.y - 11, "•")
+            self.paragraph(markup(text), x=MARGIN + 11, width=CONTENT_WIDTH - 11, gap=2)
+
+    def experience(self, label, records):
+        self.section(self.labels[label])
+        for index, item in enumerate(records):
+            if index:
+                self.y -= 6
+            self.entry(item["organization"], item["role"], item["period"])
+            self.bullets(item["highlights"])
 
     def render(self):
         data, contact = self.data, self.data["contact"]
         self.canvas.setFillColor(HEADER)
-        self.canvas.rect(0, PAGE_HEIGHT - 138, PAGE_WIDTH, 138, fill=1, stroke=0)
-        self.canvas.setFillColor(ACCENT)
-        self.canvas.rect(MARGIN, PAGE_HEIGHT - 28, 25, 2, fill=1, stroke=0)
-        self.paragraph(markup(data["name"]), size=26, leading=31, color=INK, bold=True, gap=4)
-        self.paragraph(f"{markup(data['alternateName'])}  /  {markup(data['title'])}",
-                       size=8.7, leading=13, color=ACCENT, gap=9)
-        first_contact = (
-            f'<link href="mailto:{escape(contact["email"])}">{markup(contact["email"])}</link>'
-            f'  ·  {markup(contact["phone"])}  ·  {markup(data["location"])}'
-        )
-        self.paragraph(first_contact, size=8.1, leading=12, color=BODY, gap=2)
+        self.canvas.rect(0, PAGE_HEIGHT - 115, PAGE_WIDTH, 115, fill=1, stroke=0)
+        self.y = PAGE_HEIGHT - 22
         self.paragraph(
-            f'<link href="{escape(contact["linkedin"])}">LinkedIn</link>  ·  '
-            f'<link href="{escape(contact["github"])}">GitHub: {markup(contact["githubLabel"])}</link>'
-            f'  ·  {markup(self.labels["wechat"])}', size=8.1, leading=12, color=MUTED,
+            f'<b>{markup(data["name"])}</b>  <font size="12">{markup(data["alternateName"])}</font>',
+            size=23, leading=29, color=INK, gap=3,
         )
-        self.y = PAGE_HEIGHT - 153
-        self.paragraph(markup(data["summary"]), size=9.2, leading=13.7)
-
+        self.paragraph(markup(data["title"]), size=11, leading=15, color=ACCENT, bold=True, gap=5)
+        portfolio = f"https://x132204x-web.github.io/{self.locale}/full/"
+        self.paragraph(
+            f'{markup(data["location"])}   ·   {markup(contact["phone"])}   ·   '
+            f'<link href="mailto:{escape(contact["email"])}">{markup(contact["email"])}</link>   ·   '
+            f'<link href="{escape(contact["github"])}">GitHub / {markup(contact["githubLabel"])}</link>',
+            size=9.2, leading=13, gap=2,
+        )
+        self.paragraph(
+            f'<link href="{portfolio}">{self.labels["portfolio"]}  {portfolio.removeprefix("https://")}</link>   ·   '
+            f'<link href="{escape(contact["linkedin"])}">{markup(contact["linkedin"].removeprefix("https://www."))}</link>',
+            size=9.2, leading=13, color=ACCENT,
+        )
+        self.y = PAGE_HEIGHT - 116
         self.section(self.labels["education"])
-        for education in data["education"]:
-            self.dated_heading(education["school"], education["period"])
-            self.paragraph(markup(education["degree"]), gap=1)
-            if education["notes"]:
-                self.paragraph(markup("  ·  ".join(education["notes"])), size=8.5, leading=12, color=MUTED)
-            else:
-                self.y -= 5
+        for index, item in enumerate(data["education"]):
+            if index:
+                self.y -= 4
+            self.entry(item["school"], item["degree"], item["period"])
+            if item["notes"]:
+                self.paragraph(markup(" · ".join(item["notes"])), size=9.4, leading=13.2)
 
+        self.experience("internship", data["internships"])
         self.section(self.labels["projects"])
         for index, project in enumerate(data["projects"]):
             if index:
-                self.y -= 9
-            heading = f'<b>{markup(project["name"])}</b>  ·  {markup(project["category"])}'
-            self.paragraph(heading, size=10, leading=14, color=INK, gap=3)
-            self.paragraph(markup(project["role"]), size=8.1, leading=11.5, color=ACCENT, gap=3)
-            for highlight in project["highlights"]:
-                self.paragraph(f"- {markup(highlight)}", gap=2)
-            if project.get("publicUrl"):
-                url = project["publicUrl"]
-                self.paragraph(
-                    f'<link href="{escape(url)}">{markup(url.removeprefix("https://"))}</link>'
-                    f'  ·  {markup(project["status"])}', size=8.3, leading=11.5, color=ACCENT,
-                )
+                self.y -= 6
+            heading = f'{project["name"]} · {project["category"]}'
+            self.entry(heading, project["role"], project.get("period", ""), project.get("publicUrl"))
+            self.bullets(project["highlights"])
 
-        self.section(self.labels["experience"])
-        for index, experience in enumerate(data["experiences"]):
-            if index:
-                self.y -= 7
-            self.dated_heading(experience["organization"], experience["period"])
-            self.paragraph(markup(experience["role"]), size=8.5, leading=12, color=ACCENT, gap=2)
-            for highlight in experience["highlights"]:
-                self.paragraph(markup(highlight), gap=1)
-
+        self.experience("activities", data["activities"])
         self.section(self.labels["skills"])
         for skill in data["skills"]:
-            separator = "：" if self.locale == "zh" else ": "
             self.paragraph(
-                f'<b>{markup(skill["category"])}</b>{separator}{markup(" · ".join(skill["items"]))}',
-                size=8.4, leading=12, gap=2,
+                f'<b>{markup(skill["category"])}</b>  |  {markup(" · ".join(skill["items"]))}',
+                size=9.4, leading=14, gap=3,
             )
         self.canvas.showPage()
         self.canvas.save()
