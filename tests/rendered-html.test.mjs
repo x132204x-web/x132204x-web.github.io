@@ -79,7 +79,7 @@ test("both resumes retain their facts, matching PDFs and language-specific full-
     hasLink(html, "mailto:Ashleyx17@proton.me");
     assert.match(html, locale === "en" ? /Zhijian Qineng Technology/ : /智健启能科技有限公司/);
     assert.match(html, /UC San Diego/);
-    assert.match(html, locale === "en" ? /International Business · Exchange student/ : /国际商务 · 交换生/);
+    assert.match(html, locale === "en" ? /Exchange student/ : /交换生/);
     hasLink(html, "https://www.linkedin.com/in/ashley-xia17/");
     hasLink(html, `/${otherLocale}/`);
     hasLink(html, `/${locale}/full/`);
@@ -110,6 +110,22 @@ test("résumés distinguish education, employment, projects and campus activitie
       assert.ok(homepage.includes(`id="${id}"`));
     }
     hasLink(homepage, `/resume-xia-shiqi-${locale}.pdf`);
+  }
+});
+
+test("UC San Diego exchange courses and AI context are consistent across both languages", async () => {
+  for (const route of ["", "/zh", "/zh/full", "/en", "/en/full"]) {
+    const html = await output(route);
+    assert.doesNotMatch(html, /international business|国际商务/i, route);
+    if (!route) continue;
+    const education = html.match(/<section [^>]*id="education"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(education, route);
+    assert.match(education, /UC San Diego/);
+    const exchange = education.slice(education.indexOf("UC San Diego"));
+    assert.match(exchange, /Minds and Brains/);
+    assert.match(exchange, /GIS II/);
+    assert.match(exchange, route.startsWith("/zh") ? /全球化.*空间分析.*心智与大脑/ : /Globalization.*Spatial Analysis/);
+    assert.match(exchange, route.startsWith("/zh") ? /注意力与记忆.*AI 学习工具/ : /attention and memory.*AI tutors/);
   }
 });
 

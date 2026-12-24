@@ -219,8 +219,8 @@ class ResumePage:
             if index:
                 self.y -= 4
             self.entry(item["school"], item["degree"], item["period"])
-            if item["notes"]:
-                self.paragraph(markup(" · ".join(item["notes"])), size=9.4, leading=13.2)
+            for note in item["notes"]:
+                self.paragraph(markup(note), size=9.4, leading=13.2)
 
         self.experience("internship", data["internships"])
         self.section(self.labels["projects"])

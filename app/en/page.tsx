@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import ResumePage from "../resume-page";
 
 const title = "Ashley Xia | Résumé";
-const description = "Ashley Xia’s AI product work, GIS studies at China Agricultural University, International Business exchange at UC San Diego, and internship experience.";
+const description = "Ashley Xia’s résumé covers AI product development, GIS studies at China Agricultural University, and exchange coursework at UC San Diego in globalization, spatial analysis and cognitive science.";
 const images = ["/ashley-en.jpg"];
 
 export const metadata: Metadata = {

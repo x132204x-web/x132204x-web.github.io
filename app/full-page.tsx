@@ -34,13 +34,14 @@ function Experience({ locale }: { locale: ResumeLocale }) {
             {group.items.map(item => {
               const job = "organization" in item;
               const title = job ? item.organization : item.school;
+              const details = job ? item.highlights : item.showNotesOnHomepage && item.notes;
               return (
                 <li key={title}>
                   <span>{item.period}</span>
                   <div>
                     <h3>{title}</h3>
                     <p>{job ? item.role : item.degree}</p>
-                    {job && item.highlights.map(highlight => <p key={highlight}>{highlight}</p>)}
+                    {details && details.map(note => <p key={note}>{note}</p>)}
                   </div>
                 </li>
               );
@@ -73,8 +74,8 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
               ? <>我专注于 <strong>AI 产品设计与开发</strong>，独立开发了基于课件生成练习题的复习工具 FinalACE，并在智健启能科技实习期间参与 AI 健康应用的界面设计与开发。</>
               : <>I design and build <strong>AI products</strong>. I developed FinalACE to generate practice questions from course materials. At Zhijian Qineng Technology, I helped design and build interfaces for AI health applications.</>}</p>
             <p className="pf-bio">{zh
-              ? "中国农业大学地理信息科学专业本科生，预计 2028 年毕业。2026 年秋季赴加州大学圣迭戈分校交换，学习国际商务。"
-              : "I study Geographic Information Science at China Agricultural University (Class of 2028). In fall 2026, I studied International Business at UC San Diego as an exchange student."}</p>
+              ? "中国农业大学地理信息科学专业本科生，预计 2028 年毕业。2026 年秋季赴加州大学圣迭戈分校交换学习。"
+              : "I study Geographic Information Science at China Agricultural University (Class of 2028). I spent fall 2026 as an exchange student at UC San Diego."}</p>
             <nav className="pf-links" aria-label={zh ? "简历与项目" : "Résumé and projects"}>
               <a className="work-link" href={`/${locale}/`}>{zh ? "查看简历" : "View résumé"} <span aria-hidden="true">↗</span></a>
               <a href="#projects">{zh ? "项目经历" : "Projects"} <span aria-hidden="true">↓</span></a>

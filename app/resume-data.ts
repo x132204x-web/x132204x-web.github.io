@@ -6,6 +6,7 @@ export type ResumeEducation = {
   period: string;
   location: string;
   notes: readonly string[];
+  showNotesOnHomepage?: boolean;
 };
 
 export type ResumeProject = {
@@ -66,7 +67,7 @@ export const resumeData: Record<ResumeLocale, ResumeData> = {
     alternateName: "Ashley Xia",
     downloadName: "夏诗淇-中国农业大学-2028届-AI产品与商务运营实习.pdf",
     title: "求职意向｜AI 产品经理实习生 · 商务运营实习生",
-    summary: "地理信息科学专业本科生，具备 AI 健康产品实习及国际商务交换经历。独立设计并开发 AI 复习工具 FinalACE，参与云品册的产品设计以及校园 3D 打印小程序的设计与测试。",
+    summary: "地理信息科学专业本科生，曾参与 AI 健康应用的界面设计与开发。独立设计并开发 AI 复习工具 FinalACE，参与云品册的产品设计以及校园 3D 打印小程序的设计与测试。",
     location: "北京",
     education: [
       {
@@ -78,10 +79,14 @@ export const resumeData: Record<ResumeLocale, ResumeData> = {
       },
       {
         school: "加州大学圣迭戈分校（UC San Diego）",
-        degree: "国际商务 · 交换生",
+        degree: "交换生",
         period: "2026.09 — 2026.12",
         location: "美国圣迭戈",
-        notes: ["在 GIS 空间分析课程中用 ArcGIS 完成租金制图、洪泛区叠加分析与地址匹配。"],
+        showNotesOnHomepage: true,
+        notes: [
+          "全球化 · GIS II 空间分析 · 心智与大脑（Minds and Brains）",
+          "通过学习注意力与记忆机制，我进一步关注 AI 学习工具如何帮助学生理解错因、巩固知识。",
+        ],
       },
     ],
     internships: [
@@ -176,10 +181,14 @@ export const resumeData: Record<ResumeLocale, ResumeData> = {
       },
       {
         school: "UC San Diego",
-        degree: "International Business · Exchange student",
+        degree: "Exchange student",
         period: "Sep 2026 — Dec 2026",
         location: "San Diego, CA",
-        notes: ["Used ArcGIS to map census rent data, overlay floodplains and geocode addresses in GIS II labs."],
+        showNotesOnHomepage: true,
+        notes: [
+          "Globalization · GIS II: Spatial Analysis · Minds and Brains",
+          "Studying attention and memory shaped my interest in how AI tutors explain mistakes and guide practice.",
+        ],
       },
     ],
     internships: [

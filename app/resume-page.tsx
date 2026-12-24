@@ -95,7 +95,7 @@ export default function ResumePage({ locale }: { locale: ResumeLocale }) {
               <article key={item.school} className="resume-entry">
                 <div className="resume-entry-heading"><h3>{item.school}</h3><span>{item.period}</span></div>
                 <p className="resume-subtitle">{item.degree} · {item.location}</p>
-                {item.notes.length > 0 && <p className="resume-education-notes">{item.notes.join(" · ")}</p>}
+                {item.notes.map(note => <p className="resume-education-notes" key={note}>{note}</p>)}
               </article>
             ))}
           </div>

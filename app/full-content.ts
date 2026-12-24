@@ -25,7 +25,7 @@ export const portfolioTitle = {
 
 export const personalSummary: Record<FullLocale, string> = {
   zh: "夏诗淇的个人简历与产品作品集，涵盖 AI 健康产品实习、FinalACE 独立开发、云品册及校园 3D 打印小程序设计经历。",
-  en: "Ashley Xia’s résumé and portfolio in AI product development, geographic information science and international business, with case studies of FinalACE and Cloud Catalog.",
+  en: "Ashley Xia’s résumé and portfolio in AI product development and geographic information science, with case studies of FinalACE and Cloud Catalog.",
 };
 
 // Project facts follow the shared résumé and existing project records.
