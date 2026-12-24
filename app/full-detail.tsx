@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { fullArticles, fullProjects } from "./full-content";
+import { finalaceCaption, finalaceCover, fullArticles, fullProjects } from "./full-content";
 import { ReturnToCollection } from "./full-interactions";
 import { FullFooter, FullHeader } from "./full-shell";
 import { CloudCatalogDemo } from "./cloud-catalog-demo";
@@ -11,7 +11,7 @@ type Locale = "zh" | "en";
 type DetailProps = { locale: Locale; slug: string };
 
 const imageSizes: Record<string, { width: number; height: number }> = {
-  "/finalace-home.png": { width: 1353, height: 1070 },
+  [finalaceCover.src]: finalaceCover,
   "/finalace-study-path.png": { width: 2480, height: 1494 },
   "/finalace-upload.png": { width: 906, height: 1024 },
   "/finalace-quiz.png": { width: 1003, height: 1057 },
@@ -39,7 +39,7 @@ const words = {
     author: "夏诗淇",
     writtenBy: "写于",
     notes: "手记选页",
-    imageCaptions: ["FinalACE 产品首页", "首页中的复习流程", "文件上传与课程创建", "练习题与答题反馈"],
+    imageCaptions: ["复习流程", "文件上传与课程创建", "练习题与答题反馈"],
   },
   en: {
     case: "Project notes",
@@ -59,7 +59,7 @@ const words = {
     author: "Ashley Xia",
     writtenBy: "Noted in",
     notes: "Notebook",
-    imageCaptions: ["The FinalACE homepage", "The study path", "File upload and course creation", "Practice questions and answer feedback"],
+    imageCaptions: ["The study path", "File upload and course creation", "Practice questions and answer feedback"],
   },
 } as const;
 
@@ -75,6 +75,7 @@ export function FullProjectPage({ locale, slug }: DetailProps) {
 
   const w = words[locale];
   const next = collection[(projectIndex + 1) % collection.length];
+  const hasCover = slug === "finalace";
   const projectImages = project.images ?? (project.image ? [project.image] : []);
 
   return (
@@ -82,13 +83,24 @@ export function FullProjectPage({ locale, slug }: DetailProps) {
       <FullHeader locale={locale} page="project" slug={slug} />
       <article className="fd-project fd-wrap" id="main-content" tabIndex={-1}>
         <div className="fd-return"><ReturnToCollection locale={locale} kind="project" /></div>
-        <header className="fd-project-opening">
+        <header className={hasCover ? "fd-project-opening fd-with-cover" : "fd-project-opening"}>
           <div>
             <p className="fd-eyebrow">{w.case}<span aria-hidden="true"> / </span>{String(projectIndex + 1).padStart(2, "0")}</p>
             <h1>{project.name}</h1>
             <p className="fd-project-type">{project.type}</p>
+            {hasCover && <p className="fd-project-question">{project.question}</p>}
+            {hasCover && project.publicUrl && (
+              <a className="fd-text-link" href={`${project.publicUrl}/#product-proof`} target="_blank" rel="noopener noreferrer">
+                {w.visit} <span aria-hidden="true">↗</span><span className="fd-sr-only">{w.newTab}</span>
+              </a>
+            )}
           </div>
-          <p className="fd-project-question">{project.question}</p>
+          {hasCover ? (
+            <a className="fd-cover" href={finalaceCover.src} target="_blank" rel="noopener noreferrer">
+              <img {...finalaceCover} alt={finalaceCaption[locale]} fetchPriority="high" />
+              <span className="fd-sr-only">{w.viewImage}{w.newTab}</span>
+            </a>
+          ) : <p className="fd-project-question">{project.question}</p>}
         </header>
 
         {slug === "cloud-catalog" && <CloudCatalogDemo locale={locale} />}
@@ -103,7 +115,6 @@ export function FullProjectPage({ locale, slug }: DetailProps) {
               <h2>{w.status}</h2>
               <p className="fd-status"><span aria-hidden="true" />{project.status}</p>
             </div>
-            {project.publicUrl && <a className="fd-text-link" href={`${project.publicUrl}/#product-proof`} target="_blank" rel="noopener noreferrer">{w.visit}<span aria-hidden="true"> ↗</span><span className="fd-sr-only">{w.newTab}</span></a>}
           </aside>
 
           <div className="fd-project-body">

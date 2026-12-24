@@ -1,4 +1,4 @@
-import { fullArticles, fullProjects, travelEntries, readingEntries, experiments } from "./full-content";
+import { finalaceCover, fullArticles, fullProjects, travelEntries, readingEntries, experiments } from "./full-content";
 import { resumeData, type ResumeLocale } from "./resume-data";
 import { FullHeader, FullFooter } from "./full-shell";
 import { CloudCatalogDemo } from "./cloud-catalog-demo";
@@ -96,8 +96,8 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
               ? <>每次发现新的 <strong>AI 工具</strong>，我都想拿手边的难题试一试。期末复习时，我好奇它能不能从课件里出题，帮我找到没学懂的地方。于是我做了 FinalACE。</>
               : <>When I discover a new <strong>AI tool</strong>, I want to try it on a real problem. Could it quiz me on my lecture slides and show me what I’d missed? That question led me to build FinalACE.</>}</p>
             <p className="pf-bio">{zh
-              ? "我在中国农业大学读地理信息科学，曾到加州大学圣迭戈分校交换，学习国际商务。"
-              : "I study Geographic Information Science at China Agricultural University and spent a semester studying International Business at UC San Diego."}</p>
+              ? "我在中国农业大学读地理信息科学，也去加州大学圣迭戈分校交换过一学期，学习国际商务。我很好奇，同一个产品换个地方，大家会怎么用？"
+              : "I study Geographic Information Science at China Agricultural University and spent a semester studying International Business at UC San Diego. I’m curious how people in different places use the same product."}</p>
             <nav className="pf-links" aria-label={zh ? "从这里开始" : "Start here"}>
               <a className="work-link" href="#projects">{zh ? "看看我的项目" : "Explore my work"} <span aria-hidden="true">↓</span></a>
               <a href={`/${locale}/`}>{zh ? "简历" : "Résumé"} <span aria-hidden="true">↗</span></a>
@@ -130,7 +130,7 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
                     <p>{isStudy ? (zh ? "根据课件生成练习的 AI 复习工具" : "AI study companion") : (zh ? "商家与客户的共享商品目录 · 16 秒演示" : "Merchant catalog · 16s demo")}</p>
                     {isStudy ? (
                       <a className="study-shot" href={path} tabIndex={-1} aria-hidden="true">
-                        <img src="/finalace-home.png" alt="" width="1353" height="1070" loading="lazy" />
+                        <img {...finalaceCover} alt="" loading="lazy" />
                       </a>
                     ) : <CloudCatalogDemo locale={locale} compact />}
                   </div>
@@ -256,7 +256,7 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
         <section className="pf-contact pb-wrap" id="contact">
           <div>
             <h2>{zh ? "来聊聊吧。" : "Let’s talk."}</h2>
-            <p>{zh ? "如果你有 AI 产品或商务实习机会，或是想找人一起试试新点子，欢迎给我写信。" : "I’d love to hear about AI product and business internships, or an idea you’d like to try together."}</p>
+            <p>{zh ? "如果你有 AI 产品或商务实习机会，或是想找人一起试试新点子，欢迎用中文或英文给我写信。" : "I’d love to hear about AI product and business internships, or an idea you’d like to try together. You can write to me in English or Chinese."}</p>
           </div>
           <div>
             <a className="pb-email" href={`mailto:${data.contact.email}`}>{data.contact.email} <span aria-hidden="true">↗</span></a>

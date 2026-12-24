@@ -7,6 +7,17 @@ export type TravelEntry = { id: string; image: string; alt: string; place: strin
 export type ReadingEntry = { id: string; title: string; author?: string; note: string };
 export type FieldNote = { id: string; label: string; title: string; body: string };
 
+export const finalaceCover = {
+  src: "/finalace-home.png",
+  width: 2412,
+  height: 1634,
+};
+
+export const finalaceCaption = {
+  en: "FinalACE turns a calculus handout into a practice question about definite integrals.",
+  zh: "FinalACE 根据高数讲义生成的定积分练习题。",
+};
+
 export const portfolioTitle = {
   en: "Ashley Xia | AI Product Builder",
   zh: "夏诗淇｜AI 产品设计与开发",
@@ -23,21 +34,21 @@ export const fullProjects: Record<FullLocale, FullProject[]> = {
     {
       slug: "finalace",
       name: "FinalACE",
-      type: "大学生 AI 复习工作台",
+      type: "AI 课程复习助手",
       status: "已上线，持续迭代",
       tone: "blue",
-      question: "资料都在，下一步该复习什么？",
-      summary: "期末复习时，课件堆了一桌，我却不知道哪里还没学会。我做了 FinalACE，让 AI 根据课件出题，把答错的题留给下一轮复习。",
-      solution: "我用五天时间做出了第一版。最费心的地方是做题前后的几步。课件解析失败了怎么办？做错题以后，怎样让人看懂解析，愿意再试一次？",
+      question: "课件看完了，我真的会做题了吗？",
+      summary: "我把自己的复习习惯做成了 FinalACE。上传 PDF、PPT 或 Word 课件，AI 会整理考点、按章节出题。答完能看解析，下次还能接着练错题。",
+      solution: "我复习时习惯先整理重点，再集中做题。五天做出第一版后，我开始琢磨，答错一道题时，怎样的解析才能让我发现自己漏了哪一步？",
       role: ["产品定位与需求分析", "PRD 与交互流程", "AI Workflow", "全栈开发", "测试与版本迭代"],
-      progress: "已上线多文件上传、课程资料管理、知识整理、智能练习与错题复盘等核心流程，并邀请朋友试用。接下来继续检查学习反馈是否清楚、备考流程是否顺手，以及集中在期末的需求怎样持续被满足。",
-      features: ["多文件上传与管理", "AI 知识整理", "智能练习", "错题与学习反馈"],
+      progress: "第二轮内测时，我加了反馈入口，调整了课程页、学习看板和 AI 助手。现在不用登录就能试做首页的高数题，看看答题后的解析。",
+      features: ["多文件上传与管理", "按章节整理考点", "根据课件生成练习题", "查看解析，重练错题"],
       learning: "朋友试用时，我留意他们在哪一步停了下来。现在每做完一道题，我都会想，答错的人能不能看懂原因，知道接下来该练什么？",
-      images: ["/finalace-home.png", "/finalace-study-path.png", "/finalace-upload.png", "/finalace-quiz.png"],
+      images: ["/finalace-study-path.png", "/finalace-upload.png", "/finalace-quiz.png"],
       publicUrl: "https://finalace.online",
       decisions: [
         { title: "从一门课的资料开始", body: "以学生手上已有的 PPT、笔记和课程文件作为入口，让知识整理与练习围绕正在复习的内容展开。" },
-        { title: "把答错之后的路接上", body: "将练习、答题反馈和错题复盘放在同一条路径里，让一次答题的结果能进入下一轮学习。" },
+        { title: "让解析指出漏掉的那一步", body: "拿封面上的定积分来说，先要找到绝对值里变号的地方，再分段计算。解析把两段的结果分别列出来，方便对照自己的草稿，看看漏算了哪一段。" },
         { title: "请朋友从头试一遍", body: "先完成可用版本，再邀请朋友试用，继续处理文件解析、登录、答题反馈和稳定性等实际使用中的问题。" },
       ],
     },
@@ -65,21 +76,21 @@ export const fullProjects: Record<FullLocale, FullProject[]> = {
     {
       slug: "finalace",
       name: "FinalACE",
-      type: "AI study workspace for university students",
+      type: "AI study companion for university students",
       status: "Live · Iterating",
       tone: "blue",
-      question: "All the material is here. What should I study next?",
-      summary: "I had a stack of lecture slides and no idea what I still needed to study. I built FinalACE to turn my course files into practice questions and save mistakes for another try.",
-      solution: "I spent five days building the first version. Some of the hardest decisions came just before and after a question. What happens if a slide deck fails to upload? After a wrong answer, how do I make the explanation useful enough for another attempt?",
+      question: "I’d read the slides. Could I solve the problems?",
+      summary: "I built FinalACE to turn PDF, PowerPoint, or Word course materials into study outlines and practice questions. Each answer comes with an explanation, and you can retry questions you missed.",
+      solution: "I usually study for finals by making an outline and then working through problems. I built the first version in five days. After that, I kept coming back to one question. If I get an answer wrong, can I tell which step I missed?",
       role: ["Product idea and requirements", "User flows and interface design", "AI workflow", "Full-stack development", "Testing and iteration"],
-      progress: "The live product includes multi-file upload, course material management, knowledge organization, practice, and mistake review. I have invited friends to try it and continue to refine the feedback and study flow, while examining how to serve a need that peaks around exams.",
-      features: ["Multi-file upload and management", "AI knowledge organization", "Practice questions", "Mistake review and feedback"],
+      progress: "For the second beta, I added a way to send feedback and revised the course page, dashboard and AI assistant. You can now try the calculus question and read the explanation without signing in.",
+      features: ["Upload course files", "Review a chapter outline", "Try questions based on the material", "Read explanations and retry missed questions"],
       learning: "When friends tried the beta, I watched where they paused. It changed what I looked for after each answer. Could they tell why they had missed a question and what to practice next?",
-      images: ["/finalace-home.png", "/finalace-study-path.png", "/finalace-upload.png", "/finalace-quiz.png"],
+      images: ["/finalace-study-path.png", "/finalace-upload.png", "/finalace-quiz.png"],
       publicUrl: "https://finalace.online",
       decisions: [
         { title: "Start with the course in front of you", body: "Use the slides, notes, and files students already have as the starting point, so organization and practice stay connected to what they are studying." },
-        { title: "Connect practice to what comes next", body: "Keep practice, answer feedback, and mistake review in the same flow, allowing one attempt to inform the next study session." },
+        { title: "Show the step that matters", body: "In the calculus example above, the expression inside the absolute value changes sign at zero. The explanation shows the two parts of the integral separately, so you can compare them with your own work and see which part you missed." },
         { title: "Put the working version in someone’s hands", body: "Invite friends to try the first usable version, then work through concrete issues in file parsing, sign-in, answer feedback, and reliability." },
       ],
     },
@@ -112,7 +123,7 @@ export const fullArticles: Record<FullLocale, Article[]> = {
       slug: "finalace-from-zero-to-one", category: "项目复盘", date: "2026.05",
       title: "五天做出 FinalACE，接下来呢？",
       excerpt: "第一个版本带来的是兴奋。朋友开始试用后，那些没做完的小问题才逐个显现。",
-      cover: "/finalace-home.png", coverAlt: "FinalACE 产品首页", coverPosition: "center top",
+      cover: finalaceCover.src, coverAlt: finalaceCaption.zh, coverPosition: "center top",
       paragraphs: [
         "FinalACE 起于一次期末复习。我习惯先根据课程资料整理重点，再集中做题。找不到完全贴合这套方式的工具，就决定自己试着做一个。最早的想法很直接：把资料传进去，让 AI 帮忙整理内容、生成练习，再把错题留下来。",
         "最初的五天，我几乎一直抱着电脑。前面推进得很快，越接近完成，剩下的问题越难：一个按钮放在哪里，登录注册是否顺手，答完题之后能否看懂反馈。还有文件解析、模型调用和稳定性，要一件件处理。",
@@ -179,7 +190,7 @@ export const fullArticles: Record<FullLocale, Article[]> = {
       slug: "finalace-from-zero-to-one", category: "Project reflection", date: "2026.05",
       title: "Five days to build FinalACE. What next?",
       excerpt: "The first version was exciting. Once friends started using it, the unfinished details began to show.",
-      cover: "/finalace-home.png", coverAlt: "The FinalACE home screen", coverPosition: "center top",
+      cover: finalaceCover.src, coverAlt: finalaceCaption.en, coverPosition: "center top",
       paragraphs: [
         "FinalACE began during exam preparation. I usually organized the key points from my course material, then worked through questions. When I couldn’t find a tool that quite fit, I decided to try building one. The first idea was straightforward: upload the material, let AI help organize it and generate practice, and keep the mistakes for review.",
         "For the first five days, I was almost always at my computer. Progress was fast at the beginning. Near the end, the remaining problems got harder: where a button should go, whether sign-up felt straightforward, and whether the feedback made sense after an answer. File parsing, model calls, and reliability each needed attention too.",

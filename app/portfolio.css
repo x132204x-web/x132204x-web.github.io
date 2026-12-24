@@ -125,9 +125,9 @@
 .study-shot,.pf-project-image .catalog-demo {
   position: absolute; width: 82%; left: 9%; top: 31%; box-shadow: var(--photo-shadow); border-radius: 10px;
 }
-.study-shot { overflow: hidden; transition: transform var(--dur-photo) var(--ease-out); }
+.study-shot { width: 88%; left: 6%; top: 37%; overflow: hidden; transition: transform var(--dur-photo) var(--ease-out); }
 .study-shot:hover { transform: translateY(-5px); }
-.study-shot img { width: 100%; height: auto; }
+.study-shot img { display: block; width: 100%; aspect-ratio: 2412 / 1010; object-fit: cover; object-position: center top; }
 [data-project="cloud-catalog"] .pf-project-image { background: var(--color-catalog); color: var(--color-pine); }
 .catalog-demo video { width: 100%; height: auto; aspect-ratio: 16/9; display: block; border-radius: 10px; }
 .catalog-demo video:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
@@ -291,7 +291,8 @@
   .full-site .fn-header-links { gap: 1.28rem; font-size: .9rem; }
   .pf-timeline li { grid-template-columns: minmax(0,1fr); gap: var(--space-3xs); }
   .pf-project-image { aspect-ratio: 1.18; }
-  .study-shot,.pf-project-image .catalog-demo { width: 88%; left: 6%; top: 34%; }
+  .pf-project-image .catalog-demo { width: 88%; left: 6%; top: 34%; }
+  .study-shot { top: 41%; }
   .project-arrow { height: 40px; }
   .pf-project-grid,.pf-photo-strip { gap: var(--space-md); }
   .pf-landing { padding-block: var(--space-xl) var(--space-2xl); }

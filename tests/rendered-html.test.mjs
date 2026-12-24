@@ -47,6 +47,25 @@ test("root and localized sharing previews point to published cards", async () =>
   }
 });
 
+test("FinalACE uses its product cover in both languages and link previews", async () => {
+  const png = await readFile(new URL("../out/finalace-home.png", import.meta.url));
+  const width = png.readUInt32BE(16);
+  const height = png.readUInt32BE(20);
+  for (const locale of ["zh", "en"]) {
+    const root = `/${locale}/full`;
+    const [home, project, essay] = await Promise.all([root, `${root}/projects/finalace`, `${root}/articles/finalace-from-zero-to-one`].map(output));
+    for (const page of [home, project, essay]) {
+      const cover = page.match(/<img [^>]*src="\/finalace-home\.png"[^>]*>/)?.[0];
+      assert.ok(cover?.includes(`width="${width}"`) && cover.includes(`height="${height}"`));
+    }
+    for (const page of [project, essay]) {
+      assert.ok(page.includes('property="og:image" content="https://x132204x-web.github.io/finalace-home.png"'));
+    }
+    hasLink(project, "/finalace-home.png");
+    hasLink(project, "https://finalace.online/#product-proof");
+  }
+});
+
 test("both resumes retain their facts, matching PDFs and language-specific full-site links", async () => {
   for (const [locale, otherLocale, school] of [["zh", "en", "中国农业大学"], ["en", "zh", "China Agricultural University"]]) {
     const response = await render(`/${locale}`);
