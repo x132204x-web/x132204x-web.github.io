@@ -66,7 +66,7 @@ export const resumeData: Record<ResumeLocale, ResumeData> = {
     alternateName: "Ashley Xia",
     downloadName: "夏诗淇-中国农业大学-2028届-AI产品与商务运营实习.pdf",
     title: "求职意向｜AI 产品经理实习生 · 商务运营实习生",
-    summary: "我喜欢拿自己的问题试新工具。备考时，我想知道 AI 能不能帮我找出没学懂的地方，于是做了 FinalACE，再请朋友试用，看看他们在哪一步卡住。",
+    summary: "地理信息科学专业本科生，具备 AI 健康产品实习及国际商务交换经历。独立设计并开发 AI 复习工具 FinalACE，参与云品册的产品设计以及校园 3D 打印小程序的设计与测试。",
     location: "北京",
     education: [
       {
@@ -104,7 +104,7 @@ export const resumeData: Record<ResumeLocale, ResumeData> = {
         highlights: [
           "为帮助学生发现复习盲区，撰写产品需求文档（PRD），借助 AI 编程工具在 5 天内完成首版。",
           "设计从课件上传、AI 按章节出题到错题复习的完整流程，支持学生查看答题解析并重练错题。",
-          "邀请朋友试用，记录登录和答题时遇到的问题。第二轮内测加入反馈入口，调整课程页、学习看板和 AI 助手。",
+          "记录首轮试用中出现的登录和答题问题，第二轮内测新增反馈入口，调整课程页、学习看板和 AI 助手。",
         ],
         publicUrl: finalAceUrl,
       },
@@ -153,8 +153,8 @@ export const resumeData: Record<ResumeLocale, ResumeData> = {
     ],
     skills: [
       { category: "产品与开发", items: ["需求分析与 PRD", "原型设计", "用户测试", "Cursor、Codex 辅助开发", "Next.js、TypeScript"] },
-      { category: "AI 工具实践", items: ["在开发中试用新工具，对照需求检查输出，分析偏差并调整提示词和上下文。"] },
-      { category: "数据分析", items: ["Excel 数据核对与统计", "SQL", "Python（基础）", "ArcGIS Pro", "QGIS"] },
+      { category: "AI 工具评估", items: ["对照产品需求检查生成的代码，分析偏差并调整提示词和上下文"] },
+      { category: "数据与空间分析", items: ["Excel 数据核对与统计", "SQL", "Python（基础）", "ArcGIS Pro", "QGIS"] },
       { category: "语言能力", items: ["普通话", "粤语", "英语（雅思 6.5，大学英语四、六级均 600 分以上）"] },
     ],
     contact,
@@ -164,7 +164,7 @@ export const resumeData: Record<ResumeLocale, ResumeData> = {
     alternateName: "夏诗淇",
     downloadName: "Ashley-Xia-Product-and-Business-Internships.pdf",
     title: "AI Product Management & Business Operations Internships",
-    summary: "I try new AI tools on problems I can test myself. While studying for exams, I wondered whether AI could spot gaps in my understanding. I built FinalACE and invited friends to test it.",
+    summary: "Geographic Information Science undergraduate with experience in AI health technology and product design. Independently developed FinalACE and contributed to WeChat mini programs for merchants and campus 3D printing.",
     location: "Beijing, China",
     education: [
       {
@@ -202,7 +202,7 @@ export const resumeData: Record<ResumeLocale, ResumeData> = {
         highlights: [
           "Wrote a product requirements document and built the first version in five days with AI coding tools.",
           "Designed a study flow that turns lecture files into chapter quizzes with explanations and repeat practice.",
-          "Watched friends test sign-in and quizzes. Added a feedback channel for the second beta and revised the course pages, dashboard and AI study assistant.",
+          "Observed users during sign-in and practice sessions. Added a feedback channel and revised the course pages, dashboard and AI assistant for the second beta.",
         ],
         publicUrl: finalAceUrl,
       },
@@ -250,9 +250,9 @@ export const resumeData: Record<ResumeLocale, ResumeData> = {
       },
     ],
     skills: [
-      { category: "Product & code", items: ["PRDs", "Prototyping", "Usability testing", "Cursor", "Codex", "Next.js", "TypeScript"] },
-      { category: "AI workflow", items: ["Test new tools on coding tasks, check results against requirements and refine prompts."] },
-      { category: "Data", items: ["Excel", "SQL", "Basic Python", "ArcGIS Pro", "QGIS"] },
+      { category: "Product development", items: ["PRDs", "Prototyping", "Usability testing", "Cursor", "Codex", "Next.js", "TypeScript"] },
+      { category: "AI tool evaluation", items: ["Comparing generated code with requirements and refining prompts"] },
+      { category: "Data analysis & GIS", items: ["Excel", "SQL", "Basic Python", "ArcGIS Pro", "QGIS"] },
       { category: "Languages", items: ["Mandarin", "Cantonese", "English (IELTS 6.5)"] },
     ],
     contact,

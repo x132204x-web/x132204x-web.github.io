@@ -15,11 +15,11 @@ export function FullHeader({ locale, page = "home", slug }: { locale: Locale; pa
       </a>
       <MenuToggle locale={locale} />
       <nav className="fn-header-links" id="portfolio-nav" aria-label={zh ? "网站导航" : "Site navigation"}>
-        <a href={`${base}#projects`}>{zh ? "项目" : "Work"}</a>
+        <a href={`${base}#projects`}>{zh ? "项目" : "Projects"}</a>
         <a href={`${base}#experience`}>{zh ? "经历" : "Experience"}</a>
-        <a href={`${base}#about`}>{zh ? "关于我" : "About"}</a>
+        <a href={`${base}#about`}>{zh ? "技能" : "Skills"}</a>
         <a href={`${base}#travel`}>{zh ? "旅行" : "Travel"}</a>
-        <a href={`${base}#notebook`}>{zh ? "随手记" : "Notes"}</a>
+        <a href={`${base}#notebook`}>{zh ? "文章" : "Writing"}</a>
         <span className="fn-language">
           <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.55">
             <circle cx="12" cy="12" r="9.5" /><ellipse cx="12" cy="12" rx="4" ry="9.5" /><path d="M2.5 12h19" />
@@ -28,7 +28,7 @@ export function FullHeader({ locale, page = "home", slug }: { locale: Locale; pa
             : page === "article" && slug ? <a href={`/${other}/full/articles/${slug}/`} hrefLang={other === "zh" ? "zh-CN" : "en"}>{zh ? "EN" : "中文"}</a>
               : <HomeLanguageLink locale={locale} />}
         </span>
-        <a className="contact-button" href={`${base}#contact`}>{zh ? "联系我" : "Get in touch"} <span aria-hidden="true">↗</span></a>
+        <a className="contact-button" href={`${base}#contact`}>{zh ? "联系" : "Contact"} <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
   );

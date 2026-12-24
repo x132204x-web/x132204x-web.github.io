@@ -226,7 +226,7 @@ test("unknown localized and legacy details return missing-page responses", async
   }
 });
 
-test("portfolio leads with Ashley, combines work and experiments, and keeps six personal facts", async () => {
+test("portfolio prioritizes résumé access, relevant experience and skills before personal interests", async () => {
   for (const locale of ["zh", "en"]) {
     const html = await output(`/${locale}/full`);
     assert.ok(html.indexOf('id="pf-title"') < html.indexOf('id="projects"') && html.indexOf('id="projects"') < html.indexOf('id="about"'));
@@ -246,8 +246,11 @@ test("portfolio leads with Ashley, combines work and experiments, and keeps six 
     for (const slug of ["finalace-from-zero-to-one", "my-ai-workflow", "ai-and-encounter"]) {
       hasLink(featured, `/${locale}/full/articles/${slug}/`);
     }
-    const facts = html.match(/<div class="pf-facts">[\s\S]*?<\/ol>/)[0];
-    assert.equal(facts.match(/<li>/g).length, 6);
+    const skills = work.match(/<dl class="pf-skills">[\s\S]*?<\/dl>/)[0];
+    assert.match(skills, /TypeScript/);
+    assert.match(skills, /ArcGIS Pro/);
+    assert.match(skills, /IELTS|雅思/);
+    assert.ok(work.indexOf('class="pf-skills"') < work.indexOf('id="xinjiang"'));
     assert.match(work, /pf-experiment/);
     assert.match(work, /id="internship"/);
     assert.match(work, locale === "en" ? /Zhijian Qineng Technology/ : /智健启能科技有限公司/);
@@ -264,12 +267,17 @@ test("portfolio leads with Ashley, combines work and experiments, and keeps six 
     assert.match(html, /teaching-workshop\.jpg/);
     assert.match(html, /id="volunteering"/);
     assert.match(html, /id="xinjiang"/);
-    assert.match(html, locale === "en" ? /instant noodles taste better after a hike/ : /徒步后的一碗方便面/);
+    assert.match(html, /Urumqi|乌鲁木齐/);
     const landing = html.slice(html.indexOf('class="pf-landing '), html.indexOf('id="projects"'));
     hasLink(landing, "#projects");
     hasLink(landing, `/${locale}/`);
     hasLink(landing, "https://www.linkedin.com/in/ashley-xia17/");
-    assert.match(landing, locale === "en" ? /AI product and business internships/ : /AI 产品或商务方向的实习/);
+    assert.match(landing, locale === "en" ? /AI product and business internships/ : /AI 产品经理实习生/);
+    assert.match(landing, /FinalACE/);
+    assert.match(landing, /2028/);
+    assert.match(landing, /Geographic Information Science|地理信息科学/);
+    assert.match(landing, /UC San Diego|加州大学圣迭戈分校/);
+    assert.match(landing, new RegExp(`class="work-link" href="/${locale}/"`));
     assert.match(landing, /class="photo-stack"/);
     assert.match(landing, locale === "en" ? /Show next snapshot/ : /翻到下一张照片/);
     assert.match(html, /aria-controls="portfolio-nav"/);
@@ -277,16 +285,14 @@ test("portfolio leads with Ashley, combines work and experiments, and keeps six 
     assert.doesNotMatch(landing, /pf-landing-projects|A university student trying out ideas|大学生。用 AI/);
     assert.doesNotMatch(landing, /Build first\.|Polish later\.|先做出来。|再慢慢打磨。/);
     assert.doesNotMatch(html, /Usually making or trying something|Proof I went|确实去过|大学生。爱动手/);
-    assert.match(html, locale === "en" ? /Fun Facts/ : /有趣的小事/);
-    assert.match(html, locale === "en" ? /I designed and taught geography, cooking, and science lessons/ : /我设计、试讲并教授地理、烹饪和科学课程/);
-    assert.match(html, locale === "en" ? /I get more joy from giving than receiving/ : /比起收到礼物，我更喜欢送礼物/);
+    assert.doesNotMatch(html, /Fun Facts|有趣的小事|Hi, I’m Ashley|你好，我是/);
+    assert.match(html, /I designed and taught geography, cooking, and science lessons|我设计并教授地理、烹饪和科学课程/);
+    assert.match(landing.replace(/<[^>]+>/g, ""), locale === "en" ? /Ashley Xia/ : /夏诗淇 Ashley Xia/);
     const resume = await output(`/${locale}`);
     assert.match(resume, locale === "en" ? /Volunteer Teacher · Documentation Lead/ : /课程导师 · 队记总负责人/);
     if (locale === "en") {
-      assert.match(html.replace(/<[^>]+>/g, ""), /Hi, I’m Ashley/);
       hasLink(html, "mailto:Ashleyx17@proton.me");
-      for (const fact of ["Russia", "their habits", "tidy", "pen in my hand", "rough first version", "joy from giving"]) assert.ok(html.includes(fact));
-      assert.match(html, /No published results yet/);
+      assert.match(work, /Exploration/);
       const navigation = html.match(/<nav class="fn-header-links"[\s\S]*?<\/nav>/)[0];
       assert.doesNotMatch(navigation, /#lab/);
       assert.doesNotMatch(html, /pb-story|Room to experiment|passionate|visionary|results-driven/i);

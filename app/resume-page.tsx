@@ -3,21 +3,21 @@ import "./resume.css";
 
 const labels = {
   zh: {
-    document: "个人简历", fullSite: "完整网站", pdf: "下载中文简历 PDF",
+    document: "个人简历", fullSite: "作品集", pdf: "下载中文简历 PDF",
     education: "教育背景", internship: "实习经历", projects: "项目经历", activities: "校园与社会实践",
     skills: "专业技能", contact: "联系方式", role: "我的职责",
-    visit: "访问产品", caseStudy: "查看项目过程", email: "邮箱", phone: "电话 / 微信",
+    visit: "访问产品", caseStudy: "项目详情", email: "邮箱", phone: "电话 / 微信",
     github: "GitHub", skip: "跳到简历内容", nav: "简历导航", languages: "选择语言",
-    more: "项目背后的过程，以及更多关于我的记录。", moreLink: "进入完整网站",
+    more: "作品集包含项目案例、产品演示与实践总结。", moreLink: "查看作品集",
     back: "回到顶部", imageAlt: "夏诗淇在新疆旅行", footer: "夏诗淇 · 个人简历",
   },
   en: {
-    document: "RÉSUMÉ", fullSite: "Full site", pdf: "Download English résumé PDF",
+    document: "RÉSUMÉ", fullSite: "Portfolio", pdf: "Download English résumé PDF",
     education: "Education", internship: "Internship", projects: "Selected projects", activities: "Campus & volunteering",
-    skills: "Skills & languages", contact: "Get in touch", role: "My role",
+    skills: "Skills & languages", contact: "Contact", role: "My role",
     visit: "Visit product", caseStudy: "Read the case study", email: "Email", phone: "Phone / WeChat",
     github: "GitHub", skip: "Skip to résumé", nav: "Résumé navigation", languages: "Choose language",
-    more: "Project stories, reflections, and more about me.", moreLink: "Explore the full site",
+    more: "The portfolio includes project case studies, product demos and selected writing.", moreLink: "View portfolio",
     back: "Back to top", imageAlt: "Ashley Xia in Xinjiang", footer: "Ashley Xia · Résumé",
   },
 } as const;

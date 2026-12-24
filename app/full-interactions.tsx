@@ -87,7 +87,7 @@ export function Snapshots({ locale }: { locale: Locale }) {
           <path d="M7 32Q10 17 10 5M23 39Q35 23 47 14M35 53Q47 48 59 49" />
         </svg>
         {photos.length > 1 && <span className="flip-note" aria-hidden="true">
-          {zh ? "翻一翻" : "click to flip"}
+          {zh ? "下一张" : "Next photo"}
           <svg viewBox="0 0 86 62"><path d="M4 55C25 53 52 35 39 25C28 17 17 38 41 39C61 40 75 20 79 6M66 12 80 4 82 20" /></svg>
         </span>}
       </button>
@@ -115,7 +115,7 @@ export function HomeLanguageLink({ locale }: { locale: Locale }) {
 }
 
 export function ReturnToCollection({ locale, kind }: { locale: Locale; kind: "project" | "article" }) {
-  return kind === "project" ? <ProjectReturnLink locale={locale} /> : <a href={`/${locale}/full/#writing`}>← {locale === "zh" ? "返回手记目录" : "Back to the notebook"}</a>;
+  return kind === "project" ? <ProjectReturnLink locale={locale} /> : <a href={`/${locale}/full/#writing`}>← {locale === "zh" ? "返回文章列表" : "Back to writing"}</a>;
 }
 
 export function HeroNotebook({ locale }: { locale: Locale }) {
@@ -204,7 +204,7 @@ export function NotebookAlbum({ locale, entries }: { locale: Locale; entries: Tr
   }
 
   return <>
-    <h2 id="travel-title">{zh ? "旅途明信片" : "Travel postcards"}</h2>
+    <h2 id="travel-title">{zh ? "旅行摄影" : "Travel photography"}</h2>
     <details ref={album} className="travel-album">
       <summary>
         <span className="show-album">{zh ? `查看全部 ${entries.length} 张照片` : `View all ${entries.length} photos`}</span>
@@ -256,5 +256,5 @@ export function NotebookAlbum({ locale, entries }: { locale: Locale; entries: Tr
 }
 
 export function ReadingAnnotations({ locale, entries }: { locale: Locale; entries: ReadingEntry[] }) {
-  return <div className="fn-reading-list">{entries.map((entry, index) => <details key={entry.id} name="reading-notes" className="fn-reading-entry"><summary><span className="fn-reading-number">0{index + 1}</span><span><strong>{entry.title}</strong>{entry.author && <small>{entry.author}</small>}</span><span className="fn-reading-toggle" aria-hidden="true">＋</span></summary><div className="fn-reading-annotation"><span>{locale === "zh" ? "我记住的是" : "WHAT STAYED WITH ME"}</span><p>{entry.note}</p></div></details>)}</div>;
+  return <div className="fn-reading-list">{entries.map((entry, index) => <details key={entry.id} name="reading-notes" className="fn-reading-entry"><summary><span className="fn-reading-number">0{index + 1}</span><span><strong>{entry.title}</strong>{entry.author && <small>{entry.author}</small>}</span><span className="fn-reading-toggle" aria-hidden="true">＋</span></summary><div className="fn-reading-annotation"><span>{locale === "zh" ? "阅读笔记" : "READING NOTES"}</span><p>{entry.note}</p></div></details>)}</div>;
 }

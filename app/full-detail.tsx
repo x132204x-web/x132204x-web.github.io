@@ -22,43 +22,41 @@ const imageSizes: Record<string, { width: number; height: number }> = {
 
 const words = {
   zh: {
-    case: "项目手记",
-    role: "我负责的部分",
-    status: "当前进展",
-    context: "事情从这里开始",
-    decisions: "过程中做的取舍",
-    workflow: "一条实际的工作流程",
+    case: "项目案例",
+    role: "个人职责",
+    status: "项目进展",
+    context: "项目背景与目标",
+    decisions: "关键设计决策",
+    workflow: "业务流程",
     features: "功能与流程",
-    materials: "项目里的真实界面",
+    materials: "产品界面",
     viewImage: "查看大图",
-    learning: "我学到的",
-    visit: "免登录试做一题",
+    learning: "项目总结",
+    visit: "体验在线示例",
     newTab: "（在新标签页打开）",
-    nextProject: "下一份项目手记",
-    nextArticle: "继续翻一页",
+    nextProject: "下一个项目",
+    nextArticle: "下一篇文章",
     author: "夏诗淇",
-    writtenBy: "写于",
-    notes: "手记选页",
+    notes: "文章",
     imageCaptions: ["复习流程", "文件上传与课程创建", "练习题与答题反馈"],
   },
   en: {
-    case: "Project notes",
-    role: "My part",
-    status: "Where it stands",
-    context: "Where it began",
-    decisions: "Decisions along the way",
-    workflow: "A practical workflow",
-    features: "Features & flow",
-    materials: "Screens from the project",
+    case: "Case study",
+    role: "Responsibilities",
+    status: "Project status",
+    context: "Project overview",
+    decisions: "Design decisions",
+    workflow: "Merchant workflow",
+    features: "Study workflow",
+    materials: "Product screenshots",
     viewImage: "View full image",
-    learning: "What I learned",
-    visit: "Try a practice question",
+    learning: "Key insight",
+    visit: "Interactive demo",
     newTab: " (opens in a new tab)",
-    nextProject: "Another project",
-    nextArticle: "Read another note",
+    nextProject: "Next project",
+    nextArticle: "Next article",
     author: "Ashley Xia",
-    writtenBy: "Noted in",
-    notes: "Notebook",
+    notes: "Writing",
     imageCaptions: ["The study path", "File upload and course creation", "Practice questions and answer feedback"],
   },
 } as const;
@@ -189,7 +187,7 @@ export function FullArticlePage({ locale, slug }: DetailProps) {
           <p className="fd-eyebrow">{w.notes}<span aria-hidden="true"> / </span>{article.category}</p>
           <h1>{article.title}</h1>
           <p className="fd-article-lede">{article.excerpt}</p>
-          <p className="fd-byline"><span>{w.author}</span><span>{w.writtenBy} {article.date}</span></p>
+          <p className="fd-byline"><span>{w.author}</span><span>{article.date}</span></p>
         </header>
 
         <figure className={`fd-article-cover${isProductCover ? " fd-article-cover-product" : ""}`}>
@@ -198,7 +196,7 @@ export function FullArticlePage({ locale, slug }: DetailProps) {
         </figure>
 
         <div className="fd-article-reading">
-          <aside className="fd-article-margin" aria-label={locale === "zh" ? "手记信息" : "Note details"}>
+          <aside className="fd-article-margin" aria-label={locale === "zh" ? "文章信息" : "Article details"}>
             <p className="fd-page-number" aria-hidden="true">{String(articleIndex + 1).padStart(2, "0")}</p>
             <p>{article.category}</p>
             <p>{article.date}</p>
@@ -206,7 +204,7 @@ export function FullArticlePage({ locale, slug }: DetailProps) {
           <div className="fd-article-prose">{article.paragraphs.map((paragraph, index) => <p key={`${slug}-${index}`}>{paragraph}</p>)}<span className="fd-end-mark" aria-hidden="true">✳</span></div>
         </div>
 
-        <nav className="fd-endnav" aria-label={locale === "zh" ? "手记导航" : "Notebook navigation"}>
+        <nav className="fd-endnav" aria-label={locale === "zh" ? "文章导航" : "Writing navigation"}>
           <ReturnToCollection locale={locale} kind="article" />
           {next && next.slug !== slug && <a className="fd-next" href={`/${locale}/full/articles/${next.slug}/`}><span>{w.nextArticle}</span><strong>{next.title}<span aria-hidden="true"> ↗</span></strong></a>}
         </nav>

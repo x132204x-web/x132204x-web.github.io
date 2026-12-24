@@ -6,32 +6,13 @@ import { NotebookAlbum, ReadingAnnotations, Snapshots } from "./full-interaction
 import "./full.css";
 import "./portfolio.css";
 
-const funFacts = {
-  en: [
-    "My trip to Russia tested my patience and my sense of humor.",
-    "When I admire someone, I try one of their habits.",
-    "I like my desk a little too tidy.",
-    "I still think better with a pen in my hand.",
-    "I’d rather try a rough first version than keep imagining it.",
-    "I get more joy from giving than receiving.",
-  ],
-  zh: [
-    "去了趟俄罗斯，耐心和幽默感都派上了用场。",
-    "遇到佩服的人，我会挑一个习惯跟着学。",
-    "桌面乱一点，我就忍不住想收拾。",
-    "想事情的时候，手里还是得有支笔。",
-    "有了想法，我喜欢先做个粗糙的版本试试。",
-    "比起收到礼物，我更喜欢送礼物。",
-  ],
-};
-
 function Experience({ locale }: { locale: ResumeLocale }) {
   const zh = locale === "zh";
   const { education, internships, activities, downloadName } = resumeData[locale];
   const groups = [
     { id: "education", title: zh ? "教育背景" : "Education", items: education },
     { id: "internship", title: zh ? "实习经历" : "Internship", items: internships },
-    { id: "activities", title: zh ? "校园与社会实践" : "Campus & volunteering", items: activities },
+    { id: "activities", title: zh ? "校园与社会实践" : "Campus & volunteer experience", items: activities },
   ];
 
   return (
@@ -59,7 +40,7 @@ function Experience({ locale }: { locale: ResumeLocale }) {
                   <div>
                     <h3>{title}</h3>
                     <p>{job ? item.role : item.degree}</p>
-                    {job && <p>{item.highlights[0]}</p>}
+                    {job && item.highlights.map(highlight => <p key={highlight}>{highlight}</p>)}
                   </div>
                 </li>
               );
@@ -84,23 +65,19 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
       <div id="main-content" tabIndex={-1}>
         <section className="pf-landing pb-wrap" aria-labelledby="pf-title">
           <div className="pf-intro">
-            <p className="availability">{zh ? "正在寻找 AI 产品或商务方向的实习" : "Open to AI product and business internships"}</p>
+            <p className="availability">{zh ? "求职意向 · AI 产品经理实习生 / 商务运营实习生" : "Seeking AI product and business internships"}</p>
             <h1 id="pf-title">
-              {zh ? "你好，我是" : "Hi, I’m "}<em>{zh ? "夏诗淇" : "Ashley"}
-                <svg aria-hidden="true" viewBox="0 0 298 23" preserveAspectRatio="none">
-                  <path d="M3 17C58 5 209 -4 295 11M57 20C114 13 209 9 250 14" />
-                </svg>
-              </em>{zh ? "。" : "."}
+              {zh ? "夏诗淇" : "Ashley"} <em lang="en">{zh ? "Ashley Xia" : "Xia"}</em>
             </h1>
             <p className="pf-bio">{zh
-              ? <>每次发现新的 <strong>AI 工具</strong>，我都想拿手边的难题试一试。期末复习时，我好奇它能不能从课件里出题，帮我找到没学懂的地方。于是我做了 FinalACE。</>
-              : <>When I discover a new <strong>AI tool</strong>, I want to try it on a real problem. Could it quiz me on my lecture slides and show me what I’d missed? That question led me to build FinalACE.</>}</p>
+              ? <>我专注于 <strong>AI 产品设计与开发</strong>，独立开发了基于课件生成练习题的复习工具 FinalACE，并在智健启能科技实习期间参与 AI 健康应用的界面设计与开发。</>
+              : <>I design and build <strong>AI products</strong>. I developed FinalACE to generate practice questions from course materials. At Zhijian Qineng Technology, I helped design and build interfaces for AI health applications.</>}</p>
             <p className="pf-bio">{zh
-              ? "我在中国农业大学读地理信息科学，也去加州大学圣迭戈分校交换过一学期，学习国际商务。我很好奇，同一个产品换个地方，大家会怎么用？"
-              : "I study Geographic Information Science at China Agricultural University and spent a semester studying International Business at UC San Diego. I’m curious how people in different places use the same product."}</p>
-            <nav className="pf-links" aria-label={zh ? "从这里开始" : "Start here"}>
-              <a className="work-link" href="#projects">{zh ? "看看我的项目" : "Explore my work"} <span aria-hidden="true">↓</span></a>
-              <a href={`/${locale}/`}>{zh ? "简历" : "Résumé"} <span aria-hidden="true">↗</span></a>
+              ? "中国农业大学地理信息科学专业本科生，预计 2028 年毕业。2026 年秋季赴加州大学圣迭戈分校交换，学习国际商务。"
+              : "I study Geographic Information Science at China Agricultural University (Class of 2028). In fall 2026, I studied International Business at UC San Diego as an exchange student."}</p>
+            <nav className="pf-links" aria-label={zh ? "简历与项目" : "Résumé and projects"}>
+              <a className="work-link" href={`/${locale}/`}>{zh ? "查看简历" : "View résumé"} <span aria-hidden="true">↗</span></a>
+              <a href="#projects">{zh ? "项目经历" : "Projects"} <span aria-hidden="true">↓</span></a>
               <a href={data.contact.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
             </nav>
           </div>
@@ -113,7 +90,7 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
             <svg viewBox="0 0 54 52" className="ink-star" aria-hidden="true">
               <path d="M26 4C24 18 25 35 27 48M5 26Q28 23 49 26M10 9Q28 24 43 43M9 42Q24 25 43 9" />
             </svg>
-            <h2 id="pf-work-title">{zh ? "精选项目" : "Selected work"}</h2>
+            <h2 id="pf-work-title">{zh ? "项目经历" : "Selected projects"}</h2>
           </div>
           <div className="pf-project-grid">
             {projects.map(project => {
@@ -137,8 +114,8 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
                   <p className="project-role">{isStudy ? (zh ? "独立设计与开发" : "Independent design & development") : (zh ? "团队项目 · 微信小程序" : "Team project · WeChat mini program")}</p>
                   <p>{project.summary}</p>
                   <div className="pf-links">
-                    <a href={path}>{zh ? "项目手记" : "Read the case study"} <span aria-hidden="true">→</span></a>
-                    {project.publicUrl && <a href={`${project.publicUrl}/#product-proof`} target="_blank" rel="noopener noreferrer">{zh ? "免登录试做一题" : "Try a question"} <span aria-hidden="true">↗</span></a>}
+                    <a href={path}>{zh ? "项目详情" : "Case study"} <span aria-hidden="true">→</span></a>
+                    {project.publicUrl && <a href={`${project.publicUrl}/#product-proof`} target="_blank" rel="noopener noreferrer">{zh ? "在线体验" : "Interactive demo"} <span aria-hidden="true">↗</span></a>}
                   </div>
                 </article>
               );
@@ -150,19 +127,19 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
                 <h3 id="printing-title">{printing.name}</h3>
                 <p className="printing-role">{zh ? "团队项目 · 微信小程序" : "Team project · WeChat mini program"}</p>
                 <p>{zh
-                  ? "有的同学自己建好了模型，有的只是想印个喜欢的小挂件。我参与了小程序的需求梳理和产品设计，也负责协调开发、测试下单流程。"
-                  : "Some students design their own models. Others just want to print a keychain they like. I helped define what each group needed, worked on the mini program’s design, coordinated development and tested both ordering paths."}</p>
-                <h4>{zh ? "上传自己的模型" : "Bring your own model"}</h4>
+                  ? "我参与了校园 3D 打印小程序的需求分析和产品设计，协调开发并测试了两种下单流程。"
+                  : "I helped define requirements and design the campus 3D printing service. I coordinated development and tested two ordering processes."}</p>
+                <h4>{zh ? "自定义模型报价" : "Custom model quotes"}</h4>
                 <p>{zh
-                  ? "从微信聊天中导入 STL 文件，旋转预览模型。调整尺寸、材料或填充率，预估费用和打印时间会跟着变。管理员审核并确认报价后，就能下单。"
-                  : "Students import an STL file from WeChat and rotate the model to inspect it. Changing the size, material or infill updates the cost and time estimates. An operator reviews the file and confirms the price before checkout."}</p>
-                <h4>{zh ? "从模型社区挑一件" : "Choose a community design"}</h4>
+                  ? "学生从微信导入 STL 文件后可旋转预览模型。系统根据尺寸、材料和填充率估算费用与打印时间，管理员核价后开放下单。"
+                  : "Students upload an STL file in WeChat and preview the model. Size, material and infill determine the estimated cost and print time. An operator confirms the price before checkout."}</p>
+                <h4>{zh ? "社区模型订购" : "Fixed-price orders"}</h4>
                 <p>{zh
-                  ? "社区里已审核的模型有固定单价，选好颜色就能下单。学生可以选择校内自提或配送，线下付款，之后在小程序里查看进度。"
-                  : "Pre-approved designs have fixed prices. Students can pick a color, choose campus pickup or delivery, pay offline and track the order in WeChat."}</p>
+                  ? "已审核的社区模型采用固定单价。学生可选择颜色、校内自提或配送，线下付款后在小程序内跟踪订单。"
+                  : "Students choose a pre-approved model, select a color and arrange campus pickup or delivery. They pay offline and track the order in WeChat."}</p>
                 <p className="printing-lesson">{zh
-                  ? "测试时我发现，「预估多少钱」和「现在能不能下单」是两个问题，界面要把它们分开讲清楚。"
-                  : "One thing I learned from testing was how easily a price estimate can look like a final quote. Students need to know when they can place the order."}</p>
+                  ? "测试中发现，界面需要明确区分预估费用与正式报价，并标明订单是否仍需审核。"
+                  : "Testing highlighted the need to distinguish an estimate from a confirmed quote so students know when they can place an order."}</p>
               </div>
               <figure className="printing-previews">
                 <div>
@@ -185,9 +162,9 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
           )}
           <div className="pf-experiments">
             <div>
-              <h3>{zh ? "小实验" : "Experiments"}</h3>
-              <p>{zh ? "我喜欢试新东西，也会记下它在哪一步帮了忙，又在哪一步让我失望。" : "I keep notes on what surprised me, what worked and where I got stuck."}</p>
-              <a className="pf-link" href={`${base}articles/my-ai-workflow/`}>{zh ? "我怎么试用 AI 工具" : "How I test new AI tools"} ↗</a>
+              <h3>{zh ? "技术探索" : "Technical explorations"}</h3>
+              <p>{zh ? "我通过实际开发任务评估 AI 工具，重点检查生成结果是否符合需求，并分析偏差的原因。" : "I evaluate AI tools on development tasks by checking their output against product requirements and identifying where it falls short."}</p>
+              <a className="pf-link" href={`${base}articles/my-ai-workflow/`}>{zh ? "AI 工具评估方法" : "How I test new AI tools"} ↗</a>
             </div>
             <div>{experiments[locale].map(item => (
               <details className="pf-experiment" key={item.id}>
@@ -200,23 +177,30 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
 
         <Experience locale={locale} />
 
-        <section className="pf-opening pb-wrap" id="about" aria-labelledby="pf-about-title">
-          <div className="pf-hello">
-            <div><h2 id="pf-about-title">{zh ? "不只是在电脑前。" : "Away from the screen."}</h2></div>
-            <figure><img src="/portrait-st-petersburg-crop.jpg" width="920" height="1260" alt={zh ? "夏诗淇在圣彼得堡冬宫" : "Ashley at the Hermitage in St. Petersburg"} loading="lazy" /><figcaption>{zh ? "圣彼得堡。" : "St. Petersburg."}</figcaption></figure>
-          </div>
-          <div className="pf-facts"><h2>{zh ? "有趣的小事" : "Fun Facts"}</h2><ol>{funFacts[locale].map(fact => <li key={fact}>{fact}</li>)}</ol></div>
+        <section className="pf-timeline pb-wrap" id="about" aria-labelledby="pf-about-title">
+          <h2 id="pf-about-title">{zh ? "专业技能" : "Skills & languages"}</h2>
+          <dl className="pf-skills">
+            {data.skills.map(skill => (
+              <div key={skill.category}>
+                <dt>{skill.category}</dt>
+                <dd>{skill.items.join(" · ")}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section className="pf-opening pb-wrap" aria-labelledby="beyond-title">
+          <div className="pb-section-head"><h2 id="beyond-title">{zh ? "旅行与志愿服务" : "Travel & volunteering"}</h2></div>
           <div className="pf-photo-strip">
             <figure id="xinjiang"><img src="/portrait-xinjiang-stage.jpg" width="1255" height="760" alt={zh ? "夏诗淇在新疆的山间" : "Ashley in the mountains of Xinjiang"} loading="lazy" /><figcaption className="pf-photo-story">
-              <h3>{zh ? "一场独自出发的新疆冒险。" : "A solo adventure in Xinjiang."}</h3>
+              <h3>{zh ? "新疆自驾与地理观察" : "A road trip through Xinjiang"}</h3>
               <p className="pf-photo-meta">{zh ? "新疆 · 2026 年 4 月" : "Xinjiang · April 2026"}</p>
-              <p>{zh ? "第四次到新疆，终于租车好好逛了一趟。路线临时改，山慢慢爬。徒步后的一碗方便面，也能让我很满足。" : "On my fourth trip to Xinjiang, I rented a car and went exploring alone. I changed plans along the way and found that instant noodles taste better after a hike."}</p>
+              <p>{zh ? "第四次到新疆时，我从乌鲁木齐独自驾车出发，沿天山记录山地、草原和湖泊之间的地貌变化。" : "On my fourth visit to Xinjiang, I drove from Urumqi along the Tian Shan, photographing the transition from mountain slopes to grasslands and lakes."}</p>
             </figcaption></figure>
             <figure id="volunteering"><img src="/teaching-workshop.jpg" width="1400" height="933" alt={zh ? "夏令营期间，在课桌旁一起准备活动" : "Preparing activities together at summer camp"} loading="lazy" /><figcaption className="pf-volunteer-story">
-              <h3>{zh ? "当了一回支教老师。" : "A summer on the other side of the classroom."}</h3>
+              <h3>{zh ? "公益夏令营课程设计与教学" : "Curriculum design and volunteer teaching"}</h3>
               <p className="pf-volunteer-meta">{zh ? "种太阳公益夏令营 · 2025" : "Zhong Taiyang Volunteer Summer Camp · 2025"}</p>
-              <p>{zh ? "我设计、试讲并教授地理、烹饪和科学课程，也负责活动记录、每日团队复盘和结项报告。" : "I designed and taught geography, cooking, and science lessons. I also led camp records, daily team reflections, and the final report."}</p>
-              <p>{zh ? "孩子们让我更有耐心，也更愿意把感谢说出口。" : "The children taught me patience and reminded me to say thank you out loud."}</p>
+              <p>{zh ? "我设计并教授地理、烹饪和科学课程，根据试讲反馈调整教案。作为队记负责人，我组织每日教学复盘并撰写结项报告。" : "I designed and taught geography, cooking, and science lessons, revising the plans after trial sessions. I also led daily team reviews and wrote the final report."}</p>
             </figcaption></figure>
           </div>
         </section>
@@ -226,7 +210,7 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
         </section>
 
         <section className="pb-notes pb-wrap" id="notebook" aria-labelledby="pb-notes-title">
-          <div className="pb-section-head"><h2 id="pb-notes-title">{zh ? "随手记" : "Notes"}</h2></div>
+          <div className="pb-section-head"><h2 id="pb-notes-title">{zh ? "文章选读" : "Selected writing"}</h2></div>
           <div id="writing">
             {articles.slice(0, 3).map(article => (
               <a className="pf-note-row" href={`${base}articles/${article.slug}/`} key={article.slug}>
@@ -237,10 +221,10 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
             ))}
           </div>
           <details className="pb-personal pf-personal-notes">
-            <summary>{zh ? "读书与旧文" : "Reading & earlier notes"}<span aria-hidden="true">＋</span></summary>
+            <summary>{zh ? "阅读与往期文章" : "Reading and earlier articles"}<span aria-hidden="true">＋</span></summary>
             <div className="pb-personal-content">
               <section id="reading">
-                <h3>{zh ? "读过之后留下的" : "What stayed with me"}</h3>
+                <h3>{zh ? "读书笔记" : "Reading notes"}</h3>
                 <ReadingAnnotations locale={locale} entries={readingEntries[locale]} />
               </section>
               <nav className="earlier-notes" aria-label={zh ? "旧文" : "Earlier notes"}>
@@ -255,8 +239,8 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
 
         <section className="pf-contact pb-wrap" id="contact">
           <div>
-            <h2>{zh ? "来聊聊吧。" : "Let’s talk."}</h2>
-            <p>{zh ? "如果你有 AI 产品或商务实习机会，或是想找人一起试试新点子，欢迎用中文或英文给我写信。" : "I’d love to hear about AI product and business internships, or an idea you’d like to try together. You can write to me in English or Chinese."}</p>
+            <h2>{zh ? "联系方式" : "Contact"}</h2>
+            <p>{zh ? "欢迎就 AI 产品管理、商务运营实习或项目合作与我联系。可使用中文或英文沟通。" : "Please contact me about AI product management or business operations internships and project collaborations. I work in English and Mandarin."}</p>
           </div>
           <div>
             <a className="pb-email" href={`mailto:${data.contact.email}`}>{data.contact.email} <span aria-hidden="true">↗</span></a>
