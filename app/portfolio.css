@@ -44,7 +44,7 @@
 }
 .pf-intro { min-width: 0; position: relative; }
 .availability { display: flex; align-items: center; gap: .72em; font-size: .91rem; font-weight: 500; }
-.availability::before {
+.availability::before, .printing-status::before {
   content: ""; width: .55rem; height: .55rem; flex-shrink: 0;
   background: var(--color-dot); border-radius: 50%; box-shadow: 0 0 0 5px color-mix(in srgb,var(--color-dot) 10%,transparent);
 }
@@ -56,8 +56,6 @@
 [lang="zh-CN"] .pf-landing #pf-title { font-size: clamp(2.25rem,4.85vw,4.4rem); letter-spacing: -.055em; font-weight: 600; margin-block: .45em .64em; }
 [lang="zh-CN"] #pf-title em { font-size: .76em; letter-spacing: -.045em; }
 .pf-bio { max-width: min(48ch,91%); color: var(--color-ink-2); font-size: clamp(1.08rem,1.47vw,1.3rem); line-height: 1.65; letter-spacing: -.016em; text-wrap: pretty; }
-.pf-bio + .pf-bio { margin-top: .75em; font-size: 1rem; }
-.pf-bio strong { font-weight: 600; color: var(--color-ink); }
 .pf-intro .pf-links { margin-top: var(--space-lg); }
 .pf-links .work-link { background: var(--color-accent); padding-inline: 1.45rem; min-height: 50px; }
 .pf-links .work-link:hover { color: var(--color-paper-2); background: var(--color-ink); }
@@ -143,7 +141,7 @@
 }
 .pf-printing h4 { font-weight: 650; margin-block: var(--space-sm) var(--space-3xs); }
 .pf-printing .printing-role { color: var(--color-accent); font-weight: 600; margin-block: .5rem 1rem; }
-.pf-printing .printing-lesson { margin-top: var(--space-md); color: var(--color-ink); }
+.pf-printing .printing-status { display: flex; align-items: center; gap: .72em; margin-top: var(--space-md); font-weight: 600; color: var(--color-ink); }
 .printing-previews > div {
   display: grid; grid-template-columns: 1fr 1fr; gap: 6%;
   padding: 6% 6% 4%; border-radius: var(--radius-card); background: var(--color-wash);

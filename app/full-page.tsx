@@ -34,14 +34,14 @@ function Experience({ locale }: { locale: ResumeLocale }) {
             {group.items.map(item => {
               const job = "organization" in item;
               const title = job ? item.organization : item.school;
-              const details = job ? item.highlights : item.showNotesOnHomepage && item.notes;
+              const details = job ? item.highlights : item.notes;
               return (
                 <li key={title}>
                   <span>{item.period}</span>
                   <div>
                     <h3>{title}</h3>
                     <p>{job ? item.role : item.degree}</p>
-                    {details && details.map(note => <p key={note}>{note}</p>)}
+                    {details.map(note => <p key={note}>{note}</p>)}
                   </div>
                 </li>
               );
@@ -66,13 +66,10 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
       <div id="main-content" tabIndex={-1}>
         <section className="pf-landing pb-wrap" aria-labelledby="pf-title">
           <div className="pf-intro">
-            <p className="availability">{zh ? "求职意向 · AI 产品经理实习生 / 商务运营实习生" : "Seeking AI product and business internships"}</p>
+            <p className="availability">{data.title}</p>
             <h1 id="pf-title">
               {zh ? "夏诗淇" : "Ashley"} <em lang="en">{zh ? "Ashley Xia" : "Xia"}</em>
             </h1>
-            <p className="pf-bio">{zh
-              ? <>我专注于 <strong>AI 产品设计与开发</strong>，独立开发了基于课件生成练习题的复习工具 FinalACE，并在智健启能科技实习期间参与 AI 健康应用的界面设计与开发。</>
-              : <>I design and build <strong>AI products</strong>. I developed FinalACE to generate practice questions from course materials. At Zhijian Qineng Technology, I helped design and build interfaces for AI health applications.</>}</p>
             <p className="pf-bio">{zh
               ? "中国农业大学地理信息科学专业本科生，预计 2028 年毕业。2026 年秋季赴加州大学圣迭戈分校交换学习。"
               : "I study Geographic Information Science at China Agricultural University (Class of 2028). I spent fall 2026 as an exchange student at UC San Diego."}</p>
@@ -138,9 +135,7 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
                 <p>{zh
                   ? "已审核的社区模型采用固定单价。学生可选择颜色、校内自提或配送，线下付款后在小程序内跟踪订单。"
                   : "Students choose a pre-approved model, select a color and arrange campus pickup or delivery. They pay offline and track the order in WeChat."}</p>
-                <p className="printing-lesson">{zh
-                  ? "测试中发现，界面需要明确区分预估费用与正式报价，并标明订单是否仍需审核。"
-                  : "Testing highlighted the need to distinguish an estimate from a confirmed quote so students know when they can place an order."}</p>
+                <p className="printing-status">{zh ? "已正式上线" : "Now live"}</p>
               </div>
               <figure className="printing-previews">
                 <div>
@@ -201,7 +196,7 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
             <figure id="volunteering"><img src="/teaching-workshop.jpg" width="1400" height="933" alt={zh ? "夏令营期间，在课桌旁一起准备活动" : "Preparing activities together at summer camp"} loading="lazy" /><figcaption className="pf-volunteer-story">
               <h3>{zh ? "公益夏令营课程设计与教学" : "Curriculum design and volunteer teaching"}</h3>
               <p className="pf-volunteer-meta">{zh ? "种太阳公益夏令营 · 2025" : "Zhong Taiyang Volunteer Summer Camp · 2025"}</p>
-              <p>{zh ? "我设计并教授地理、烹饪和科学课程，根据试讲反馈调整教案。作为队记负责人，我组织每日教学复盘并撰写结项报告。" : "I designed and taught geography, cooking, and science lessons, revising the plans after trial sessions. I also led daily team reviews and wrote the final report."}</p>
+              <p>{zh ? "我为乡村学生设计并讲授地理、烹饪和科学课程。每天活动结束后，我带领团队复盘，根据现场情况调整后续活动与分工。" : "I designed and taught geography, cooking and science lessons for rural students. At the end of each day, I led a team review to adjust our plans and responsibilities for the next day."}</p>
             </figcaption></figure>
           </div>
         </section>
@@ -241,7 +236,7 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
         <section className="pf-contact pb-wrap" id="contact">
           <div>
             <h2>{zh ? "联系方式" : "Contact"}</h2>
-            <p>{zh ? "欢迎就 AI 产品管理、商务运营实习或项目合作与我联系。可使用中文或英文沟通。" : "Please contact me about AI product management or business operations internships and project collaborations. I work in English and Mandarin."}</p>
+            <p>{zh ? "欢迎就 AI 与商业领域的工作机会或项目合作与我联系。可使用中文或英文沟通。" : "I welcome inquiries about opportunities and collaborations in AI and business. I work in English and Mandarin."}</p>
           </div>
           <div>
             <a className="pb-email" href={`mailto:${data.contact.email}`}>{data.contact.email} <span aria-hidden="true">↗</span></a>

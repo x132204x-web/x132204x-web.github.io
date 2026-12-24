@@ -6,7 +6,6 @@ export type ResumeEducation = {
   period: string;
   location: string;
   notes: readonly string[];
-  showNotesOnHomepage?: boolean;
 };
 
 export type ResumeProject = {
@@ -65,8 +64,8 @@ export const resumeData: Record<ResumeLocale, ResumeData> = {
   zh: {
     name: "夏诗淇",
     alternateName: "Ashley Xia",
-    downloadName: "夏诗淇-中国农业大学-2028届-AI产品与商务运营实习.pdf",
-    title: "求职意向｜AI 产品经理实习生 · 商务运营实习生",
+    downloadName: "夏诗淇-中国农业大学-2028届-AI与商业.pdf",
+    title: "求职意向 · AI 与商业相关岗位",
     summary: "地理信息科学专业本科生，曾参与 AI 健康应用的界面设计与开发。独立设计并开发 AI 复习工具 FinalACE，参与云品册的产品设计以及校园 3D 打印小程序的设计与测试。",
     location: "北京",
     education: [
@@ -82,10 +81,10 @@ export const resumeData: Record<ResumeLocale, ResumeData> = {
         degree: "交换生",
         period: "2026.09 — 2026.12",
         location: "美国圣迭戈",
-        showNotesOnHomepage: true,
         notes: [
-          "全球化 · GIS II 空间分析 · 心智与大脑（Minds and Brains）",
-          "通过学习注意力与记忆机制，我进一步关注 AI 学习工具如何帮助学生理解错因、巩固知识。",
+          "全球化｜分析国际贸易和资本流动如何影响产业布局与居民收入。",
+          "GIS II 空间分析｜运用图层叠加分析识别洪水风险区域。",
+          "心智与大脑（Minds and Brains）｜学习注意力与记忆机制，思考 AI 学习工具如何提供有效反馈。",
         ],
       },
     ],
@@ -108,7 +107,7 @@ export const resumeData: Record<ResumeLocale, ResumeData> = {
         role: "独立设计与开发",
         highlights: [
           "为帮助学生发现复习盲区，撰写产品需求文档（PRD），借助 AI 编程工具在 5 天内完成首版。",
-          "设计从课件上传、AI 按章节出题到错题复习的完整流程，支持学生查看答题解析并重练错题。",
+          "设计课件复习流程，利用 AI 提炼章节考点、生成练习题和解析，支持学生重练错题。",
           "记录首轮试用中出现的登录和答题问题，第二轮内测新增反馈入口，调整课程页、学习看板和 AI 助手。",
         ],
         publicUrl: finalAceUrl,
@@ -126,7 +125,7 @@ export const resumeData: Record<ResumeLocale, ResumeData> = {
       {
         slug: "campus-3d-printing",
         name: "校园 3D 打印平台",
-        category: "校园服务小程序",
+        category: "校园服务小程序 · 已正式上线",
         role: "团队项目 · 产品设计与测试",
         period: "2026.06 — 至今",
         highlights: [
@@ -152,7 +151,9 @@ export const resumeData: Record<ResumeLocale, ResumeData> = {
         role: "课程导师 · 队记总负责人",
         period: "2025.04 — 2025.07",
         highlights: [
-          "设计并讲授地理、烹饪和科学课程，根据试讲反馈调整教案。组织每日复盘，统筹活动记录并撰写结项报告。",
+          "为乡村学生设计并讲授地理、烹饪和科学课程，根据团队试讲反馈修订教案。",
+          "统筹会议记录与团队材料收集，跟进提交进度，整理项目档案并撰写结项报告。",
+          "主持每日团队复盘，根据现场需求调整活动安排与人员分工。",
         ],
       },
     ],
@@ -167,8 +168,8 @@ export const resumeData: Record<ResumeLocale, ResumeData> = {
   en: {
     name: "Ashley Xia",
     alternateName: "夏诗淇",
-    downloadName: "Ashley-Xia-Product-and-Business-Internships.pdf",
-    title: "AI Product Management & Business Operations Internships",
+    downloadName: "Ashley-Xia-AI-and-Business.pdf",
+    title: "Open to opportunities in AI and business",
     summary: "Geographic Information Science undergraduate with experience in AI health technology and product design. Independently developed FinalACE and contributed to WeChat mini programs for merchants and campus 3D printing.",
     location: "Beijing, China",
     education: [
@@ -184,10 +185,10 @@ export const resumeData: Record<ResumeLocale, ResumeData> = {
         degree: "Exchange student",
         period: "Sep 2026 — Dec 2026",
         location: "San Diego, CA",
-        showNotesOnHomepage: true,
         notes: [
-          "Globalization · GIS II: Spatial Analysis · Minds and Brains",
-          "Studying attention and memory shaped my interest in how AI tutors explain mistakes and guide practice.",
+          "Globalization — Examined how trade and capital flows affect industry location and incomes.",
+          "GIS II: Spatial Analysis — Used GIS overlays to map areas at risk of flooding.",
+          "Minds and Brains — Studying attention and memory led me to consider how AI tutors give feedback.",
         ],
       },
     ],
@@ -210,7 +211,7 @@ export const resumeData: Record<ResumeLocale, ResumeData> = {
         role: "Independent product design and development",
         highlights: [
           "Wrote a product requirements document and built the first version in five days with AI coding tools.",
-          "Designed a study flow that turns lecture files into chapter quizzes with explanations and repeat practice.",
+          "Designed an AI workflow that extracts key topics from course files and generates quizzes and explanations.",
           "Observed users during sign-in and practice sessions. Added a feedback channel and revised the course pages, dashboard and AI assistant for the second beta.",
         ],
         publicUrl: finalAceUrl,
@@ -221,14 +222,14 @@ export const resumeData: Record<ResumeLocale, ResumeData> = {
         category: "WeChat catalog for merchants",
         role: "Team · Product design",
         highlights: [
-          "Helped design product forms and bulk imports so sales teams could combine photos and spreadsheets in a catalog searchable by name or SKU.",
+          "Helped design forms and bulk imports linking photos to product data searchable by name or SKU.",
           "Mapped team onboarding and invitations. Customer views kept supplier details and internal notes private.",
         ],
       },
       {
         slug: "campus-3d-printing",
         name: "Campus 3D Printing Platform",
-        category: "WeChat mini program",
+        category: "Live on WeChat",
         role: "Team · Design and testing",
         period: "Jun 2026 — Present",
         highlights: [
@@ -251,10 +252,12 @@ export const resumeData: Record<ResumeLocale, ResumeData> = {
       {
         id: "summer-camp",
         organization: "Zhong Taiyang Volunteer Summer Camp",
-        role: "Volunteer Teacher · Documentation Lead",
+        role: "Lead Course Instructor · Documentation Lead",
         period: "Apr 2025 — Jul 2025",
         highlights: [
-          "Taught geography, cooking and science. Led daily team reviews and compiled the final report.",
+          "Taught geography, cooking and science to rural students. Refined lesson plans after team rehearsals.",
+          "Coordinated meeting notes, team submissions and deadlines. Compiled project archives and the final report.",
+          "Led daily team reviews and adjusted activity plans and responsibilities to meet on-site needs.",
         ],
       },
     ],

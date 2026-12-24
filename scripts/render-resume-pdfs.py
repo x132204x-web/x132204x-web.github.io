@@ -136,7 +136,7 @@ class ResumePage:
         self.y = PAGE_HEIGHT - MARGIN
 
     def paragraph(self, text, size=10, leading=None, color=BODY, bold=False, gap=0, width=None, x=None):
-        leading = leading or (16.5 if self.locale == "zh" else 14.1)
+        leading = leading or (15.5 if self.locale == "zh" else 13.7)
         style = ParagraphStyle(
             "resume", fontName="ResumeStrong" if bold else "Resume",
             fontSize=size, leading=leading, textColor=color, alignment=TA_LEFT,
@@ -152,7 +152,7 @@ class ResumePage:
         self.y -= gap
 
     def section(self, title):
-        self.y -= 15 if self.locale == "zh" else 12
+        self.y -= 11 if self.locale == "zh" else 9
         self.paragraph(markup(title), size=11.6, leading=16, color=ACCENT, bold=True, gap=4)
         self.canvas.setStrokeColor(RULE)
         self.canvas.setLineWidth(0.7)
@@ -187,7 +187,7 @@ class ResumePage:
         self.section(self.labels[label])
         for index, item in enumerate(records):
             if index:
-                self.y -= 6
+                self.y -= 5
             self.entry(item["organization"], item["role"], item["period"])
             self.bullets(item["highlights"])
 
@@ -226,7 +226,7 @@ class ResumePage:
         self.section(self.labels["projects"])
         for index, project in enumerate(data["projects"]):
             if index:
-                self.y -= 6
+                self.y -= 5
             heading = f'{project["name"]} · {project["category"]}'
             self.entry(heading, project["role"], project.get("period", ""), project.get("publicUrl"))
             self.bullets(project["highlights"])
@@ -236,7 +236,7 @@ class ResumePage:
         for skill in data["skills"]:
             self.paragraph(
                 f'<b>{markup(skill["category"])}</b>  |  {markup(" · ".join(skill["items"]))}',
-                size=9.4, leading=14, gap=3,
+                size=9.4, leading=14, gap=2,
             )
         self.canvas.showPage()
         self.canvas.save()

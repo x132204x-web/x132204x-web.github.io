@@ -103,8 +103,8 @@ test("résumés distinguish education, employment, projects and campus activitie
     assert.match(work, /Cloud Catalog|云品册/);
     hasLink(work, `/${locale}/full/#campus-3d-printing`);
     assert.match(activities, /Student Assistant|学生助管/);
-    assert.match(activities, /Volunteer Teacher|课程导师/);
-    assert.match(html, /求职意向|AI Product Management/);
+    assert.match(activities, /Lead Course Instructor|课程导师/);
+    assert.match(html, /求职意向 · AI 与商业相关岗位|Open to opportunities in AI and business/);
     const homepage = await output(`/${locale}/full`);
     for (const id of ["education", "internship", "activities"]) {
       assert.ok(homepage.includes(`id="${id}"`));
@@ -120,11 +120,12 @@ test("UC San Diego exchange courses and AI context are consistent across both la
     if (!route) continue;
     const education = html.match(/<section [^>]*id="education"[^>]*>([\s\S]*?)<\/section>/)?.[1];
     assert.ok(education, route);
-    assert.match(education, /UC San Diego/);
+    assert.match(education, /GPA 3\.56 \/ 4\.0.*UC San Diego/);
     const exchange = education.slice(education.indexOf("UC San Diego"));
     assert.match(exchange, /Minds and Brains/);
     assert.match(exchange, /GIS II/);
-    assert.match(exchange, route.startsWith("/zh") ? /全球化.*空间分析.*心智与大脑/ : /Globalization.*Spatial Analysis/);
+    assert.match(exchange, route.startsWith("/zh") ? /全球化[^<]*国际贸易/ : /Globalization[^<]*trade/);
+    assert.match(exchange, route.startsWith("/zh") ? /空间分析[^<]*图层叠加/ : /Spatial Analysis[^<]*overlays/);
     assert.match(exchange, route.startsWith("/zh") ? /注意力与记忆.*AI 学习工具/ : /attention and memory.*AI tutors/);
   }
 });
@@ -288,8 +289,12 @@ test("portfolio prioritizes résumé access, relevant experience and skills befo
     hasLink(landing, "#projects");
     hasLink(landing, `/${locale}/`);
     hasLink(landing, "https://www.linkedin.com/in/ashley-xia17/");
-    assert.match(landing, locale === "en" ? /AI product and business internships/ : /AI 产品经理实习生/);
-    assert.match(landing, /FinalACE/);
+    assert.match(landing, locale === "en" ? /Open to opportunities in AI and business/ : /求职意向 · AI 与商业相关岗位/);
+    assert.doesNotMatch(landing, /FinalACE|智健启能|Zhijian/);
+    assert.equal(landing.match(/class="pf-bio"/g).length, 1);
+    assert.match(work, locale === "en" ? /FinalACE uses AI[^<]*generates practice questions and step-by-step explanations/ : /FinalACE 利用 AI[^<]*提炼考点[^<]*生成练习题和分步解析/);
+    assert.match(work, locale === "en" ? /class="printing-status">Now live/ : /class="printing-status">已正式上线/);
+    assert.doesNotMatch(work, /printing-lesson/);
     assert.match(landing, /2028/);
     assert.match(landing, /Geographic Information Science|地理信息科学/);
     assert.match(landing, /UC San Diego|加州大学圣迭戈分校/);
@@ -302,10 +307,15 @@ test("portfolio prioritizes résumé access, relevant experience and skills befo
     assert.doesNotMatch(landing, /Build first\.|Polish later\.|先做出来。|再慢慢打磨。/);
     assert.doesNotMatch(html, /Usually making or trying something|Proof I went|确实去过|大学生。爱动手/);
     assert.doesNotMatch(html, /Fun Facts|有趣的小事|Hi, I’m Ashley|你好，我是/);
-    assert.match(html, /I designed and taught geography, cooking, and science lessons|我设计并教授地理、烹饪和科学课程/);
+    assert.match(html, /I designed and taught geography, cooking and science lessons for rural students|我为乡村学生设计并讲授地理、烹饪和科学课程/);
     assert.match(landing.replace(/<[^>]+>/g, ""), locale === "en" ? /Ashley Xia/ : /夏诗淇 Ashley Xia/);
     const resume = await output(`/${locale}`);
-    assert.match(resume, locale === "en" ? /Volunteer Teacher · Documentation Lead/ : /课程导师 · 队记总负责人/);
+    for (const page of [html, resume]) {
+      const camp = page.match(/<section [^>]*id="activities"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+      assert.match(camp, locale === "en" ? /Lead Course Instructor · Documentation Lead/ : /课程导师 · 队记总负责人/);
+      assert.match(camp, locale === "en" ? /rural students.*submissions and deadlines.*daily team reviews/ : /乡村学生.*提交进度.*每日团队复盘/);
+      assert.doesNotMatch(page, /商务运营实习|产品经理实习|business operations internships/i);
+    }
     if (locale === "en") {
       hasLink(html, "mailto:Ashleyx17@proton.me");
       assert.match(work, /Exploration/);
