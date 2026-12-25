@@ -16,6 +16,7 @@ export type ResumeProject = {
   role: string;
   highlights: readonly string[];
   publicUrl?: string;
+  demo?: { href: string; label: string };
 };
 
 export type ResumeExperience = {
@@ -112,6 +113,7 @@ export const resumeData: Record<ResumeLocale, ResumeData> = {
           "围绕主动回忆设计复习流程。AI 按章节提炼课件考点并出题，学生先作答，再看分步解析、重练错题。",
           "组织两轮内测，记录登录和答题环节的问题，根据用户反馈改版课程页和学习看板，增设反馈入口。",
         ],
+        demo: { href: "/zh/full/projects/finalace/?from=zh#demo", label: "38 秒演示" },
         publicUrl: finalAceUrl,
       },
       {
@@ -220,6 +222,7 @@ export const resumeData: Record<ResumeLocale, ResumeData> = {
           "Designed an active recall exercise using AI-generated quizzes, step-by-step solutions and repeat practice.",
           "Ran two rounds of testing, revised course pages and added a feedback form after observing login issues.",
         ],
+        demo: { href: "/en/full/projects/finalace/?from=en#demo", label: "38s demo" },
         publicUrl: finalAceUrl,
       },
       {

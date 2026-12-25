@@ -5,7 +5,7 @@
   width: var(--frame);
   margin-inline: auto;
 }
-.full-site .fd-sr-only, .pf-project-image .catalog-demo figcaption {
+.full-site .fd-sr-only, .pf-project-image .project-demo figcaption {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
@@ -121,15 +121,12 @@
   font-size: 1.42rem; font-weight: 400; transition: transform var(--dur-short) var(--ease-out);
 }
 .pf-project-image h3 a:hover .project-arrow { transform: rotate(12deg); }
-.study-shot,.pf-project-image .catalog-demo {
+.pf-project-image .project-demo {
   position: absolute; width: 82%; left: 9%; top: 31%; box-shadow: var(--photo-shadow); border-radius: 10px;
 }
-.study-shot { width: 88%; left: 6%; top: 37%; overflow: hidden; transition: transform var(--dur-photo) var(--ease-out); }
-.study-shot:hover { transform: translateY(-5px); }
-.study-shot img { display: block; width: 100%; aspect-ratio: 2412 / 1010; object-fit: cover; object-position: center top; }
 [data-project="cloud-catalog"] .pf-project-image { background: var(--color-catalog); color: var(--color-pine); }
-.catalog-demo video { width: 100%; height: auto; aspect-ratio: 16/9; display: block; border-radius: 10px; }
-.catalog-demo video:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.project-demo video { width: 100%; height: auto; aspect-ratio: 16/9; display: block; border-radius: 10px; }
+.project-demo video:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 .pf-project .project-role { font-weight: 600; margin: var(--space-md) 0 var(--space-2xs); font-size: 1.07rem; }
 .pf-project > p + p,.pf-printing p,.pf-timeline p + p,.pf-experiment p,.pf-photo-strip p,.pf-contact p {
   color: var(--color-ink-2); max-width: 60ch; line-height: 1.67; text-wrap: pretty;
@@ -285,8 +282,7 @@
   .full-site .fn-header-links { gap: 1.28rem; font-size: .9rem; }
   .pf-timeline li { grid-template-columns: minmax(0,1fr); gap: var(--space-3xs); }
   .pf-project-image { aspect-ratio: 1.18; }
-  .pf-project-image .catalog-demo { width: 88%; left: 6%; top: 34%; }
-  .study-shot { top: 41%; }
+  .pf-project-image .project-demo { width: 88%; left: 6%; top: 34%; }
   .project-arrow { height: 40px; }
   .pf-project-grid,.pf-photo-strip { gap: var(--space-md); }
   .pf-landing { padding-block: var(--space-xl) var(--space-2xl); }

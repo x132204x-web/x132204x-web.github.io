@@ -53,8 +53,8 @@ test("FinalACE uses its product cover in both languages and link previews", asyn
   const height = png.readUInt32BE(20);
   for (const locale of ["zh", "en"]) {
     const root = `/${locale}/full`;
-    const [home, project, essay] = await Promise.all([root, `${root}/projects/finalace`, `${root}/articles/finalace-from-zero-to-one`].map(output));
-    for (const page of [home, project, essay]) {
+    const [project, essay] = await Promise.all([`${root}/projects/finalace`, `${root}/articles/finalace-from-zero-to-one`].map(output));
+    for (const page of [project, essay]) {
       const cover = page.match(/<img [^>]*src="\/finalace-home\.png"[^>]*>/)?.[0];
       assert.ok(cover?.includes(`width="${width}"`) && cover.includes(`height="${height}"`));
     }
@@ -157,11 +157,32 @@ test("both full sites publish the notebook and all project and article entrances
   }
 });
 
+test("both resumes lead to the on-demand FinalACE demo in their own language", async () => {
+  for (const locale of ["zh", "en"]) {
+    const project = `/${locale}/full/projects/finalace`;
+    const resume = await output(`/${locale}`);
+    hasLink(resume, `${project}/?from=${locale}#demo`);
+    assert.ok(resume.includes(locale === "zh" ? "38 秒演示" : "38s demo"));
+    for (const route of [`/${locale}/full`, project]) {
+      const html = await output(route);
+      if (route === project) assert.match(html, /<figure[^>]+id="demo"/);
+      const video = html.match(/<video\b[^>]*src="\/finalace-demo\.mp4"[^>]*>/)?.[0];
+      assert.ok(video, route);
+      assert.match(video, /poster="\/finalace-demo\.jpg"/);
+      assert.match(video, /\bcontrols\b/i);
+      assert.match(video, /\bplaysinline\b/i);
+      assert.match(video, /preload="none"/);
+      assert.doesNotMatch(video, /\bautoplay\b/i);
+      assert.match(html, locale === "zh" ? /变号点/ : /sign changes/);
+    }
+  }
+});
+
 test("Cloud Catalog plays on demand in both work sections and case studies", async () => {
   for (const locale of ["zh", "en"]) {
     for (const route of [`/${locale}/full`, `/${locale}/full/projects/cloud-catalog`]) {
       const html = await output(route);
-      const video = html.match(/<video\b[^>]*>/)?.[0];
+      const video = html.match(/<video\b[^>]*src="\/cloud-catalog\.mp4"[^>]*>/)?.[0];
       assert.ok(video, route);
       assert.match(video, /src="\/cloud-catalog\.mp4"/);
       assert.match(video, /poster="\/cloud-catalog\.jpg"/);
@@ -276,7 +297,7 @@ test("portfolio prioritizes résumé access, relevant experience and skills befo
     assert.match(work, /id="internship"/);
     assert.match(work, locale === "en" ? /Zhijian Qineng Technology/ : /智健启能科技有限公司/);
     assert.match(work, locale === "en" ? /Technology Intern · AI Health/ : /技术实习生 · AI 健康方向/);
-    assert.match(work, /finalace-home\.png/);
+    assert.match(work, /finalace-demo\.mp4/);
     assert.match(html, /pf-personal-notes/);
     hasLink(html, `/${locale}/full/#travel`);
     assert.match(html, /class="travel-postcards"/);

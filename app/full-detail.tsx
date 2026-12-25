@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { finalaceCaption, finalaceCover, fullArticles, fullProjects } from "./full-content";
 import { ReturnToCollection } from "./full-interactions";
 import { FullFooter, FullHeader } from "./full-shell";
-import { CloudCatalogDemo } from "./cloud-catalog-demo";
+import { ProjectDemo } from "./project-demo";
 import "./full.css";
 import "./full-detail.css";
 import "./portfolio.css";
@@ -101,7 +101,7 @@ export function FullProjectPage({ locale, slug }: DetailProps) {
           ) : <p className="fd-project-question">{project.question}</p>}
         </header>
 
-        {slug === "cloud-catalog" && <CloudCatalogDemo locale={locale} />}
+        <ProjectDemo slug={slug} locale={locale} />
 
         <div className="fd-project-layout">
           <aside className="fd-project-margin" aria-label={w.role}>

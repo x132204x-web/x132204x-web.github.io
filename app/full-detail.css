@@ -151,9 +151,9 @@
 .full-detail .fd-section-heading h2 { font-size: 2rem; letter-spacing: -.035em; }
 .full-detail .fd-project-body .fd-lede { font-size: 1.5rem; line-height: 1.5; }
 .full-detail .fd-learning { background: var(--color-study); border: 0; padding: var(--space-lg); border-radius: var(--radius-card); }
-.full-detail .catalog-demo { max-width: 960px; margin: var(--space-lg) auto 0; }
-.full-detail .catalog-demo figcaption { display: flex; justify-content: space-between; margin-bottom: var(--space-xs); }
-.full-detail .catalog-demo p { margin-top: var(--space-sm); font-size: .92rem; max-width: 78ch; color: var(--color-ink-2); }
+.full-detail .project-demo { scroll-margin-top: 6rem; max-width: 960px; margin: var(--space-lg) auto 0; }
+.full-detail .project-demo figcaption { display: flex; flex-wrap: wrap; gap: .25rem .75rem; justify-content: space-between; margin-bottom: var(--space-xs); }
+.full-detail .project-demo p { margin-top: var(--space-sm); font-size: .92rem; max-width: 78ch; color: var(--color-ink-2); }
 @media (max-width: 767px) {
   .full-detail .fd-project-opening, .full-detail .fd-screenshot-list { grid-template-columns: minmax(0,1fr); }
   .full-detail .fd-article-opening h1 { line-height: 1.23; }

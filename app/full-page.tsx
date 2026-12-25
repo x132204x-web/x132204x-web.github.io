@@ -1,7 +1,7 @@
-import { finalaceCover, fullArticles, fullProjects, travelEntries, readingEntries, experiments } from "./full-content";
+import { fullArticles, fullProjects, travelEntries, readingEntries, experiments } from "./full-content";
 import { resumeData, type ResumeLocale } from "./resume-data";
 import { FullHeader, FullFooter } from "./full-shell";
-import { CloudCatalogDemo } from "./cloud-catalog-demo";
+import { ProjectDemo } from "./project-demo";
 import { NotebookAlbum, ReadingAnnotations, Snapshots } from "./full-interactions";
 import "./full.css";
 import "./portfolio.css";
@@ -110,12 +110,8 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
                         <span className="project-arrow" aria-hidden="true">↗</span>
                       </a>
                     </h3>
-                    <p>{isStudy ? (zh ? "根据课件生成练习的 AI 复习工具" : "AI study companion") : (zh ? "商家与客户的共享商品目录 · 16 秒演示" : "Merchant catalog · 16s demo")}</p>
-                    {isStudy ? (
-                      <a className="study-shot" href={path} tabIndex={-1} aria-hidden="true">
-                        <img {...finalaceCover} alt="" loading="lazy" />
-                      </a>
-                    ) : <CloudCatalogDemo locale={locale} compact />}
+                    <p>{isStudy ? (zh ? "AI 备考工具 · 38 秒演示" : "AI study tool · 38s demo") : (zh ? "商家与客户的共享商品目录 · 16 秒演示" : "Merchant catalog · 16s demo")}</p>
+                    <ProjectDemo slug={project.slug} locale={locale} compact />
                   </div>
                   <p className="project-role">{data.projects.find(item => item.slug === project.slug)?.role}</p>
                   <p>{project.summary}</p>

@@ -113,6 +113,7 @@ export default function ResumePage({ locale }: { locale: ResumeLocale }) {
                 <p className="resume-role"><span>{copy.role}</span>{project.role}</p>
                 <ul className="resume-highlights">{project.highlights.map((item) => <li key={item}>{item}</li>)}</ul>
                 <div className="resume-project-links">
+                  {project.demo && <a className="resume-inline-link" href={project.demo.href}>{project.demo.label}</a>}
                   {project.publicUrl && <a className="resume-inline-link" href={project.publicUrl} target="_blank" rel="noreferrer">{copy.visit}</a>}
                   <a className="resume-inline-link" href={project.slug === "campus-3d-printing"
                     ? `/${locale}/full/#campus-3d-printing`

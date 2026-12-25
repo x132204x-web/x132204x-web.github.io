@@ -159,13 +159,17 @@ class ResumePage:
         self.canvas.line(MARGIN, self.y + 1, PAGE_WIDTH - MARGIN, self.y + 1)
         self.y -= 5
 
-    def entry(self, name, role, period="", url=None):
+    def entry(self, name, role, period="", url=None, demo=None):
         # Emit the title before its dates so the extracted text follows reading order.
         top = self.y
         date_size = 9
         right_text = url.removeprefix("https://") if url else clean(period)
         date_width = pdfmetrics.stringWidth(right_text, "Resume", date_size)
         heading = f'<b>{markup(name)}</b>  <font color="#675e57" size="9.4">  /  {markup(role)}</font>'
+        if demo:
+            target = "https://x132204x-web.github.io" + demo["href"]
+            heading += (f' · <font color="#963d26" size="9.4">'
+                        f'<link href="{escape(target)}"><u>{markup(demo["label"])}</u></link></font>')
         self.paragraph(heading, size=10.6, leading=15, color=INK,
                        width=CONTENT_WIDTH - date_width - 10, gap=2)
         if right_text:
@@ -228,7 +232,7 @@ class ResumePage:
             if index:
                 self.y -= 5
             heading = f'{project["name"]} · {project["category"]}'
-            self.entry(heading, project["role"], project.get("period", ""), project.get("publicUrl"))
+            self.entry(heading, project["role"], project.get("period", ""), project.get("publicUrl"), project.get("demo"))
             self.bullets(project["highlights"])
 
         self.experience("activities", data["activities"])
