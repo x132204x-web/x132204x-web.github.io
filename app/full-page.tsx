@@ -90,6 +90,14 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
             </svg>
             <h2 id="pf-work-title">{zh ? "项目经历" : "Selected projects"}</h2>
           </div>
+          <div className="pf-project-intro">
+            <p>{zh
+              ? "我是一个实用主义者。我使用 AI 的初衷很简单：用技术解决真正的问题，而不是做出一堆没人用的产品。"
+              : "I’m a pragmatist. I got into AI because I wanted to solve real problems, not build a bunch of products nobody uses."}</p>
+            <p>{zh
+              ? "我喜欢先走进真实场景，看清人们到底卡在哪里，再把 AI 做成小而实用的工具——能收集和整理信息，能减少重复劳动，能让使用者愿意持续用下去。"
+              : "I like to start by watching how people work and where they get stuck. Then I build small AI tools that gather and organize information, cut down on repetitive tasks, and give people a reason to keep using them."}</p>
+          </div>
           <div className="pf-project-grid">
             {projects.map(project => {
               const isStudy = project.slug === "finalace";

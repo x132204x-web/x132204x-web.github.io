@@ -101,6 +101,12 @@
   font: 470 var(--text-section)/1.1 var(--font-display); letter-spacing: -.05em;
 }
 .ink-star { width: .8em; font-size: var(--text-section); stroke-width: 5.4; transform: rotate(9deg); margin-bottom: .15em; }
+.pf-work > .pb-section-head { margin-bottom: var(--space-sm); }
+.pf-project-intro {
+  max-width: 50em; margin-bottom: var(--space-lg);
+  font-size: clamp(1rem,1.4vw,1.2rem); line-height: 1.8; text-wrap: balance;
+}
+.pf-project-intro p + p { margin-top: .45em; color: var(--color-ink-2); }
 .pf-project-grid,.pf-photo-strip { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--space-lg); }
 .pf-project-image {
   position: relative; border-radius: var(--radius-card); padding: clamp(1.25rem,2.65vw,2.45rem);
