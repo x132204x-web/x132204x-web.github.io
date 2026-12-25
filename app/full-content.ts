@@ -44,7 +44,7 @@ export const fullProjects: Record<FullLocale, FullProject[]> = {
       progress: "第二轮内测增加了反馈入口，并调整了课程页、学习看板和 AI 助手。访客无需登录即可体验高数例题及分步解析。",
       features: ["多文件上传与管理", "按章节整理考点", "根据课件生成练习题", "查看解析，重练错题"],
       learning: "观察用户如何复盘错题后，我将解析的清晰度列为测试重点。对复习工具而言，学生能否定位出错的步骤，直接影响下一轮练习的选择。",
-      images: ["/finalace-study-path.png", "/finalace-upload.png", "/finalace-quiz.png"],
+      images: ["/finalace-upload.png", "/finalace-history/2026-12-21-course.png"],
       publicUrl: "https://finalace.online",
       decisions: [
         { title: "以课程资料限定出题范围", body: "按课程和章节整理上传的资料，使练习内容与授课范围保持一致。" },
@@ -86,7 +86,7 @@ export const fullProjects: Record<FullLocale, FullProject[]> = {
       progress: "For the second beta, I added a way to send feedback and revised the course page, dashboard and AI assistant. You can now try the calculus question and read the explanation without signing in.",
       features: ["Upload course files", "Review a chapter outline", "Try questions based on the material", "Read explanations and retry missed questions"],
       learning: "Watching people review incorrect answers changed how I evaluated the product. A useful explanation should help a student identify the missed step and decide what to practice next.",
-      images: ["/finalace-study-path.png", "/finalace-upload.png", "/finalace-quiz.png"],
+      images: ["/finalace-upload.png", "/finalace-history/2026-12-21-course.png"],
       publicUrl: "https://finalace.online",
       decisions: [
         { title: "Course-specific practice", body: "I organized files by course and chapter so the generated questions reflect the material students need to review." },

@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { finalaceCaption, finalaceCover, fullArticles, fullProjects } from "./full-content";
 import { ReturnToCollection } from "./full-interactions";
 import { FullFooter, FullHeader } from "./full-shell";
+import { FinalaceHistory } from "./finalace-history";
 import { ProjectDemo } from "./project-demo";
 import "./full.css";
 import "./full-detail.css";
@@ -12,7 +13,7 @@ type DetailProps = { locale: Locale; slug: string };
 
 const imageSizes: Record<string, { width: number; height: number }> = {
   [finalaceCover.src]: finalaceCover,
-  "/finalace-study-path.png": { width: 2480, height: 1494 },
+  "/finalace-history/2026-12-21-course.png": { width: 950, height: 676 },
   "/finalace-upload.png": { width: 906, height: 1024 },
   "/finalace-quiz.png": { width: 1003, height: 1057 },
   "/teaching-class.jpg": { width: 1400, height: 933 },
@@ -29,7 +30,7 @@ const words = {
     decisions: "关键设计决策",
     workflow: "业务流程",
     features: "功能与流程",
-    materials: "产品界面",
+    materials: "新建课程时，学生要先填什么？",
     viewImage: "查看大图",
     learning: "项目总结",
     visit: "体验在线示例",
@@ -38,7 +39,8 @@ const words = {
     nextArticle: "下一篇文章",
     author: "夏诗淇",
     notes: "文章",
-    imageCaptions: ["复习流程", "文件上传与课程创建", "练习题与答题反馈"],
+    imageCaptions: ["2026 年 6 月", "2026 年 12 月"],
+    courseNotes: ["上传框排在课程名称、科目类型和复习模式之后。学生还没选文件，就得先考虑如何复习。", "选课件后自动填入课程名。课件和真题分开上传，复习目标和节奏收进可选设置。"],
   },
   en: {
     case: "Case study",
@@ -48,7 +50,7 @@ const words = {
     decisions: "Design decisions",
     workflow: "Merchant workflow",
     features: "Study workflow",
-    materials: "Product screenshots",
+    materials: "What should students fill in first?",
     viewImage: "View full image",
     learning: "Key insight",
     visit: "Interactive demo",
@@ -57,7 +59,8 @@ const words = {
     nextArticle: "Next article",
     author: "Ashley Xia",
     notes: "Writing",
-    imageCaptions: ["The study path", "File upload and course creation", "Practice questions and answer feedback"],
+    imageCaptions: ["June 2026", "December 2026"],
+    courseNotes: ["The upload area came after the course name, subject type and study mode. Students saw decisions about how to study before they could choose a file.", "Choosing a file fills in the course name. Lecture notes and past papers have separate upload areas, and review goals sit inside optional settings."],
   },
 } as const;
 
@@ -87,6 +90,7 @@ export function FullProjectPage({ locale, slug }: DetailProps) {
             <h1>{project.name}</h1>
             <p className="fd-project-type">{project.type}</p>
             {hasCover && <p className="fd-project-question">{project.question}</p>}
+            {hasCover && <a className="fd-text-link fd-history-link" href="#timeline">{locale === "zh" ? "查看迭代时间线" : "Design timeline"} <span aria-hidden="true">↓</span></a>}
             {hasCover && project.publicUrl && (
               <a className="fd-text-link" href={`${project.publicUrl}/#product-proof`} target="_blank" rel="noopener noreferrer">
                 {w.visit} <span aria-hidden="true">↗</span><span className="fd-sr-only">{w.newTab}</span>
@@ -102,6 +106,23 @@ export function FullProjectPage({ locale, slug }: DetailProps) {
         </header>
 
         <ProjectDemo slug={slug} locale={locale} />
+        {hasCover && <FinalaceHistory locale={locale} />}
+
+        {hasCover && <section className="fd-materials" aria-labelledby="project-materials-title">
+          <div className="fd-section-heading"><h2 id="project-materials-title">{w.materials}</h2></div>
+          <div className="fd-screenshot-list">
+            {projectImages.map((src, index) => <figure className="fd-screenshot" key={src}>
+              <figcaption>
+                <strong>{w.imageCaptions[index]}</strong>
+                <a href={src} target="_blank" rel="noopener noreferrer">{w.viewImage}<span aria-hidden="true"> ↗</span><span className="fd-sr-only">{w.newTab}</span></a>
+                <p>{w.courseNotes[index]}</p>
+              </figcaption>
+              <a href={src} target="_blank" rel="noopener noreferrer" tabIndex={-1}>
+                <img src={src} {...imageSizes[src]} alt={`${project.name} · ${w.materials} · ${w.imageCaptions[index]}`} loading="lazy" decoding="async" />
+              </a>
+            </figure>)}
+          </div>
+        </section>}
 
         <div className="fd-project-layout">
           <aside className="fd-project-margin" aria-label={w.role}>
@@ -142,16 +163,6 @@ export function FullProjectPage({ locale, slug }: DetailProps) {
             </section>
           </div>
         </div>
-
-        {projectImages.length > 0 && <section className="fd-materials" aria-labelledby="project-materials-title">
-          <div className="fd-materials-heading"><h2 id="project-materials-title">{w.materials}</h2><span aria-hidden="true">{String(projectImages.length).padStart(2, "0")} / {locale === "zh" ? "界面记录" : "Screens"}</span></div>
-          <div className="fd-screenshot-list">
-            {projectImages.map((src, index) => <figure className="fd-screenshot" key={src}>
-              <img src={src} {...imageSizes[src]} alt={w.imageCaptions[index] ?? `${project.name} ${locale === "zh" ? "产品界面" : "product screen"}`} loading="lazy" decoding="async" />
-              <figcaption><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><span>{w.imageCaptions[index] ?? project.name}</span><a href={src} target="_blank" rel="noopener noreferrer">{w.viewImage}<span aria-hidden="true"> ↗</span><span className="fd-sr-only">{w.newTab}</span></a></figcaption>
-            </figure>)}
-          </div>
-        </section>}
 
         <aside className="fd-learning">
           <p className="fd-eyebrow">{w.learning}</p>

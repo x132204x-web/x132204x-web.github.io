@@ -117,6 +117,7 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
                   <p>{project.summary}</p>
                   <div className="pf-links">
                     <a href={path}>{zh ? "项目详情" : "Case study"} <span aria-hidden="true">→</span></a>
+                    {isStudy && <a href={`${path}#timeline`}>{zh ? "迭代时间线" : "Design timeline"} <span aria-hidden="true">→</span></a>}
                     {project.publicUrl && <a href={`${project.publicUrl}/#product-proof`} target="_blank" rel="noopener noreferrer">{zh ? "在线体验" : "Interactive demo"} <span aria-hidden="true">↗</span></a>}
                   </div>
                 </article>

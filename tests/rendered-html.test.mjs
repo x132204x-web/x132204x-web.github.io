@@ -350,3 +350,28 @@ test("portfolio prioritizes résumé access, relevant experience and skills befo
     }
   }
 });
+
+test("FinalACE links the five dated homepages and compares course creation in both languages", async () => {
+  for (const locale of ["zh", "en"]) {
+    const path = `/${locale}/full/projects/finalace/`;
+    hasLink(await output(`/${locale}/full`), `${path}#timeline`);
+    const html = await output(path.slice(0, -1));
+    hasLink(html, "#timeline");
+    const timeline = html.match(/<section[^>]+id="timeline"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(timeline && html.indexOf(timeline) > html.indexOf('id="demo"'));
+    const preview = timeline.split('id="ace-preview"')[1];
+    assert.deepEqual([...preview.matchAll(/<time datetime="([^"]+)"/gi)].map(m => m[1]),
+      ["2026-06-02", "2026-07-25", "2026-08-17", "2026-09-07", "2026-12-21"]);
+    assert.equal(timeline.match(/aria-pressed="true"/g)?.length, 1);
+    assert.equal(timeline.match(/aria-controls="ace-preview"/g)?.length, 5);
+    for (const source of ["2026-06-02", "2026-07-25", "2026-09-07", "2026-12-21", "2026-12-21-feedback"]) {
+      hasLink(preview, `/finalace-history/${source}.png`);
+    }
+    hasLink(preview, "/finalace-study-path.png");
+    hasLink(preview, "/finalace-quiz.png");
+    hasLink(html, "/finalace-upload.png");
+    hasLink(html, "/finalace-history/2026-12-21-course.png");
+    assert.match(preview, locale === "zh" ? /漏算了右半段/ : /missing 1\/6/);
+    assert.doesNotMatch(await output(`/${locale}/full/projects/cloud-catalog`), /id="timeline"/);
+  }
+});
