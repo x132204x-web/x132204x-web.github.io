@@ -99,7 +99,11 @@ test("résumés distinguish education, employment, projects and campus activitie
     assert.ok(education.indexOf(school) >= 0 && education.indexOf(school) < education.indexOf("UC San Diego"));
     assert.equal(internship.match(/<article /g).length, 1);
     assert.match(internship, /Zhijian Qineng|智健启能/);
+    assert.equal(internship.match(/<li>/g).length, 3);
+    assert.match(internship, /Express/);
+    assert.match(activities, locale === "zh" ? /2025.09 — 至今.*2025.04 — 2025.08/ : /Sep 2025 — Present.*Apr 2025 — Aug 2025/);
     assert.match(work, /FinalACE/);
+    assert.match(work, locale === "zh" ? /云品册.*独立设计与开发/ : /Cloud Catalog.*Independent design and development/);
     assert.match(work, /Cloud Catalog|云品册/);
     hasLink(work, `/${locale}/full/#campus-3d-printing`);
     assert.match(activities, /Student Assistant|学生助管/);
@@ -307,7 +311,7 @@ test("portfolio prioritizes résumé access, relevant experience and skills befo
     assert.doesNotMatch(landing, /Build first\.|Polish later\.|先做出来。|再慢慢打磨。/);
     assert.doesNotMatch(html, /Usually making or trying something|Proof I went|确实去过|大学生。爱动手/);
     assert.doesNotMatch(html, /Fun Facts|有趣的小事|Hi, I’m Ashley|你好，我是/);
-    assert.match(html, /I designed and taught geography, cooking and science lessons for rural students|我为乡村学生设计并讲授地理、烹饪和科学课程/);
+    assert.match(html, /I designed and taught geography, art and science lessons for rural students|我为乡村学生设计并讲授地理、美育和科学课程/);
     assert.match(landing.replace(/<[^>]+>/g, ""), locale === "en" ? /Ashley Xia/ : /夏诗淇 Ashley Xia/);
     const resume = await output(`/${locale}`);
     for (const page of [html, resume]) {

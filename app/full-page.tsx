@@ -109,7 +109,7 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
                       </a>
                     ) : <CloudCatalogDemo locale={locale} compact />}
                   </div>
-                  <p className="project-role">{isStudy ? (zh ? "独立设计与开发" : "Independent design & development") : (zh ? "团队项目 · 微信小程序" : "Team project · WeChat mini program")}</p>
+                  <p className="project-role">{data.projects.find(item => item.slug === project.slug)?.role}</p>
                   <p>{project.summary}</p>
                   <div className="pf-links">
                     <a href={path}>{zh ? "项目详情" : "Case study"} <span aria-hidden="true">→</span></a>
@@ -196,7 +196,7 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
             <figure id="volunteering"><img src="/teaching-workshop.jpg" width="1400" height="933" alt={zh ? "夏令营期间，在课桌旁一起准备活动" : "Preparing activities together at summer camp"} loading="lazy" /><figcaption className="pf-volunteer-story">
               <h3>{zh ? "公益夏令营课程设计与教学" : "Curriculum design and volunteer teaching"}</h3>
               <p className="pf-volunteer-meta">{zh ? "种太阳公益夏令营 · 2025" : "Zhong Taiyang Volunteer Summer Camp · 2025"}</p>
-              <p>{zh ? "我为乡村学生设计并讲授地理、烹饪和科学课程。每天活动结束后，我带领团队复盘，根据现场情况调整后续活动与分工。" : "I designed and taught geography, cooking and science lessons for rural students. At the end of each day, I led a team review to adjust our plans and responsibilities for the next day."}</p>
+              <p>{zh ? "我为乡村学生设计并讲授地理、美育和科学课程。每天活动结束后，我带领团队复盘，根据现场情况调整后续活动与分工。" : "I designed and taught geography, art and science lessons for rural students. At the end of each day, I led a team review to adjust our plans and responsibilities for the next day."}</p>
             </figcaption></figure>
           </div>
         </section>

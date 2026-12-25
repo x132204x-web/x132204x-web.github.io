@@ -136,7 +136,7 @@ class ResumePage:
         self.y = PAGE_HEIGHT - MARGIN
 
     def paragraph(self, text, size=10, leading=None, color=BODY, bold=False, gap=0, width=None, x=None):
-        leading = leading or (15.5 if self.locale == "zh" else 13.7)
+        leading = leading or (14.5 if self.locale == "zh" else 13.7)
         style = ParagraphStyle(
             "resume", fontName="ResumeStrong" if bold else "Resume",
             fontSize=size, leading=leading, textColor=color, alignment=TA_LEFT,
@@ -152,8 +152,8 @@ class ResumePage:
         self.y -= gap
 
     def section(self, title):
-        self.y -= 11 if self.locale == "zh" else 9
-        self.paragraph(markup(title), size=11.6, leading=16, color=ACCENT, bold=True, gap=4)
+        self.y -= 8
+        self.paragraph(markup(title), size=11.6, leading=16, color=ACCENT, bold=True, gap=3)
         self.canvas.setStrokeColor(RULE)
         self.canvas.setLineWidth(0.7)
         self.canvas.line(MARGIN, self.y + 1, PAGE_WIDTH - MARGIN, self.y + 1)
@@ -167,7 +167,7 @@ class ResumePage:
         date_width = pdfmetrics.stringWidth(right_text, "Resume", date_size)
         heading = f'<b>{markup(name)}</b>  <font color="#675e57" size="9.4">  /  {markup(role)}</font>'
         self.paragraph(heading, size=10.6, leading=15, color=INK,
-                       width=CONTENT_WIDTH - date_width - 10, gap=3)
+                       width=CONTENT_WIDTH - date_width - 10, gap=2)
         if right_text:
             self.canvas.setFillColor(ACCENT if url else MUTED)
             self.canvas.setFont("Resume", date_size)
@@ -181,7 +181,7 @@ class ResumePage:
             self.canvas.setFont("Resume", 9)
             self.canvas.setFillColor(ACCENT)
             self.canvas.drawString(MARGIN, self.y - 11, "•")
-            self.paragraph(markup(text), x=MARGIN + 11, width=CONTENT_WIDTH - 11, gap=2)
+            self.paragraph(markup(text), x=MARGIN + 11, width=CONTENT_WIDTH - 11, gap=1)
 
     def experience(self, label, records):
         self.section(self.labels[label])
@@ -194,8 +194,8 @@ class ResumePage:
     def render(self):
         data, contact = self.data, self.data["contact"]
         self.canvas.setFillColor(HEADER)
-        self.canvas.rect(0, PAGE_HEIGHT - 115, PAGE_WIDTH, 115, fill=1, stroke=0)
-        self.y = PAGE_HEIGHT - 22
+        self.canvas.rect(0, PAGE_HEIGHT - 105, PAGE_WIDTH, 105, fill=1, stroke=0)
+        self.y = PAGE_HEIGHT - 18
         self.paragraph(
             f'<b>{markup(data["name"])}</b>  <font size="12">{markup(data["alternateName"])}</font>',
             size=23, leading=29, color=INK, gap=3,
@@ -213,7 +213,7 @@ class ResumePage:
             f'<link href="{escape(contact["linkedin"])}">{markup(contact["linkedin"].removeprefix("https://www."))}</link>',
             size=9.2, leading=13, color=ACCENT,
         )
-        self.y = PAGE_HEIGHT - 116
+        self.y = PAGE_HEIGHT - 105
         self.section(self.labels["education"])
         for index, item in enumerate(data["education"]):
             if index:
