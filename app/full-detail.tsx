@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { finalaceCaption, finalaceCover, fullArticles, fullProjects } from "./full-content";
+import { finalaceCover, fullArticles, fullProjects } from "./full-content";
 import { ReturnToCollection } from "./full-interactions";
 import { FullFooter, FullHeader } from "./full-shell";
 import { FinalaceHistory } from "./finalace-history";
@@ -29,7 +29,6 @@ const words = {
     context: "项目背景与目标",
     decisions: "关键设计决策",
     workflow: "业务流程",
-    features: "功能与流程",
     materials: "新建课程时，学生要先填什么？",
     viewImage: "查看大图",
     learning: "项目总结",
@@ -49,7 +48,6 @@ const words = {
     context: "Project overview",
     decisions: "Design decisions",
     workflow: "Merchant workflow",
-    features: "Study workflow",
     materials: "What should students fill in first?",
     viewImage: "View full image",
     learning: "Key insight",
@@ -76,98 +74,106 @@ export function FullProjectPage({ locale, slug }: DetailProps) {
 
   const w = words[locale];
   const next = collection[(projectIndex + 1) % collection.length];
-  const hasCover = slug === "finalace";
-  const projectImages = project.images ?? (project.image ? [project.image] : []);
+  const isFinalace = slug === "finalace";
+  const zh = locale === "zh";
 
   return (
     <main className="full-site full-detail" lang={locale === "zh" ? "zh-CN" : "en"}>
       <FullHeader locale={locale} page="project" slug={slug} />
       <article className="fd-project fd-wrap" id="main-content" tabIndex={-1}>
         <div className="fd-return"><ReturnToCollection locale={locale} kind="project" /></div>
-        <header className={hasCover ? "fd-project-opening fd-with-cover" : "fd-project-opening"}>
-          <div>
-            <p className="fd-eyebrow">{w.case}<span aria-hidden="true"> / </span>{String(projectIndex + 1).padStart(2, "0")}</p>
-            <h1>{project.name}</h1>
-            <p className="fd-project-type">{project.type}</p>
-            {hasCover && <p className="fd-project-question">{project.question}</p>}
-            {hasCover && <a className="fd-text-link fd-history-link" href="#timeline">{locale === "zh" ? "查看迭代时间线" : "Design timeline"} <span aria-hidden="true">↓</span></a>}
-            {hasCover && project.publicUrl && (
-              <a className="fd-text-link" href={`${project.publicUrl}/#product-proof`} target="_blank" rel="noopener noreferrer">
-                {w.visit} <span aria-hidden="true">↗</span><span className="fd-sr-only">{w.newTab}</span>
-              </a>
-            )}
-          </div>
-          {hasCover ? (
-            <a className="fd-cover" href={finalaceCover.src} target="_blank" rel="noopener noreferrer">
-              <img {...finalaceCover} alt={finalaceCaption[locale]} fetchPriority="high" />
-              <span className="fd-sr-only">{w.viewImage}{w.newTab}</span>
-            </a>
-          ) : <p className="fd-project-question">{project.question}</p>}
-        </header>
-
-        <ProjectDemo slug={slug} locale={locale} />
-        {hasCover && <FinalaceHistory locale={locale} />}
-
-        {hasCover && <section className="fd-materials" aria-labelledby="project-materials-title">
-          <div className="fd-section-heading"><h2 id="project-materials-title">{w.materials}</h2></div>
-          <div className="fd-screenshot-list">
-            {projectImages.map((src, index) => <figure className="fd-screenshot" key={src}>
-              <figcaption>
-                <strong>{w.imageCaptions[index]}</strong>
-                <a href={src} target="_blank" rel="noopener noreferrer">{w.viewImage}<span aria-hidden="true"> ↗</span><span className="fd-sr-only">{w.newTab}</span></a>
-                <p>{w.courseNotes[index]}</p>
-              </figcaption>
-              <a href={src} target="_blank" rel="noopener noreferrer" tabIndex={-1}>
-                <img src={src} {...imageSizes[src]} alt={`${project.name} · ${w.materials} · ${w.imageCaptions[index]}`} loading="lazy" decoding="async" />
-              </a>
-            </figure>)}
-          </div>
-        </section>}
-
-        <div className="fd-project-layout">
-          <aside className="fd-project-margin" aria-label={w.role}>
-            <div className="fd-meta-block">
-              <h2>{w.role}</h2>
-              <ul>{project.role.map((item) => <li key={item}>{item}</li>)}</ul>
-            </div>
-            <div className="fd-meta-block">
-              <h2>{w.status}</h2>
-              <p className="fd-status"><span aria-hidden="true" />{project.status}</p>
-            </div>
-          </aside>
-
-          <div className="fd-project-body">
-            <section className="fd-prose-section">
-              <SectionHeading number="01">{w.context}</SectionHeading>
-              <p className="fd-lede">{project.summary}</p>
-              <p>{project.solution}</p>
-            </section>
-
-            <section className="fd-prose-section">
-              <SectionHeading number="02">{w.decisions}</SectionHeading>
-              <div className="fd-decisions">
-                {project.decisions.map((decision) => <div className="fd-decision" key={decision.title}><h3>{decision.title}</h3><p>{decision.body}</p></div>)}
+        {isFinalace ? (
+          <>
+            <header className="fd-project-opening fd-study-opening">
+              <div>
+                <h1>{project.name}</h1>
+                <p className="fd-project-type">{zh ? "独立设计与开发 · 用课件生成练习题和分步解析" : "I designed and built a study tool that turns class notes into quizzes and worked solutions."}</p>
+              </div>
+              <div className="fd-study-links">
+                <a className="fd-text-link" href={`/${locale}/full/#finalace-demo`}>
+                  {zh ? "首页看 38 秒演示" : "Watch the 38s demo"} <span aria-hidden="true">↗</span>
+                </a>
+                {project.publicUrl && (
+                  <a className="fd-text-link" href={`${project.publicUrl}/#product-proof`} target="_blank" rel="noopener noreferrer">
+                    {w.visit} <span aria-hidden="true">↗</span><span className="fd-sr-only">{w.newTab}</span>
+                  </a>
+                )}
+              </div>
+            </header>
+            <FinalaceHistory locale={locale} />
+            <section className="fd-materials" aria-labelledby="project-materials-title">
+              <div className="fd-section-heading"><h2 id="project-materials-title">{w.materials}</h2></div>
+              <div className="fd-screenshot-list">
+                {project.images?.map((src, index) => <figure className="fd-screenshot" key={src}>
+                  <figcaption>
+                    <strong>{w.imageCaptions[index]}</strong>
+                    <a href={src} target="_blank" rel="noopener noreferrer">{w.viewImage}<span aria-hidden="true"> ↗</span><span className="fd-sr-only">{w.newTab}</span></a>
+                    <p>{w.courseNotes[index]}</p>
+                  </figcaption>
+                  <a href={src} target="_blank" rel="noopener noreferrer" tabIndex={-1}>
+                    <img src={src} {...imageSizes[src]} alt={`${project.name} · ${w.materials} · ${w.imageCaptions[index]}`} loading="lazy" decoding="async" />
+                  </a>
+                </figure>)}
               </div>
             </section>
+          </>
+        ) : (
+          <>
+            <header className="fd-project-opening">
+              <div>
+                <p className="fd-eyebrow">{w.case}<span aria-hidden="true"> / </span>{String(projectIndex + 1).padStart(2, "0")}</p>
+                <h1>{project.name}</h1>
+                <p className="fd-project-type">{project.type}</p>
+              </div>
+              <p className="fd-project-question">{project.question}</p>
+            </header>
+            <ProjectDemo slug={slug} locale={locale} />
+            <div className="fd-project-layout">
+              <aside className="fd-project-margin" aria-label={w.role}>
+                <div className="fd-meta-block">
+                  <h2>{w.role}</h2>
+                  <ul>{project.role.map((item) => <li key={item}>{item}</li>)}</ul>
+                </div>
+                <div className="fd-meta-block">
+                  <h2>{w.status}</h2>
+                  <p className="fd-status"><span aria-hidden="true" />{project.status}</p>
+                </div>
+              </aside>
 
-            <section className="fd-prose-section">
-              <SectionHeading number="03">{projectImages.length ? w.features : w.workflow}</SectionHeading>
-              <ol className="fd-workflow">
-                {project.features.map((feature, index) => <li key={feature}><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><p>{feature}</p></li>)}
-              </ol>
-            </section>
+              <div className="fd-project-body">
+                <section className="fd-prose-section">
+                  <SectionHeading number="01">{w.context}</SectionHeading>
+                  <p className="fd-lede">{project.summary}</p>
+                  <p>{project.solution}</p>
+                </section>
 
-            <section className="fd-prose-section">
-              <SectionHeading number="04">{w.status}</SectionHeading>
-              <p>{project.progress}</p>
-            </section>
-          </div>
-        </div>
+                <section className="fd-prose-section">
+                  <SectionHeading number="02">{w.decisions}</SectionHeading>
+                  <div className="fd-decisions">
+                    {project.decisions.map((decision) => <div className="fd-decision" key={decision.title}><h3>{decision.title}</h3><p>{decision.body}</p></div>)}
+                  </div>
+                </section>
 
-        <aside className="fd-learning">
-          <p className="fd-eyebrow">{w.learning}</p>
-          <p>{project.learning}</p>
-        </aside>
+                <section className="fd-prose-section">
+                  <SectionHeading number="03">{w.workflow}</SectionHeading>
+                  <ol className="fd-workflow">
+                    {project.features.map((feature, index) => <li key={feature}><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><p>{feature}</p></li>)}
+                  </ol>
+                </section>
+
+                <section className="fd-prose-section">
+                  <SectionHeading number="04">{w.status}</SectionHeading>
+                  <p>{project.progress}</p>
+                </section>
+              </div>
+            </div>
+
+            <aside className="fd-learning">
+              <p className="fd-eyebrow">{w.learning}</p>
+              <p>{project.learning}</p>
+            </aside>
+          </>
+        )}
 
         <nav className="fd-endnav" aria-label={locale === "zh" ? "项目导航" : "Project navigation"}>
           <ReturnToCollection locale={locale} kind="project" />

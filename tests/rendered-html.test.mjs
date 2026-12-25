@@ -54,14 +54,12 @@ test("FinalACE uses its product cover in both languages and link previews", asyn
   for (const locale of ["zh", "en"]) {
     const root = `/${locale}/full`;
     const [project, essay] = await Promise.all([`${root}/projects/finalace`, `${root}/articles/finalace-from-zero-to-one`].map(output));
-    for (const page of [project, essay]) {
-      const cover = page.match(/<img [^>]*src="\/finalace-home\.png"[^>]*>/)?.[0];
-      assert.ok(cover?.includes(`width="${width}"`) && cover.includes(`height="${height}"`));
-    }
+    const cover = essay.match(/<img [^>]*src="\/finalace-home\.png"[^>]*>/)?.[0];
+    assert.ok(cover?.includes(`width="${width}"`) && cover.includes(`height="${height}"`));
     for (const page of [project, essay]) {
       assert.ok(page.includes('property="og:image" content="https://x132204x-web.github.io/finalace-home.png"'));
     }
-    hasLink(project, "/finalace-home.png");
+    assert.doesNotMatch(project, /<img [^>]*src="\/finalace-home\.png"/);
     hasLink(project, "https://finalace.online/#product-proof");
   }
 });
@@ -157,23 +155,25 @@ test("both full sites publish the notebook and all project and article entrances
   }
 });
 
-test("both resumes lead to the on-demand FinalACE demo in their own language", async () => {
+test("both resumes link directly to the home player, leaving the case study for design history", async () => {
   for (const locale of ["zh", "en"]) {
-    const project = `/${locale}/full/projects/finalace`;
+    const home = await output(`/${locale}/full`);
     const resume = await output(`/${locale}`);
-    hasLink(resume, `${project}/?from=${locale}#demo`);
+    const detail = await output(`/${locale}/full/projects/finalace`);
+    for (const page of [resume, detail]) hasLink(page, `/${locale}/full/#finalace-demo`);
     assert.ok(resume.includes(locale === "zh" ? "38 秒演示" : "38s demo"));
-    for (const route of [`/${locale}/full`, project]) {
-      const html = await output(route);
-      if (route === project) assert.match(html, /<figure[^>]+id="demo"/);
-      const video = html.match(/<video\b[^>]*src="\/finalace-demo\.mp4"[^>]*>/)?.[0];
-      assert.ok(video, route);
-      assert.match(video, /poster="\/finalace-demo\.jpg"/);
+    assert.doesNotMatch(detail, /<video|fd-project-layout|fd-prose-section|fd-learning|fd-workflow/);
+    assert.equal(detail.match(/<h2\b/g)?.length, 2);
+    for (const [slug, file] of [["finalace", "finalace-demo"], ["cloud-catalog", "cloud-catalog"]]) {
+      const card = home.split(`id="${slug}-demo"`)[1].split("</article>")[0];
+      assert.match(card, /<button[^>]*class="project-play"/);
+      const video = card.match(/<video\b[^>]*>/)?.[0];
+      assert.ok(video?.includes(`src="/${file}.mp4"`));
+      assert.ok(video.includes(`poster="/${file}.jpg"`));
       assert.match(video, /\bcontrols\b/i);
       assert.match(video, /\bplaysinline\b/i);
       assert.match(video, /preload="none"/);
       assert.doesNotMatch(video, /\bautoplay\b/i);
-      assert.match(html, locale === "zh" ? /变号点/ : /sign changes/);
     }
   }
 });
@@ -356,9 +356,8 @@ test("FinalACE links the five dated homepages and compares course creation in bo
     const path = `/${locale}/full/projects/finalace/`;
     hasLink(await output(`/${locale}/full`), `${path}#timeline`);
     const html = await output(path.slice(0, -1));
-    hasLink(html, "#timeline");
     const timeline = html.match(/<section[^>]+id="timeline"[\s\S]*?<\/section>/)?.[0];
-    assert.ok(timeline && html.indexOf(timeline) > html.indexOf('id="demo"'));
+    assert.ok(timeline && html.indexOf(timeline) < html.indexOf('class="fd-materials"'));
     const preview = timeline.split('id="ace-preview"')[1];
     assert.deepEqual([...preview.matchAll(/<time datetime="([^"]+)"/gi)].map(m => m[1]),
       ["2026-06-02", "2026-07-25", "2026-08-17", "2026-09-07", "2026-12-21"]);

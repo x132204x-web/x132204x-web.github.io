@@ -103,7 +103,7 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
               const isStudy = project.slug === "finalace";
               const path = `${base}projects/${project.slug}/`;
               return (
-                <article className="pf-project" key={project.slug} data-project={project.slug}>
+                <article className="pf-project" key={project.slug} id={`${project.slug}-demo`} data-project={project.slug}>
                   <div className="pf-project-image">
                     <h3>
                       <a href={path}>{project.name}
@@ -116,8 +116,9 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
                   <p className="project-role">{data.projects.find(item => item.slug === project.slug)?.role}</p>
                   <p>{project.summary}</p>
                   <div className="pf-links">
-                    <a href={path}>{zh ? "项目详情" : "Case study"} <span aria-hidden="true">→</span></a>
-                    {isStudy && <a href={`${path}#timeline`}>{zh ? "迭代时间线" : "Design timeline"} <span aria-hidden="true">→</span></a>}
+                    <a href={isStudy ? `${path}#timeline` : path}>
+                      {isStudy ? (zh ? "迭代时间线" : "Design timeline") : (zh ? "项目详情" : "Case study")} <span aria-hidden="true">→</span>
+                    </a>
                     {project.publicUrl && <a href={`${project.publicUrl}/#product-proof`} target="_blank" rel="noopener noreferrer">{zh ? "在线体验" : "Interactive demo"} <span aria-hidden="true">↗</span></a>}
                   </div>
                 </article>

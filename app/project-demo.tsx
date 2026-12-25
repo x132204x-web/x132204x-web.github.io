@@ -1,3 +1,6 @@
+"use client";
+
+import { useRef, useState } from "react";
 import type { FullLocale } from "./full-content";
 
 const demos = {
@@ -32,6 +35,8 @@ const demos = {
 };
 
 export function ProjectDemo({ slug, locale, compact = false }: { slug: string; locale: FullLocale; compact?: boolean }) {
+  const video = useRef<HTMLVideoElement>(null);
+  const [showCover, setShowCover] = useState(compact);
   if (slug !== "finalace" && slug !== "cloud-catalog") return null;
   const { file, duration, [locale]: copy } = demos[slug];
   const descriptionId = `${slug}-demo-description`;
@@ -41,7 +46,33 @@ export function ProjectDemo({ slug, locale, compact = false }: { slug: string; l
         <span>{locale === "zh" ? "产品演示" : "Product demo"}</span>
         <span>{copy.format} · {duration}</span>
       </figcaption>
+      {showCover && (
+        <button
+          type="button"
+          className="project-play"
+          aria-label={locale === "zh" ? `播放${copy.label}` : `Play ${copy.label}`}
+          aria-describedby={descriptionId}
+          onClick={() => {
+            const player = video.current;
+            if (!player) return;
+            setShowCover(false);
+            player.play().catch(() => { /* Native controls remain available for a retry. */ });
+            requestAnimationFrame(() => player.focus({ preventScroll: true }));
+          }}
+        >
+          <img src={`/${file}.jpg`} alt="" width="1920" height="1080" />
+          <svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48">
+            <path d="M19 14.6a1 1 0 0 1 1.5-.85l15 9.4a1 1 0 0 1 0 1.7l-15 9.4a1 1 0 0 1-1.5-.85z" fill="currentColor" />
+          </svg>
+        </button>
+      )}
       <video
+        ref={video}
+        onPlay={event => {
+          for (const other of document.querySelectorAll<HTMLVideoElement>(".project-demo video")) {
+            if (other !== event.currentTarget) other.pause();
+          }
+        }}
         src={`/${file}.mp4`}
         poster={`/${file}.jpg`}
         width="1920"
