@@ -180,7 +180,7 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
         <Experience locale={locale} />
 
         <section className="pf-timeline pb-wrap" id="about" aria-labelledby="pf-about-title">
-          <h2 id="pf-about-title">{zh ? "专业技能" : "Skills & languages"}</h2>
+          <h2 id="pf-about-title">{zh ? "技能与语言" : "Skills & languages"}</h2>
           <dl className="pf-skills">
             {data.skills.map(skill => (
               <div key={skill.category}>

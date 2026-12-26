@@ -92,21 +92,26 @@ test("résumés distinguish education, employment, projects and campus activitie
     const html = await output(`/${locale}`);
     const sections = Array.from(html.matchAll(/<section class="resume-section" id="([^"]+)"[\s\S]*?<\/section>/g));
     assert.deepEqual(sections.map(match => match[1]), ["education", "experience", "work", "activities", "skills"]);
-    const [education, internship, work, activities] = sections.map(match => match[0]);
+    const [education, internship, work, activities, skills] = sections.map(match => match[0]);
     const school = locale === "zh" ? "中国农业大学" : "China Agricultural University";
     assert.ok(education.indexOf(school) >= 0 && education.indexOf(school) < education.indexOf("UC San Diego"));
     assert.equal(internship.match(/<article /g).length, 1);
     assert.match(internship, /Zhijian Qineng|智健启能/);
     assert.equal(internship.match(/<li>/g).length, 3);
-    assert.match(internship, /Express/);
+    assert.match(internship, /食探.*启能教链/);
+    assert.match(internship, /飞书|Feishu/);
+    assert.doesNotMatch(internship, /Express|10 人以内/);
+    assert.match(skills, /智能体应用探索|AI agent exploration/);
+    assert.doesNotMatch(skills, /PRD/);
     assert.match(activities, locale === "zh" ? /2025.09 — 至今.*2025.04 — 2025.08/ : /Sep 2025 — Present.*Apr 2025 — Aug 2025/);
     assert.match(work, /FinalACE/);
+    assert.doesNotMatch(work, /撰写 PRD|Wrote the product requirements/);
     assert.match(work, locale === "zh" ? /云品册.*独立设计与开发/ : /Cloud Catalog.*Independent design and development/);
     assert.match(work, /Cloud Catalog|云品册/);
     hasLink(work, `/${locale}/full/#campus-3d-printing`);
     assert.match(activities, /Student Assistant|学生助管/);
     assert.match(activities, /Lead Course Instructor|课程导师/);
-    assert.match(html, /求职意向 · AI 与商业相关岗位|Open to opportunities in AI and business/);
+    assert.match(html, /求职意向 · AI 产品与商业实习|Seeking internships in AI product development and business/);
     const homepage = await output(`/${locale}/full`);
     for (const id of ["education", "internship", "activities"]) {
       assert.ok(homepage.includes(`id="${id}"`));
@@ -115,7 +120,7 @@ test("résumés distinguish education, employment, projects and campus activitie
   }
 });
 
-test("UC San Diego exchange courses and AI context are consistent across both languages", async () => {
+test("both schools list the selected coursework on the résumé and portfolio", async () => {
   for (const route of ["", "/zh", "/zh/full", "/en", "/en/full"]) {
     const html = await output(route);
     assert.doesNotMatch(html, /international business|国际商务/i, route);
@@ -123,12 +128,14 @@ test("UC San Diego exchange courses and AI context are consistent across both la
     const education = html.match(/<section [^>]*id="education"[^>]*>([\s\S]*?)<\/section>/)?.[1];
     assert.ok(education, route);
     assert.match(education, /GPA 3\.56 \/ 4\.0.*UC San Diego/);
-    const exchange = education.slice(education.indexOf("UC San Diego"));
-    assert.match(exchange, /Minds and Brains/);
-    assert.match(exchange, /GIS II/);
-    assert.match(exchange, route.startsWith("/zh") ? /全球化[^<]*国际贸易/ : /Globalization[^<]*trade/);
-    assert.match(exchange, route.startsWith("/zh") ? /空间分析[^<]*图层叠加/ : /Spatial Analysis[^<]*overlays/);
-    assert.match(exchange, route.startsWith("/zh") ? /注意力与记忆.*AI 学习工具/ : /attention and memory.*AI tutors/);
+    const [undergrad, exchange] = education.split("UC San Diego");
+    const zh = route.startsWith("/zh");
+    assert.match(undergrad, zh
+      ? /管理学基础.*概率论与数理统计.*Python 程序设计.*地理信息系统原理/
+      : /Management.*Probability and Statistics.*Python Programming.*GIS Fundamentals/);
+    assert.match(exchange, zh
+      ? /交换生.*全球化.*GIS II 空间分析.*心智与大脑（Minds and Brains）/
+      : /Exchange student.*Globalization.*GIS II: Spatial Analysis.*Minds and Brains/);
   }
 });
 
@@ -314,7 +321,7 @@ test("portfolio prioritizes résumé access, relevant experience and skills befo
     hasLink(landing, "#projects");
     hasLink(landing, `/${locale}/`);
     hasLink(landing, "https://www.linkedin.com/in/ashley-xia17/");
-    assert.match(landing, locale === "en" ? /Open to opportunities in AI and business/ : /求职意向 · AI 与商业相关岗位/);
+    assert.match(landing, locale === "en" ? /Seeking internships in AI product development and business/ : /求职意向 · AI 产品与商业实习/);
     assert.doesNotMatch(landing, /FinalACE|智健启能|Zhijian/);
     assert.equal(landing.match(/class="pf-bio"/g).length, 1);
     assert.match(work, locale === "en" ? /FinalACE uses AI[^<]*generates practice questions and step-by-step explanations/ : /FinalACE 利用 AI[^<]*提炼考点[^<]*生成练习题和分步解析/);

@@ -54,7 +54,7 @@ LABELS = {
         "internship": "实习经历",
         "projects": "项目经历",
         "activities": "校园与社会实践",
-        "skills": "专业技能",
+        "skills": "技能与语言",
         "portfolio": "作品集",
     },
     "en": {

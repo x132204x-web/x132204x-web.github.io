@@ -5,7 +5,7 @@ const labels = {
   zh: {
     document: "个人简历", fullSite: "作品集", pdf: "下载中文简历 PDF",
     education: "教育背景", internship: "实习经历", projects: "项目经历", activities: "校园与社会实践",
-    skills: "专业技能", contact: "联系方式", role: "我的职责",
+    skills: "技能与语言", contact: "联系方式", role: "我的职责",
     visit: "访问产品", caseStudy: "项目详情", email: "邮箱", phone: "电话 / 微信",
     github: "GitHub", skip: "跳到简历内容", nav: "简历导航", languages: "选择语言",
     more: "作品集包含项目案例、产品演示与实践总结。", moreLink: "查看作品集",
