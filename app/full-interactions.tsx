@@ -96,7 +96,7 @@ export function Snapshots({ locale }: { locale: Locale }) {
 
 export function HomeLanguageLink({ locale }: { locale: Locale }) {
   const hash = useSyncExternalStore(subscribeHash, () => window.location.hash, () => "");
-  const allowed = ["top", "about", "experience", "education", "activities", "internship", "xinjiang", "volunteering", "lab", "projects", "finalace-demo", "cloud-catalog-demo", "campus-3d-printing", "collaboration", "exploration", "process", "travel", "contact"];
+  const allowed = ["top", "about", "experience", "education", "activities", "internship", "xinjiang", "volunteering", "lab", "projects", "finalace-demo", "cloud-catalog-demo", "campus-3d-printing", "collaboration", "exploration", "process", "interests", "travel", "contact"];
   const safeHash = allowed.includes(hash.slice(1)) ? hash : "";
   return <a href={`/${locale === "zh" ? "en" : "zh"}/full/${safeHash}`} hrefLang={locale === "zh" ? "en" : "zh-CN"}>{locale === "zh" ? "EN" : "中文"}</a>;
 }
@@ -128,10 +128,10 @@ export function HeroNotebook({ locale }: { locale: Locale }) {
 }
 
 export function ChapterBookmarks({ locale }: { locale: Locale }) {
-  const sections = ["projects", "collaboration", "travel", "contact"];
+  const sections = ["projects", "collaboration", "interests", "contact"];
   const [active, setActive] = useState(0);
   useEffect(() => {
-    const targets = ["projects", "collaboration", "travel", "contact"];
+    const targets = ["projects", "collaboration", "interests", "contact"];
     const observer = new IntersectionObserver(entries => {
       const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
       if (visible[0]) setActive(targets.indexOf(visible[0].target.id));
@@ -139,7 +139,7 @@ export function ChapterBookmarks({ locale }: { locale: Locale }) {
     targets.forEach(id => { const element = document.getElementById(id); if (element) observer.observe(element); });
     return () => observer.disconnect();
   }, []);
-  const labels = locale === "zh" ? ["项目", "协作", "旅行", "联系"] : ["Work", "Together", "Travel", "Contact"];
+  const labels = locale === "zh" ? ["项目", "协作", "兴趣", "联系"] : ["Work", "Together", "Interests", "Contact"];
   return <nav className="fn-bookmarks" aria-label={locale === "zh" ? "章节书签" : "Chapter bookmarks"}><div><span className="fn-bookmark-marker" aria-hidden="true" style={{ transform: `translateX(${active * 100}%)` }} />{sections.map((id, index) => <a key={id} href={`#${id}`} aria-current={active === index ? "location" : undefined} onClick={() => setActive(index)}><small aria-hidden="true">0{index + 1}</small>{labels[index]}</a>)}</div></nav>;
 }
 
@@ -187,7 +187,6 @@ export function NotebookAlbum({ locale, entries }: { locale: Locale; entries: Tr
   }
 
   return <>
-    <h2 id="travel-title">{zh ? "旅行摄影" : "Travel photography"}</h2>
     <details ref={album} className="travel-album">
       <summary>
         <span className="show-album">{zh ? `查看全部 ${entries.length} 张照片` : `View all ${entries.length} photos`}</span>
@@ -206,7 +205,7 @@ export function NotebookAlbum({ locale, entries }: { locale: Locale; entries: Tr
         <div className="fn-album-caption">
           <div aria-live="polite" aria-atomic="true">
             <p className="fn-eyebrow">{item.date || (zh ? "旅行手记" : "TRAVEL NOTES")}</p>
-            <h3>{item.place}</h3>
+            <h4>{item.place}</h4>
             <p>{item.note}</p>
             {error && <small role="status">{zh ? "这张照片暂时没能加载，请再试一次。" : "This photo did not load. Please try again."}</small>}
           </div>

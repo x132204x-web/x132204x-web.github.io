@@ -138,12 +138,12 @@ test("the original Chinese PDF link serves the current résumé", async () => {
   assert.ok(legacy.equals(current));
 });
 
-test("both portfolios show projects and travel without writing or reading links", async () => {
+test("both portfolios show projects and interests without writing or reading links", async () => {
   for (const locale of ["zh", "en"]) {
     const response = await render(`/${locale}/full`);
     assert.equal(response.status, 200);
     const html = visibleHtml(await response.text());
-    for (const section of ["top", "main-content", "about", "projects", "collaboration", "travel", "contact"]) {
+    for (const section of ["top", "main-content", "about", "projects", "collaboration", "interests", "travel", "contact"]) {
       assert.ok(html.includes(`id="${section}"`), `Missing ${locale} section ${section}`);
     }
     hasLink(html, `/${locale}/`);
@@ -300,8 +300,12 @@ test("portfolio prioritizes résumé access, relevant experience and skills befo
     assert.match(work, locale === "en" ? /Zhijian Qineng Technology/ : /智健启能科技有限公司/);
     assert.match(work, locale === "en" ? /Technology Intern · AI Health/ : /技术实习生 · AI 健康方向/);
     assert.match(work, /finalace-demo\.mp4/);
-    hasLink(html, `/${locale}/full/#travel`);
-    assert.match(html, /class="travel-postcards"/);
+    hasLink(html, `/${locale}/full/#interests`);
+    const interests = html.match(/<section id="interests"[\s\S]*?<\/section>/)?.[0] ?? "";
+    assert.equal(interests.match(/<h2\b/g)?.length, 1);
+    assert.ok(interests.includes(locale === "zh" ? "我的兴趣" : "My interests"));
+    for (const id of ["xinjiang", "volunteering", "travel"]) assert.ok(interests.includes(`id="${id}"`));
+    assert.match(interests, /class="travel-postcards"/);
     for (const photo of ["boat", "skydive", "dinner", "river-bend", "ice", "sandstone"]) {
       assert.ok(html.includes(`/travel-${photo}.webp`));
     }

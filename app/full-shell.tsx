@@ -17,7 +17,7 @@ export function FullHeader({ locale, page = "home", slug }: { locale: Locale; pa
         <a href={`${base}#projects`}>{zh ? "项目" : "Projects"}</a>
         <a href={`${base}#experience`}>{zh ? "经历" : "Experience"}</a>
         <a href={`${base}#about`}>{zh ? "技能" : "Skills"}</a>
-        <a href={`${base}#travel`}>{zh ? "旅行" : "Travel"}</a>
+        <a href={`${base}#interests`}>{zh ? "兴趣" : "Interests"}</a>
         <span className="fn-language">
           <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.55">
             <circle cx="12" cy="12" r="9.5" /><ellipse cx="12" cy="12" rx="4" ry="9.5" /><path d="M2.5 12h19" />

@@ -189,24 +189,24 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
           </dl>
         </section>
 
-        <section className="pf-opening pb-wrap" aria-labelledby="beyond-title">
-          <div className="pb-section-head"><h2 id="beyond-title">{zh ? "旅行与志愿服务" : "Travel & volunteering"}</h2></div>
+        <section id="interests" className="pf-interests pb-wrap" aria-labelledby="interests-title">
+          <div className="pb-section-head"><h2 id="interests-title">{zh ? "我的兴趣" : "My interests"}</h2></div>
           <div className="pf-photo-strip">
             <figure id="xinjiang"><img src="/portrait-xinjiang-stage.jpg" width="1255" height="760" alt={zh ? "夏诗淇在新疆的山间" : "Ashley in the mountains of Xinjiang"} loading="lazy" /><figcaption className="pf-photo-story">
-              <h3>{zh ? "新疆自驾与地理观察" : "A road trip through Xinjiang"}</h3>
+              <h3>{zh ? "自驾旅行" : "Road trips"}</h3>
               <p className="pf-photo-meta">{zh ? "新疆 · 2026 年 4 月" : "Xinjiang · April 2026"}</p>
-              <p>{zh ? "第四次到新疆时，我从乌鲁木齐独自驾车出发，沿天山记录山地、草原和湖泊之间的地貌变化。" : "On my fourth visit to Xinjiang, I drove from Urumqi along the Tian Shan, photographing the transition from mountain slopes to grasslands and lakes."}</p>
+              <p>{zh ? "我喜欢开着车看沿途的地貌变化。第四次去新疆，我一个人从乌鲁木齐出发，沿着天山一路拍下山地、草原和湖泊。" : "I love watching the landscape change on a long drive. On my fourth trip to Xinjiang, I set out solo from Urumqi and photographed the mountains, grasslands and lakes along the Tian Shan."}</p>
             </figcaption></figure>
             <figure id="volunteering"><img src="/teaching-workshop.jpg" width="1400" height="933" alt={zh ? "夏令营期间，在课桌旁一起准备活动" : "Preparing activities together at summer camp"} loading="lazy" /><figcaption className="pf-volunteer-story">
-              <h3>{zh ? "公益夏令营课程设计与教学" : "Curriculum design and volunteer teaching"}</h3>
+              <h3>{zh ? "志愿教学" : "Volunteer teaching"}</h3>
               <p className="pf-volunteer-meta">{zh ? "种太阳公益夏令营 · 2025" : "Zhong Taiyang Volunteer Summer Camp · 2025"}</p>
-              <p>{zh ? "我为乡村学生设计并讲授地理、美育和科学课程。每天活动结束后，我带领团队复盘，根据现场情况调整后续活动与分工。" : "I designed and taught geography, art and science lessons for rural students. At the end of each day, I led a team review to adjust our plans and responsibilities for the next day."}</p>
+              <p>{zh ? "我喜欢和孩子们一起探索身边的世界。在夏令营里，我为乡村学生设计并讲授地理、美育和科学课程。" : "I love exploring the world through children’s eyes. At summer camp, I designed and taught geography, art and science lessons for rural students."}</p>
             </figcaption></figure>
           </div>
-        </section>
-
-        <section id="travel" className="pf-travel pb-wrap" aria-labelledby="travel-title">
-          <NotebookAlbum locale={locale} entries={travelEntries[locale]} />
+          <div id="travel" className="pf-travel">
+            <h3>{zh ? "旅行摄影" : "Travel photography"}</h3>
+            <NotebookAlbum locale={locale} entries={travelEntries[locale]} />
+          </div>
         </section>
 
         <section className="pf-contact pb-wrap" id="contact">
