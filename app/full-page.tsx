@@ -190,7 +190,7 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
         </section>
 
         <section id="interests" className="pf-interests pb-wrap" aria-labelledby="interests-title">
-          <div className="pb-section-head"><h2 id="interests-title">{zh ? "我的兴趣" : "My interests"}</h2></div>
+          <div className="pb-section-head"><h2 id="interests-title">{zh ? "其他" : "Other"}</h2></div>
           <div className="pf-photo-strip">
             <figure id="xinjiang"><img src="/portrait-xinjiang-stage.jpg" width="1255" height="760" alt={zh ? "夏诗淇在新疆的山间" : "Ashley in the mountains of Xinjiang"} loading="lazy" /><figcaption className="pf-photo-story">
               <h3>{zh ? "自驾旅行" : "Road trips"}</h3>

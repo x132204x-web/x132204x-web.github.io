@@ -139,7 +139,7 @@ export function ChapterBookmarks({ locale }: { locale: Locale }) {
     targets.forEach(id => { const element = document.getElementById(id); if (element) observer.observe(element); });
     return () => observer.disconnect();
   }, []);
-  const labels = locale === "zh" ? ["项目", "协作", "兴趣", "联系"] : ["Work", "Together", "Interests", "Contact"];
+  const labels = locale === "zh" ? ["项目", "协作", "其他", "联系"] : ["Work", "Together", "Other", "Contact"];
   return <nav className="fn-bookmarks" aria-label={locale === "zh" ? "章节书签" : "Chapter bookmarks"}><div><span className="fn-bookmark-marker" aria-hidden="true" style={{ transform: `translateX(${active * 100}%)` }} />{sections.map((id, index) => <a key={id} href={`#${id}`} aria-current={active === index ? "location" : undefined} onClick={() => setActive(index)}><small aria-hidden="true">0{index + 1}</small>{labels[index]}</a>)}</div></nav>;
 }
 

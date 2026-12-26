@@ -303,7 +303,9 @@ test("portfolio prioritizes résumé access, relevant experience and skills befo
     hasLink(html, `/${locale}/full/#interests`);
     const interests = html.match(/<section id="interests"[\s\S]*?<\/section>/)?.[0] ?? "";
     assert.equal(interests.match(/<h2\b/g)?.length, 1);
-    assert.ok(interests.includes(locale === "zh" ? "我的兴趣" : "My interests"));
+    const label = locale === "zh" ? "其他" : "Other";
+    assert.ok(interests.includes(`<h2 id="interests-title">${label}</h2>`));
+    assert.ok(html.includes(`href="/${locale}/full/#interests">${label}</a>`));
     for (const id of ["xinjiang", "volunteering", "travel"]) assert.ok(interests.includes(`id="${id}"`));
     assert.match(interests, /class="travel-postcards"/);
     for (const photo of ["boat", "skydive", "dinner", "river-bend", "ice", "sandstone"]) {

@@ -9,7 +9,7 @@ Treat the bilingual portfolio like an open photo journal. Give the first screen 
 - A flower mark, signed name, chapter links, language switch and contact link form the shared masthead.
 - Home opens with the greeting, AI product interests, GIS studies, UC San Diego exchange and internship search. Visitors can turn through a stack of personal photographs at their own pace.
 - Pair FinalACE and Cloud Catalog with large product previews on peach and sage. Follow with the campus printing project, its two ordering paths and interface previews, and expandable experiments. Keep longer reasoning on the detail pages.
-- Present experience as a chronology. Group road trips, volunteer teaching and travel photography under My interests. Keep the three postcards that open the bilingual album. Finish with a direct email invitation.
+- Present experience as a chronology. Group road trips, volunteer teaching and travel photography under Other. Keep the three postcards that open the bilingual album. Finish with a direct email invitation.
 - Give case studies an editorial title and a column for role and status. Keep the résumé legible for scanning and printing.
 - English is the default. Keep the Chinese and English routes, previous fragment links, résumé return paths and redirects for archived notes.
 
