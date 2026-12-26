@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { legacyDestination, projectLanguageDestination, resumeSource } from "../app/full-route-utils.ts";
-import { projectSlugs, articleSlugs } from "../scripts/static-routes.mjs";
+import { projectSlugs, articleSlugs, routes } from "../scripts/static-routes.mjs";
 
 const workerPromise = import(new URL("../dist/server/index.js", import.meta.url));
 
@@ -48,17 +48,9 @@ test("root and localized sharing previews point to published cards", async () =>
 });
 
 test("FinalACE uses its product cover in both languages and link previews", async () => {
-  const png = await readFile(new URL("../out/finalace-home.png", import.meta.url));
-  const width = png.readUInt32BE(16);
-  const height = png.readUInt32BE(20);
   for (const locale of ["zh", "en"]) {
-    const root = `/${locale}/full`;
-    const [project, essay] = await Promise.all([`${root}/projects/finalace`, `${root}/articles/finalace-from-zero-to-one`].map(output));
-    const cover = essay.match(/<img [^>]*src="\/finalace-home\.png"[^>]*>/)?.[0];
-    assert.ok(cover?.includes(`width="${width}"`) && cover.includes(`height="${height}"`));
-    for (const page of [project, essay]) {
-      assert.ok(page.includes('property="og:image" content="https://x132204x-web.github.io/finalace-home.png"'));
-    }
+    const project = await output(`/${locale}/full/projects/finalace`);
+    assert.ok(project.includes('property="og:image" content="https://x132204x-web.github.io/finalace-home.png"'));
     assert.doesNotMatch(project, /<img [^>]*src="\/finalace-home\.png"/);
     hasLink(project, "https://finalace.online/#product-proof");
   }
@@ -146,19 +138,18 @@ test("the original Chinese PDF link serves the current résumé", async () => {
   assert.ok(legacy.equals(current));
 });
 
-test("both full sites publish the notebook and all project and article entrances", async () => {
+test("both portfolios show projects and travel without writing or reading links", async () => {
   for (const locale of ["zh", "en"]) {
     const response = await render(`/${locale}/full`);
     assert.equal(response.status, 200);
     const html = visibleHtml(await response.text());
-    for (const section of ["top", "main-content", "about", "projects", "collaboration", "notebook", "travel", "reading", "writing", "contact"]) {
+    for (const section of ["top", "main-content", "about", "projects", "collaboration", "travel", "contact"]) {
       assert.ok(html.includes(`id="${section}"`), `Missing ${locale} section ${section}`);
     }
     hasLink(html, `/${locale}/`);
     hasLink(html, `/${locale === "zh" ? "en" : "zh"}/full/`);
     for (const slug of projectSlugs) hasLink(html, `/${locale}/full/projects/${slug}/`);
-    for (const slug of articleSlugs) hasLink(html, `/${locale}/full/articles/${slug}/`);
-    assert.doesNotMatch(html, /href="\/more\/?(?:#writing)?"/);
+    assert.doesNotMatch(html, /id="(?:notebook|writing|reading|updates)"|#notebook|\/articles\/|\/updates\/|文章选读|Selected writing|阅读与往期文章|Reading and earlier articles/);
   }
 });
 
@@ -205,20 +196,18 @@ test("Cloud Catalog plays on demand in both work sections and case studies", asy
 test("all localized details render their content, collection return and language counterpart", async () => {
   for (const locale of ["zh", "en"]) {
     const other = locale === "zh" ? "en" : "zh";
-    for (const [kind, slugs, section] of [["projects", projectSlugs, "projects"], ["articles", articleSlugs, "writing"]]) {
-      for (const slug of slugs) {
-        const route = `/${locale}/full/${kind}/${slug}`;
-        const response = await render(route);
-        assert.equal(response.status, 200, route);
-        const html = visibleHtml(await response.text());
-        assert.match(html, /<h1[^>]*>[^<]+<\/h1>/);
-        assert.ok(html.includes('id="main-content"'));
-        assert.ok(html.includes(`lang="${locale === "zh" ? "zh-CN" : "en"}"`));
-        hasLink(html, `/${locale}/full/#${section}`);
-        hasLink(html, `/${other}/full/${kind}/${slug}/`);
-        hasLink(html, `https://x132204x-web.github.io${route}/`, "localized canonical URL");
-        assert.doesNotMatch(html, /href="\/more\/?(?:#writing)?"/);
-      }
+    for (const slug of projectSlugs) {
+      const route = `/${locale}/full/projects/${slug}`;
+      const response = await render(route);
+      assert.equal(response.status, 200, route);
+      const html = visibleHtml(await response.text());
+      assert.match(html, /<h1[^>]*>[^<]+<\/h1>/);
+      assert.ok(html.includes('id="main-content"'));
+      assert.ok(html.includes(`lang="${locale === "zh" ? "zh-CN" : "en"}"`));
+      hasLink(html, `/${locale}/full/#projects`);
+      hasLink(html, `/${other}/full/projects/${slug}/`);
+      hasLink(html, `https://x132204x-web.github.io${route}/`, "localized canonical URL");
+      assert.doesNotMatch(html, /href="\/more\/?|#notebook|\/articles\//);
     }
   }
 });
@@ -241,13 +230,20 @@ test("legacy project and more entrances expose a fallback without a competing fi
     assert.doesNotMatch(html, /http-equiv="refresh"/);
   }
   const more = await output("/more");
-  hasLink(more, "/zh/full/#notebook");
+  hasLink(more, "/zh/full/");
   assert.doesNotMatch(more, /http-equiv="refresh"/);
-  for (const slug of articleSlugs) {
-    const response = await render(`/articles/${slug}`);
-    assert.ok([301, 302, 303, 307, 308].includes(response.status));
-    assert.equal(new URL(response.headers.get("location"), "http://localhost").href, `http://localhost/zh/full/articles/${slug}/`);
-    hasLink(await output(`/articles/${slug}`), `/zh/full/articles/${slug}/`);
+});
+
+test("old writing and update links lead to the portfolio without serving articles", async () => {
+  for (const route of routes.filter(path => path.includes("/articles/") || path.startsWith("/updates"))) {
+    const destination = route.startsWith("/en/") ? "/en/full/" : "/zh/full/";
+    const response = await render(route);
+    assert.ok([301, 302, 303, 307, 308].includes(response.status), route);
+    assert.equal(new URL(response.headers.get("location"), "http://localhost").pathname, destination);
+    const page = await output(route);
+    hasLink(page, destination);
+    assert.match(page, /http-equiv="refresh"/);
+    assert.doesNotMatch(page, /<article\b/);
   }
 });
 
@@ -263,9 +259,12 @@ test("legacy project redirects and language changes preserve the original resume
   assert.equal(resumeSource("?from=other"), null);
 });
 
-test("legacy more bookmarks map to the integrated notebook", () => {
-  for (const [hash, section] of [["", "notebook"], ["#writing", "writing"], ["#travel", "travel"], ["#travel-notes", "travel"], ["#reading", "reading"], ["#reading-notes", "reading"], ["#unknown", "notebook"]]) {
-    assert.equal(legacyDestination("more", "", "", hash), `/zh/full/#${section}`);
+test("legacy travel bookmarks are preserved and retired sections return home", () => {
+  for (const hash of ["#travel", "#travel-notes"]) {
+    assert.equal(legacyDestination("more", "", "", hash), "/zh/full/#travel");
+  }
+  for (const hash of ["", "#writing", "#reading", "#reading-notes", "#unknown"]) {
+    assert.equal(legacyDestination("more", "", "", hash), "/zh/full/");
   }
 });
 
@@ -279,7 +278,7 @@ test("portfolio prioritizes résumé access, relevant experience and skills befo
   for (const locale of ["zh", "en"]) {
     const html = await output(`/${locale}/full`);
     assert.ok(html.indexOf('id="pf-title"') < html.indexOf('id="projects"') && html.indexOf('id="projects"') < html.indexOf('id="about"'));
-    const work = html.slice(html.indexOf('id="projects"'), html.indexOf('id="notebook"'));
+    const work = html.slice(html.indexOf('id="projects"'), html.indexOf('id="contact"'));
     assert.match(work, /id="lab"/);
     assert.match(work, /id="experience"/);
     assert.match(work, /Mac Notch/);
@@ -290,14 +289,7 @@ test("portfolio prioritizes résumé access, relevant experience and skills befo
     assert.match(work, /STL/);
     hasLink(work, "/printing-home.png");
     hasLink(work, "/printing-community.png");
-    const featured = html.slice(html.indexOf('id="writing"'), html.indexOf('class="pb-personal pf-personal-notes"'));
-    assert.equal(featured.match(/class="pf-note-row"/g).length, 2);
-    assert.doesNotMatch(featured, /ai-and-encounter/);
-    for (const slug of ["finalace-from-zero-to-one", "my-ai-workflow"]) {
-      hasLink(featured, `/${locale}/full/articles/${slug}/`);
-    }
-    const archive = html.match(/<nav class="earlier-notes"[\s\S]*?<\/nav>/)[0];
-    hasLink(archive, `/${locale}/full/articles/ai-and-encounter/`);
+    assert.doesNotMatch(html, /pf-personal-notes|pf-note-row|earlier-notes/);
     const skills = work.match(/<dl class="pf-skills">[\s\S]*?<\/dl>/)[0];
     assert.match(skills, /TypeScript/);
     assert.match(skills, /ArcGIS Pro/);
@@ -308,7 +300,6 @@ test("portfolio prioritizes résumé access, relevant experience and skills befo
     assert.match(work, locale === "en" ? /Zhijian Qineng Technology/ : /智健启能科技有限公司/);
     assert.match(work, locale === "en" ? /Technology Intern · AI Health/ : /技术实习生 · AI 健康方向/);
     assert.match(work, /finalace-demo\.mp4/);
-    assert.match(html, /pf-personal-notes/);
     hasLink(html, `/${locale}/full/#travel`);
     assert.match(html, /class="travel-postcards"/);
     for (const photo of ["boat", "skydive", "dinner", "river-bend", "ice", "sandstone"]) {

@@ -17,7 +17,7 @@ const labels = {
     skills: "Skills & languages", contact: "Contact", role: "My role",
     visit: "Visit product", caseStudy: "Read the case study", email: "Email", phone: "Phone / WeChat",
     github: "GitHub", skip: "Skip to résumé", nav: "Résumé navigation", languages: "Choose language",
-    more: "The portfolio includes project case studies, product demos and selected writing.", moreLink: "View portfolio",
+    more: "The portfolio includes project case studies, product demos and work experience.", moreLink: "View portfolio",
     back: "Back to top", imageAlt: "Ashley Xia in Xinjiang", footer: "Ashley Xia · Résumé",
   },
 } as const;

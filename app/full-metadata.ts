@@ -4,7 +4,7 @@ import type { ResumeLocale } from "./resume-data";
 
 export function fullMetadata(locale: ResumeLocale, title: string, description: string, path = ""): Metadata {
   const suffix = path.replace(/^\/+|\/+$/g, "");
-  const images = [suffix === "projects/finalace" || suffix === "articles/finalace-from-zero-to-one"
+  const images = [suffix === "projects/finalace"
     ? finalaceCover.src : `/ashley-${locale}.jpg`];
   const route = (language: ResumeLocale) => `/${language}/full/${suffix ? `${suffix}/` : ""}`;
   return {

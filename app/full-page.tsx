@@ -1,8 +1,8 @@
-import { fullArticles, fullProjects, travelEntries, readingEntries, experiments } from "./full-content";
+import { fullProjects, travelEntries, experiments } from "./full-content";
 import { resumeData, type ResumeLocale } from "./resume-data";
 import { FullHeader, FullFooter } from "./full-shell";
 import { ProjectDemo } from "./project-demo";
-import { NotebookAlbum, ReadingAnnotations, Snapshots } from "./full-interactions";
+import { NotebookAlbum, Snapshots } from "./full-interactions";
 import "./full.css";
 import "./portfolio.css";
 
@@ -58,8 +58,6 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
   const data = resumeData[locale];
   const projects = fullProjects[locale];
   const printing = data.projects.find(item => item.slug === "campus-3d-printing");
-  const articles = fullArticles[locale];
-  const featuredCount = 2;
   const base = `/${locale}/full/`;
   return (
     <main className="full-site full-home builder-home simpler-home" lang={zh ? "zh-CN" : "en"}>
@@ -167,7 +165,6 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
             <div>
               <h3>{zh ? "技术探索" : "Technical explorations"}</h3>
               <p>{zh ? "我通过实际开发任务评估 AI 工具，重点检查生成结果是否符合需求，并分析偏差的原因。" : "I evaluate AI tools on development tasks by checking their output against product requirements and identifying where it falls short."}</p>
-              <a className="pf-link" href={`${base}articles/my-ai-workflow/`}>{zh ? "AI 工具评估方法" : "How I test new AI tools"} ↗</a>
             </div>
             <div>{experiments[locale].map(item => (
               <details className="pf-experiment" key={item.id}>
@@ -210,34 +207,6 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
 
         <section id="travel" className="pf-travel pb-wrap" aria-labelledby="travel-title">
           <NotebookAlbum locale={locale} entries={travelEntries[locale]} />
-        </section>
-
-        <section className="pb-notes pb-wrap" id="notebook" aria-labelledby="pb-notes-title">
-          <div className="pb-section-head"><h2 id="pb-notes-title">{zh ? "文章选读" : "Selected writing"}</h2></div>
-          <div id="writing">
-            {articles.slice(0, featuredCount).map(article => (
-              <a className="pf-note-row" href={`${base}articles/${article.slug}/`} key={article.slug}>
-                <time dateTime={article.date.replace(".", "-")}>{article.date}</time>
-                <h3>{article.title}</h3>
-                <span aria-hidden="true">↗</span>
-              </a>
-            ))}
-          </div>
-          <details className="pb-personal pf-personal-notes">
-            <summary>{zh ? "阅读与往期文章" : "Reading and earlier articles"}<span aria-hidden="true">＋</span></summary>
-            <div className="pb-personal-content">
-              <section id="reading">
-                <h3>{zh ? "读书笔记" : "Reading notes"}</h3>
-                <ReadingAnnotations locale={locale} entries={readingEntries[locale]} />
-              </section>
-              <nav className="earlier-notes" aria-label={zh ? "旧文" : "Earlier notes"}>
-                {articles.slice(featuredCount).map(article => (
-                  <a className="fn-text-link" href={`${base}articles/${article.slug}/`} key={article.slug}>{article.title} ↗</a>
-                ))}
-                <a id="updates" className="fn-text-link" href="/updates/">{zh ? "更早的记录" : "Earlier notes (Chinese)"} ↗</a>
-              </nav>
-            </div>
-          </details>
         </section>
 
         <section className="pf-contact pb-wrap" id="contact">

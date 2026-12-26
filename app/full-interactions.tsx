@@ -2,11 +2,9 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { finalaceCover } from "./full-content";
-import ProjectReturnLink from "./project-return-link";
 
 type Locale = "zh" | "en";
 type TravelEntry = { id: string; image: string; alt: string; place: string; date: string; note: string; position?: string };
-type ReadingEntry = { id: string; title: string; author?: string; note: string };
 
 function subscribeHash(callback: () => void) {
   window.addEventListener("hashchange", callback);
@@ -98,24 +96,9 @@ export function Snapshots({ locale }: { locale: Locale }) {
 
 export function HomeLanguageLink({ locale }: { locale: Locale }) {
   const hash = useSyncExternalStore(subscribeHash, () => window.location.hash, () => "");
-  const allowed = ["top", "about", "experience", "education", "activities", "internship", "xinjiang", "volunteering", "lab", "projects", "finalace-demo", "cloud-catalog-demo", "campus-3d-printing", "collaboration", "exploration", "process", "notebook", "travel", "reading", "writing", "updates", "contact"];
+  const allowed = ["top", "about", "experience", "education", "activities", "internship", "xinjiang", "volunteering", "lab", "projects", "finalace-demo", "cloud-catalog-demo", "campus-3d-printing", "collaboration", "exploration", "process", "travel", "contact"];
   const safeHash = allowed.includes(hash.slice(1)) ? hash : "";
-  useEffect(() => {
-    const openPersonalNotes = () => {
-      if (["#reading", "#updates"].includes(window.location.hash)) {
-        const details = document.querySelector<HTMLDetailsElement>(".pf-personal-notes");
-        if (details) { details.open = true; const targetId = window.location.hash.slice(1); requestAnimationFrame(() => document.getElementById(targetId)?.scrollIntoView()); }
-      }
-    };
-    openPersonalNotes();
-    window.addEventListener("hashchange", openPersonalNotes);
-    return () => window.removeEventListener("hashchange", openPersonalNotes);
-  }, []);
   return <a href={`/${locale === "zh" ? "en" : "zh"}/full/${safeHash}`} hrefLang={locale === "zh" ? "en" : "zh-CN"}>{locale === "zh" ? "EN" : "中文"}</a>;
-}
-
-export function ReturnToCollection({ locale, kind }: { locale: Locale; kind: "project" | "article" }) {
-  return kind === "project" ? <ProjectReturnLink locale={locale} /> : <a href={`/${locale}/full/#writing`}>← {locale === "zh" ? "返回文章列表" : "Back to writing"}</a>;
 }
 
 export function HeroNotebook({ locale }: { locale: Locale }) {
@@ -145,10 +128,10 @@ export function HeroNotebook({ locale }: { locale: Locale }) {
 }
 
 export function ChapterBookmarks({ locale }: { locale: Locale }) {
-  const sections = ["projects", "collaboration", "notebook", "contact"];
+  const sections = ["projects", "collaboration", "travel", "contact"];
   const [active, setActive] = useState(0);
   useEffect(() => {
-    const targets = ["projects", "collaboration", "notebook", "contact"];
+    const targets = ["projects", "collaboration", "travel", "contact"];
     const observer = new IntersectionObserver(entries => {
       const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
       if (visible[0]) setActive(targets.indexOf(visible[0].target.id));
@@ -156,7 +139,7 @@ export function ChapterBookmarks({ locale }: { locale: Locale }) {
     targets.forEach(id => { const element = document.getElementById(id); if (element) observer.observe(element); });
     return () => observer.disconnect();
   }, []);
-  const labels = locale === "zh" ? ["项目", "协作", "手记", "联系"] : ["Work", "Together", "Notebook", "Contact"];
+  const labels = locale === "zh" ? ["项目", "协作", "旅行", "联系"] : ["Work", "Together", "Travel", "Contact"];
   return <nav className="fn-bookmarks" aria-label={locale === "zh" ? "章节书签" : "Chapter bookmarks"}><div><span className="fn-bookmark-marker" aria-hidden="true" style={{ transform: `translateX(${active * 100}%)` }} />{sections.map((id, index) => <a key={id} href={`#${id}`} aria-current={active === index ? "location" : undefined} onClick={() => setActive(index)}><small aria-hidden="true">0{index + 1}</small>{labels[index]}</a>)}</div></nav>;
 }
 
@@ -253,8 +236,4 @@ export function NotebookAlbum({ locale, entries }: { locale: Locale; entries: Tr
       ))}
     </div>
   </>;
-}
-
-export function ReadingAnnotations({ locale, entries }: { locale: Locale; entries: ReadingEntry[] }) {
-  return <div className="fn-reading-list">{entries.map((entry, index) => <details key={entry.id} name="reading-notes" className="fn-reading-entry"><summary><span className="fn-reading-number">0{index + 1}</span><span><strong>{entry.title}</strong>{entry.author && <small>{entry.author}</small>}</span><span className="fn-reading-toggle" aria-hidden="true">＋</span></summary><div className="fn-reading-annotation"><span>{locale === "zh" ? "阅读笔记" : "READING NOTES"}</span><p>{entry.note}</p></div></details>)}</div>;
 }

@@ -29,22 +29,22 @@ npm run lint
 | `/` | Redirect to the English portfolio |
 | `/zh/` | Chinese resume |
 | `/en/` | English resume |
-| `/zh/full/`, `/en/full/` | Chinese and English work and personal notebook |
+| `/zh/full/`, `/en/full/` | Chinese and English portfolios |
 | `/{locale}/full/projects/.../` | Localized project case studies |
-| `/{locale}/full/articles/.../` | Localized essays |
+| `/{locale}/full/articles/.../` | Retired essays redirect to the matching portfolio |
 | `/profile/` | Redirect to the Chinese resume |
-| `/more/` | Legacy entrance to the integrated Chinese notebook |
+| `/more/` | Legacy portfolio entrance with travel bookmark support |
 | `/projects/.../` | Legacy project entrance, preserving resume origin |
-| `/articles/.../` | Redirect to the corresponding Chinese essay |
-| `/updates/`, `/updates/.../` | Earlier Chinese updates, retained for existing links |
+| `/articles/.../` | Redirect to the Chinese portfolio |
+| `/updates/`, `/updates/.../` | Retired updates redirect to the Chinese portfolio |
 
 The Chinese and English resumes use the same bilingual source data. Their downloadable PDFs are generated from that data in the build. Both resumes link to their own language's full website and case studies.
 
 The full websites share their page and detail components. `app/full-content.ts` contains the edited bilingual project, essay, travel, reading, and notebook content. Personal records inform these selected summaries; raw private Notion pages are not part of the public site. Keep stable project and article slugs across translations. Basic education, experience, and contact facts continue to come from `app/resume-data.ts`.
 
-The portfolio opens with Ashley’s AI product work, studies, and internship interests. Selected projects and experiments lead into a bilingual timeline, six fun facts, photographs, and two featured essays. Longer project stories remain in their case studies. Travel and reading live in an optional disclosure; their legacy fragment links open it automatically. The full home pages expose stable `projects`, `experience`, `about`, `collaboration`, `notebook`, `travel`, `reading`, `writing`, and `contact` anchors. The old `/more/` entrance redirects to the notebook, with reading, travel, and writing fragments mapped to the corresponding section. Legacy project entrances choose a language from `?from=zh|en` and preserve that query in a client-side replacement navigation. These aliases deliberately use a visible fallback link instead of a competing fixed meta refresh.
+The portfolio opens with Ashley’s AI product work, studies, and internship interests. The travel album leads directly to contact details. Essays, reading notes and updates are retained as source material only. Legacy project entrances choose a language from `?from=zh|en` and preserve that query in a client-side replacement navigation. These aliases deliberately use a visible fallback link instead of a competing fixed meta refresh.
 
-On project details, `from` always identifies the resume the visitor came from, independently of the current content language. Switching a project from English to Chinese preserves `from=en`, so the return link still leads to the English resume. Without a recognized source, the return link leads to the current language's full-site projects section. Articles return to the current language's writing section.
+On project details, `from` always identifies the resume the visitor came from, independently of the current content language. Switching a project from English to Chinese preserves `from=en`, so the return link still leads to the English resume. Without a recognized source, the return link leads to the current language's full-site projects section.
 
 The export manifest in `scripts/static-routes.mjs` includes all published pages and redirects for retired static URLs. Add a new route there when publishing it. Internal cross-page links use full document navigation so GitHub Pages does not need a React server endpoint.
 

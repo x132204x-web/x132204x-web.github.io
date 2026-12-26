@@ -33,6 +33,6 @@ export const routes = [
 // Point visitors at the relevant collection without equating different projects.
 export const retiredRoutes = {
   "/projects/narziss": "/zh/full/#projects",
-  "/articles/ai-learning-assistant": "/zh/full/#writing",
-  "/articles/waic-observation": "/zh/full/#writing",
+  "/articles/ai-learning-assistant": "/zh/full/",
+  "/articles/waic-observation": "/zh/full/",
 };

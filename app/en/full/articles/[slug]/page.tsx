@@ -1,22 +1,12 @@
-import { notFound } from "next/navigation";
-import { FullArticlePage } from "../../../../full-detail";
+import { notFound, permanentRedirect } from "next/navigation";
 import { fullArticles } from "../../../../full-content";
-import { fullMetadata } from "../../../../full-metadata";
-
-type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return fullArticles.en.map((item) => ({ slug: item.slug }));
+  return fullArticles.en.map((article) => ({ slug: article.slug }));
 }
 
-export async function generateMetadata({ params }: Props) {
+export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const item = fullArticles.en.find((entry) => entry.slug === slug);
-  if (!item) notFound();
-  return fullMetadata("en", `${item.title} | Ashley Xia`, item.excerpt, `/articles/${slug}`);
-}
-
-export default async function Page({ params }: Props) {
-  const { slug } = await params;
-  return <FullArticlePage locale="en" slug={slug} />;
+  if (!fullArticles.en.some((article) => article.slug === slug)) notFound();
+  permanentRedirect("/en/full/");
 }

@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
-import { finalaceCover, fullArticles, fullProjects } from "./full-content";
-import { ReturnToCollection } from "./full-interactions";
+import { finalaceCover, fullProjects } from "./full-content";
+import ProjectReturnLink from "./project-return-link";
 import { FullFooter, FullHeader } from "./full-shell";
 import { FinalaceHistory } from "./finalace-history";
 import { ProjectDemo } from "./project-demo";
@@ -16,9 +16,6 @@ const imageSizes: Record<string, { width: number; height: number }> = {
   "/finalace-history/2026-12-21-course.png": { width: 950, height: 676 },
   "/finalace-upload.png": { width: 906, height: 1024 },
   "/finalace-quiz.png": { width: 1003, height: 1057 },
-  "/teaching-class.jpg": { width: 1400, height: 933 },
-  "/travel-window.jpg": { width: 1400, height: 934 },
-  "/portrait-xinjiang.jpg": { width: 1255, height: 1800 },
 };
 
 const words = {
@@ -35,9 +32,6 @@ const words = {
     visit: "体验在线示例",
     newTab: "（在新标签页打开）",
     nextProject: "下一个项目",
-    nextArticle: "下一篇文章",
-    author: "夏诗淇",
-    notes: "文章",
     imageCaptions: ["2026 年 6 月", "2026 年 12 月"],
     courseNotes: ["上传框排在课程名称、科目类型和复习模式之后。学生还没选文件，就得先考虑如何复习。", "选课件后自动填入课程名。课件和真题分开上传，复习目标和节奏收进可选设置。"],
   },
@@ -54,9 +48,6 @@ const words = {
     visit: "Interactive demo",
     newTab: " (opens in a new tab)",
     nextProject: "Next project",
-    nextArticle: "Next article",
-    author: "Ashley Xia",
-    notes: "Writing",
     imageCaptions: ["June 2026", "December 2026"],
     courseNotes: ["The upload area came after the course name, subject type and study mode. Students saw decisions about how to study before they could choose a file.", "Choosing a file fills in the course name. Lecture notes and past papers have separate upload areas, and review goals sit inside optional settings."],
   },
@@ -81,7 +72,7 @@ export function FullProjectPage({ locale, slug }: DetailProps) {
     <main className="full-site full-detail" lang={locale === "zh" ? "zh-CN" : "en"}>
       <FullHeader locale={locale} page="project" slug={slug} />
       <article className="fd-project fd-wrap" id="main-content" tabIndex={-1}>
-        <div className="fd-return"><ReturnToCollection locale={locale} kind="project" /></div>
+        <div className="fd-return"><ProjectReturnLink locale={locale} /></div>
         {isFinalace ? (
           <>
             <header className="fd-project-opening fd-study-opening">
@@ -176,54 +167,8 @@ export function FullProjectPage({ locale, slug }: DetailProps) {
         )}
 
         <nav className="fd-endnav" aria-label={locale === "zh" ? "项目导航" : "Project navigation"}>
-          <ReturnToCollection locale={locale} kind="project" />
+          <ProjectReturnLink locale={locale} />
           {next && next.slug !== slug && <a className="fd-next" href={`/${locale}/full/projects/${next.slug}/`}><span>{w.nextProject}</span><strong>{next.name}<span aria-hidden="true"> ↗</span></strong></a>}
-        </nav>
-      </article>
-      <FullFooter locale={locale} />
-    </main>
-  );
-}
-
-export function FullArticlePage({ locale, slug }: DetailProps) {
-  const collection = fullArticles[locale];
-  const articleIndex = collection.findIndex((item) => item.slug === slug);
-  const article = collection[articleIndex];
-  if (!article) notFound();
-
-  const w = words[locale];
-  const next = collection[(articleIndex + 1) % collection.length];
-  const isProductCover = article.cover.startsWith("/finalace-");
-
-  return (
-    <main className="full-site full-detail" lang={locale === "zh" ? "zh-CN" : "en"}>
-      <FullHeader locale={locale} page="article" slug={slug} />
-      <article className="fd-article fd-wrap" id="main-content" tabIndex={-1}>
-        <div className="fd-return"><ReturnToCollection locale={locale} kind="article" /></div>
-        <header className="fd-article-opening">
-          <p className="fd-eyebrow">{w.notes}<span aria-hidden="true"> / </span>{article.category}</p>
-          <h1>{article.title}</h1>
-          <p className="fd-article-lede">{article.excerpt}</p>
-          <p className="fd-byline"><span>{w.author}</span><span>{article.date}</span></p>
-        </header>
-
-        <figure className={`fd-article-cover${isProductCover ? " fd-article-cover-product" : ""}`}>
-          <img src={article.cover} {...imageSizes[article.cover]} alt={article.coverAlt} style={{ objectPosition: article.coverPosition ?? "center" }} decoding="async" fetchPriority="high" />
-          <figcaption>{article.coverAlt}</figcaption>
-        </figure>
-
-        <div className="fd-article-reading">
-          <aside className="fd-article-margin" aria-label={locale === "zh" ? "文章信息" : "Article details"}>
-            <p className="fd-page-number" aria-hidden="true">{String(articleIndex + 1).padStart(2, "0")}</p>
-            <p>{article.category}</p>
-            <p>{article.date}</p>
-          </aside>
-          <div className="fd-article-prose">{article.paragraphs.map((paragraph, index) => <p key={`${slug}-${index}`}>{paragraph}</p>)}<span className="fd-end-mark" aria-hidden="true">✳</span></div>
-        </div>
-
-        <nav className="fd-endnav" aria-label={locale === "zh" ? "文章导航" : "Writing navigation"}>
-          <ReturnToCollection locale={locale} kind="article" />
-          {next && next.slug !== slug && <a className="fd-next" href={`/${locale}/full/articles/${next.slug}/`}><span>{w.nextArticle}</span><strong>{next.title}<span aria-hidden="true"> ↗</span></strong></a>}
         </nav>
       </article>
       <FullFooter locale={locale} />

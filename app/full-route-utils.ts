@@ -17,15 +17,7 @@ export function projectLanguageDestination(locale: ResumeLocale, slug: string, s
 
 export function legacyDestination(kind: "project" | "more", slug: string, search: string, hash: string) {
   if (kind === "more") {
-    const sections: Record<string, string> = {
-      "#writing": "writing",
-      "#travel": "travel",
-      "#travel-notes": "travel",
-      "#reading": "reading",
-      "#reading-notes": "reading",
-    };
-    const section = sections[hash] ?? "notebook";
-    return `/zh/full/#${section}`;
+    return hash === "#travel" || hash === "#travel-notes" ? "/zh/full/#travel" : "/zh/full/";
   }
 
   const from = resumeSource(search);

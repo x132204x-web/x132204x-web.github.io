@@ -8,5 +8,5 @@ export function generateStaticParams() {
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   if (!fullArticles.zh.some((article) => article.slug === slug)) notFound();
-  permanentRedirect(`/zh/full/articles/${slug}/`);
+  permanentRedirect("/zh/full/");
 }
