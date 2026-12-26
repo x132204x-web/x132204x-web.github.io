@@ -59,6 +59,7 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
   const projects = fullProjects[locale];
   const printing = data.projects.find(item => item.slug === "campus-3d-printing");
   const articles = fullArticles[locale];
+  const featuredCount = 2;
   const base = `/${locale}/full/`;
   return (
     <main className="full-site full-home builder-home simpler-home" lang={zh ? "zh-CN" : "en"}>
@@ -214,7 +215,7 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
         <section className="pb-notes pb-wrap" id="notebook" aria-labelledby="pb-notes-title">
           <div className="pb-section-head"><h2 id="pb-notes-title">{zh ? "文章选读" : "Selected writing"}</h2></div>
           <div id="writing">
-            {articles.slice(0, 3).map(article => (
+            {articles.slice(0, featuredCount).map(article => (
               <a className="pf-note-row" href={`${base}articles/${article.slug}/`} key={article.slug}>
                 <time dateTime={article.date.replace(".", "-")}>{article.date}</time>
                 <h3>{article.title}</h3>
@@ -230,7 +231,7 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
                 <ReadingAnnotations locale={locale} entries={readingEntries[locale]} />
               </section>
               <nav className="earlier-notes" aria-label={zh ? "旧文" : "Earlier notes"}>
-                {articles.slice(3).map(article => (
+                {articles.slice(featuredCount).map(article => (
                   <a className="fn-text-link" href={`${base}articles/${article.slug}/`} key={article.slug}>{article.title} ↗</a>
                 ))}
                 <a id="updates" className="fn-text-link" href="/updates/">{zh ? "更早的记录" : "Earlier notes (Chinese)"} ↗</a>

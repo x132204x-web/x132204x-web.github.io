@@ -291,10 +291,13 @@ test("portfolio prioritizes résumé access, relevant experience and skills befo
     hasLink(work, "/printing-home.png");
     hasLink(work, "/printing-community.png");
     const featured = html.slice(html.indexOf('id="writing"'), html.indexOf('class="pb-personal pf-personal-notes"'));
-    assert.equal(featured.match(/class="pf-note-row"/g).length, 3);
-    for (const slug of ["finalace-from-zero-to-one", "my-ai-workflow", "ai-and-encounter"]) {
+    assert.equal(featured.match(/class="pf-note-row"/g).length, 2);
+    assert.doesNotMatch(featured, /ai-and-encounter/);
+    for (const slug of ["finalace-from-zero-to-one", "my-ai-workflow"]) {
       hasLink(featured, `/${locale}/full/articles/${slug}/`);
     }
+    const archive = html.match(/<nav class="earlier-notes"[\s\S]*?<\/nav>/)[0];
+    hasLink(archive, `/${locale}/full/articles/ai-and-encounter/`);
     const skills = work.match(/<dl class="pf-skills">[\s\S]*?<\/dl>/)[0];
     assert.match(skills, /TypeScript/);
     assert.match(skills, /ArcGIS Pro/);
