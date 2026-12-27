@@ -43,8 +43,7 @@
   padding-block: clamp(3.6rem,5.3vw,5rem) clamp(5rem,7vw,6.5rem);
 }
 .pf-intro { min-width: 0; position: relative; }
-.availability { display: flex; align-items: center; gap: .72em; font-size: .91rem; font-weight: 500; }
-.availability::before, .printing-status::before {
+.printing-status::before {
   content: ""; width: .55rem; height: .55rem; flex-shrink: 0;
   background: var(--color-dot); border-radius: 50%; box-shadow: 0 0 0 5px color-mix(in srgb,var(--color-dot) 10%,transparent);
 }
@@ -301,7 +300,6 @@
   .project-arrow { height: 40px; }
   .pf-project-grid,.pf-photo-strip { gap: var(--space-md); }
   .pf-landing { padding-block: var(--space-xl) var(--space-2xl); }
-  .availability { font-size: .83rem; }
   .pf-intro .pf-links { column-gap: .95rem; font-size: .88rem; }
   .pf-links .work-link { padding-inline: 1rem; font-size: .88rem; }
   .pf-bio { font-size: 1.03rem; }
@@ -357,7 +355,6 @@
   .full-site .fn-footer .pf-footer-links { column-gap: var(--space-xs); font-size: .79rem; }
 }
 @media (max-width: 374px) {
-  .availability { font-size: .76rem; }
   .pf-intro .pf-links a { font-size: .79rem; }
   .pf-intro .work-link { padding-inline: .65rem; }
   .pf-intro a:not(.work-link) span { display: none; }

@@ -14,9 +14,8 @@ export type ResumeProject = {
   category: string;
   period?: string;
   role: string;
-  highlights: readonly string[];
+  highlights: readonly (string | { before: string; result: string; after: string })[];
   publicUrl?: string;
-  demo?: { href: string; label: string };
 };
 
 export type ResumeExperience = {
@@ -31,7 +30,6 @@ export type ResumeData = {
   name: string;
   alternateName: string;
   downloadName: string;
-  title: string;
   summary: string;
   location: string;
   education: readonly ResumeEducation[];
@@ -66,7 +64,6 @@ export const resumeData: Record<ResumeLocale, ResumeData> = {
     name: "夏诗淇",
     alternateName: "Ashley Xia",
     downloadName: "夏诗淇-中国农业大学-2028届-AI与商业.pdf",
-    title: "求职意向 · AI 产品与商业实习",
     summary: "中国农业大学地理信息科学本科生，曾在智健启能参与 AI 健康应用开发。独立设计并开发了 AI 备考工具 FinalACE 和面向中小商家的微信小程序云品册，参与校园 3D 打印平台的产品设计与上线测试。",
     location: "北京",
     education: [
@@ -107,21 +104,13 @@ export const resumeData: Record<ResumeLocale, ResumeData> = {
         highlights: [
           "从自身备考时缺少配套练习的需求出发，借助 AI 编程工具在 5 天内完成首版。",
           "围绕主动回忆设计复习流程。AI 按章节提炼课件考点并出题，学生先作答，再看分步解析、重练错题。",
-          "组织两轮内测，记录登录和答题环节的问题，根据用户反馈改版课程页和学习看板，增设反馈入口。",
+          {
+            before: "组织两轮内测，",
+            result: "50–100 人参与，约 5 人付费",
+            after: "。针对大型 PPT 解析慢的反馈，优化文件解析和 AI 处理流程。",
+          },
         ],
-        demo: { href: "/zh/full/#finalace-demo", label: "38 秒演示" },
         publicUrl: finalAceUrl,
-      },
-      {
-        slug: "cloud-catalog",
-        name: "云品册",
-        category: "中小商家商品画册小程序",
-        role: "独立设计与开发",
-        highlights: [
-          "将分散在相册和表格中的图片、规格与报价整合为商品画册，方便商家按名称或 SKU 查找商品。",
-          "开发批量导入功能，商家可直接关联相册图片与表格中的规格，省去逐件录入的步骤。",
-          "区分团队编辑和客户只读权限。商家可邀请同事共同维护画册，客户无需加入团队即可在微信查看。",
-        ],
       },
       {
         slug: "campus-3d-printing",
@@ -133,6 +122,21 @@ export const resumeData: Record<ResumeLocale, ResumeData> = {
           "为学生提供校内 3D 打印服务，支持在微信中预览模型、下单、跟踪进度并选择自提或配送。",
           "参与设计两种下单流程。自带 STL 文件需由管理员核价，已审核的社区模型可直接选色下单。",
           "协调开发并测试从报价到下单的完整流程，核对费用和打印耗时预估。",
+        ],
+      },
+      {
+        slug: "cloud-catalog",
+        name: "云品册",
+        category: "中小商家商品画册小程序",
+        role: "独立设计与开发",
+        highlights: [
+          "将分散在相册和表格中的图片、规格与报价整合为商品画册，方便商家按名称或 SKU 查找商品。",
+          "开发批量导入功能，商家可直接关联相册图片与表格中的规格，省去逐件录入的步骤。",
+          {
+            before: "支持团队共同编辑，客户通过只读链接查看商品，供应商信息仅内部可见。尚未推广，已有",
+            result: "约 8 名用户",
+            after: "。",
+          },
         ],
       },
     ],
@@ -160,9 +164,9 @@ export const resumeData: Record<ResumeLocale, ResumeData> = {
       },
     ],
     skills: [
-      { category: "AI 应用开发", items: ["提示词设计", "AI 工作流", "智能体应用探索", "Cursor", "Codex", "Next.js", "TypeScript"] },
+      { category: "AI 应用开发", items: ["提示词设计", "AI 工作流", "智能体应用探索", "Cursor", "Codex"] },
       { category: "产品设计", items: ["需求分析", "用户流程与信息架构", "交互原型", "用户测试与反馈分析"] },
-      { category: "数据处理", items: ["结构化信息整理", "批量导入", "Excel", "SQL", "Python（基础）", "ArcGIS Pro", "QGIS"] },
+      { category: "数据处理", items: ["结构化信息整理", "批量导入", "Excel", "SQL", "Python", "ArcGIS Pro", "QGIS"] },
       { category: "语言能力", items: ["普通话、粤语流利。英语可用于工作沟通与资料检索，雅思 6.5，四、六级均 600 分以上。"] },
     ],
     contact,
@@ -171,7 +175,6 @@ export const resumeData: Record<ResumeLocale, ResumeData> = {
     name: "Ashley Xia",
     alternateName: "夏诗淇",
     downloadName: "Ashley-Xia-AI-and-Business.pdf",
-    title: "Seeking internships in AI product development and business",
     summary: "Geographic Information Science undergraduate with experience developing AI health applications. Independently designed and built FinalACE for students and Cloud Catalog for small businesses. Helped design and test a campus 3D printing service.",
     location: "Beijing, China",
     education: [
@@ -212,21 +215,13 @@ export const resumeData: Record<ResumeLocale, ResumeData> = {
         highlights: [
           "Built the first version in five days to create quizzes from my notes.",
           "Designed an active recall exercise using AI-generated quizzes, step-by-step solutions and repeat practice.",
-          "Ran two rounds of testing, revised course pages and added a feedback form after observing login issues.",
+          {
+            before: "Ran two beta rounds with ",
+            result: "50–100 testers and about 5 paying users",
+            after: ". Improved file parsing and AI processing after users reported slow loading of large PowerPoint files.",
+          },
         ],
-        demo: { href: "/en/full/#finalace-demo", label: "38s demo" },
         publicUrl: finalAceUrl,
-      },
-      {
-        slug: "cloud-catalog",
-        name: "Cloud Catalog",
-        category: "WeChat catalog for merchants",
-        role: "Independent design and development",
-        highlights: [
-          "Built a catalog that lets merchants find photos, specifications and prices by product name or SKU.",
-          "Linked photos to spreadsheet rows during bulk import so sellers could reuse existing records.",
-          "Added editing permissions for staff and read-only links for customers to view the catalog in WeChat.",
-        ],
       },
       {
         slug: "campus-3d-printing",
@@ -238,6 +233,21 @@ export const resumeData: Record<ResumeLocale, ResumeData> = {
           "Students preview models, track print orders and choose campus pickup or delivery in WeChat.",
           "Helped design checkout for custom STL files with time and cost estimates and price approval.",
           "Coordinated development and tested custom orders and fixed-price checkout for approved models.",
+        ],
+      },
+      {
+        slug: "cloud-catalog",
+        name: "Cloud Catalog",
+        category: "WeChat catalog for merchants",
+        role: "Independent design and development",
+        highlights: [
+          "Built a catalog that lets merchants find photos, specifications and prices by product name or SKU.",
+          "Linked photos to spreadsheet rows during bulk import so sellers could reuse existing records.",
+          {
+            before: "Reached ",
+            result: "about 8 users",
+            after: " before promoting the app. Staff can edit the catalog together. Customers get a read-only link that hides supplier details.",
+          },
         ],
       },
     ],
@@ -265,9 +275,9 @@ export const resumeData: Record<ResumeLocale, ResumeData> = {
       },
     ],
     skills: [
-      { category: "AI development", items: ["Prompt design", "AI workflows", "AI agent exploration", "Cursor", "Codex", "Next.js", "TypeScript"] },
+      { category: "AI development", items: ["Prompt design", "AI workflows", "AI agent exploration", "Cursor", "Codex"] },
       { category: "Product design", items: ["Requirements", "User flows", "Information architecture", "Prototypes", "User testing and feedback"] },
-      { category: "Data processing", items: ["Structured data", "Bulk imports", "Excel", "SQL", "Basic Python", "ArcGIS Pro", "QGIS"] },
+      { category: "Data processing", items: ["Structured data", "Bulk imports", "Excel", "SQL", "Python", "ArcGIS Pro", "QGIS"] },
       { category: "Languages", items: ["Fluent Mandarin and Cantonese", "English for research and work (IELTS 6.5, CET-4 and CET-6 both 600+)"] },
     ],
     contact,

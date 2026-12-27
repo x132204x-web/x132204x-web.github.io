@@ -12,7 +12,7 @@ function Experience({ locale }: { locale: ResumeLocale }) {
   const groups = [
     { id: "education", title: zh ? "教育背景" : "Education", items: education },
     { id: "internship", title: zh ? "实习经历" : "Internship", items: internships },
-    { id: "activities", title: zh ? "校园与社会实践" : "Campus & volunteer experience", items: activities },
+    { id: "activities", title: zh ? "实践经历" : "Campus & volunteer experience", items: activities },
   ];
 
   return (
@@ -65,7 +65,6 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
       <div id="main-content" tabIndex={-1}>
         <section className="pf-landing pb-wrap" aria-labelledby="pf-title">
           <div className="pf-intro">
-            <p className="availability">{data.title}</p>
             <h1 id="pf-title">
               {zh ? "夏诗淇" : "Ashley"} <em lang="en">{zh ? "Ashley Xia" : "Xia"}</em>
             </h1>

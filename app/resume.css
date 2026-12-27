@@ -43,7 +43,6 @@
 .resume-name-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 18px; }
 .resume-name-line h1 { margin: 0; font-size: 44px; line-height: 1.2; font-weight: 600; letter-spacing: -.035em; }
 .resume-name-line > span { color: var(--cv-muted); font-size: 16px; }
-.resume-title { margin: 16px 0 0; font-size: 16px; line-height: 1.6; font-weight: 500; }
 .resume-summary { margin: 18px 0 0; max-width: 690px; color: var(--cv-muted); line-height: 1.85; }
 .resume-location { margin: 16px 0 0; color: var(--cv-muted); font-size: 12px; }
 .resume-portrait { width: 148px; height: 184px; display: block; object-fit: cover; object-position: center 44%; margin-top: 3px; }
@@ -99,7 +98,6 @@
   .resume-portrait { width: 96px; height: 120px; }
   .resume-name-line h1 { font-size: 34px; }
   .resume-name-line { gap: 5px 14px; }
-  .resume-title { font-size: 14px; }
   .resume-summary { font-size: 13px; }
   .resume-section { grid-template-columns: 1fr; gap: 20px; padding: 28px 0; }
   .resume-section > h2 { font-size: 13px; }
@@ -120,7 +118,7 @@
   .resume-eyebrow { font-size: 8px; letter-spacing: .1em; margin-bottom: 16px; }
   .resume-name-line h1 { font-size: 32px; }
   .resume-name-line > span { font-size: 12px; }
-  .resume-title { margin-top: 22px; }
+  .resume-summary { margin-top: 38px; }
   .resume-intro-actions { gap: 12px; }
   .resume-contact dl > div { grid-template-columns: 95px 1fr; gap: 8px; }
   .resume-more { margin: 0 -19px; padding: 20px 19px; }
@@ -135,7 +133,7 @@
   .resume-eyebrow { margin: 0 0 8px; }
   .resume-name-line { margin: 0; }
   .resume-name-line h1 { font-size: 28px; }
-  .resume-title, .resume-summary { margin-top: 8px; font-size: 10px; line-height: 1.5; }
+  .resume-summary { margin-top: 8px; font-size: 10px; line-height: 1.5; }
   .resume-location { margin-top: 6px; font-size: 9px; }
   .resume-section { grid-template-columns: 90px minmax(0, 1fr); gap: 16px; padding: 14px 0; }
   .resume-section > h2, .resume-entry-heading h3, .resume-project .resume-entry-heading h3 { font-size: 11px; }
@@ -154,7 +152,6 @@
   .resume-sheet { border-radius: var(--radius-card); }
   .resume-brand { font: 650 clamp(1.35rem, 3vw, 2rem)/1 var(--font-hand); }
   .resume-name-line h1 { font: 500 clamp(2.2rem, 6.3vw, 4.25rem)/1.03 var(--font-display); letter-spacing: -.055em; }
-  .resume-title { color: var(--color-accent); }
   .resume-portrait { border: .45rem solid var(--color-paper-2); box-shadow: var(--photo-shadow); transform: rotate(3deg); }
   .resume-download, .resume-language-switch, .resume-language-switch a { border-radius: var(--radius-button); }
   .resume-download { padding-inline: 1.2rem; font-size: .85rem; }

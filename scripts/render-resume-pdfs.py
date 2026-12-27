@@ -53,7 +53,7 @@ LABELS = {
         "education": "教育背景",
         "internship": "实习经历",
         "projects": "项目经历",
-        "activities": "校园与社会实践",
+        "activities": "实践经历",
         "skills": "技能与语言",
         "portfolio": "作品集",
     },
@@ -131,7 +131,6 @@ class ResumePage:
         self.canvas = Canvas(str(destination), pagesize=A4, pageCompression=1, invariant=1)
         self.canvas.setTitle(f"{data['name']} | {'个人简历' if locale == 'zh' else 'Resume'}")
         self.canvas.setAuthor(data["name"])
-        self.canvas.setSubject(data["title"])
         self.canvas.setCreator("Personal site / shared resume data")
         self.y = PAGE_HEIGHT - MARGIN
 
@@ -159,17 +158,13 @@ class ResumePage:
         self.canvas.line(MARGIN, self.y + 1, PAGE_WIDTH - MARGIN, self.y + 1)
         self.y -= 5
 
-    def entry(self, name, role, period="", url=None, demo=None):
+    def entry(self, name, role, period="", url=None):
         # Emit the title before its dates so the extracted text follows reading order.
         top = self.y
         date_size = 9
         right_text = url.removeprefix("https://") if url else clean(period)
         date_width = pdfmetrics.stringWidth(right_text, "Resume", date_size)
         heading = f'<b>{markup(name)}</b>  <font color="#675e57" size="9.4">  /  {markup(role)}</font>'
-        if demo:
-            target = "https://x132204x-web.github.io" + demo["href"]
-            heading += (f' · <font color="#963d26" size="9.4">'
-                        f'<link href="{escape(target)}"><u>{markup(demo["label"])}</u></link></font>')
         self.paragraph(heading, size=10.6, leading=15, color=INK,
                        width=CONTENT_WIDTH - date_width - 10, gap=2)
         if right_text:
@@ -185,7 +180,10 @@ class ResumePage:
             self.canvas.setFont("Resume", 9)
             self.canvas.setFillColor(ACCENT)
             self.canvas.drawString(MARGIN, self.y - 11, "•")
-            self.paragraph(markup(text), x=MARGIN + 11, width=CONTENT_WIDTH - 11, gap=1)
+            content = markup(text) if isinstance(text, str) else (
+                f'{markup(text["before"])}<b>{markup(text["result"])}</b>{markup(text["after"])}'
+            )
+            self.paragraph(content, x=MARGIN + 11, width=CONTENT_WIDTH - 11, gap=1)
 
     def experience(self, label, records):
         self.section(self.labels[label])
@@ -198,13 +196,13 @@ class ResumePage:
     def render(self):
         data, contact = self.data, self.data["contact"]
         self.canvas.setFillColor(HEADER)
-        self.canvas.rect(0, PAGE_HEIGHT - 105, PAGE_WIDTH, 105, fill=1, stroke=0)
+        header_height = 85
+        self.canvas.rect(0, PAGE_HEIGHT - header_height, PAGE_WIDTH, header_height, fill=1, stroke=0)
         self.y = PAGE_HEIGHT - 18
         self.paragraph(
             f'<b>{markup(data["name"])}</b>  <font size="12">{markup(data["alternateName"])}</font>',
             size=23, leading=29, color=INK, gap=3,
         )
-        self.paragraph(markup(data["title"]), size=11, leading=15, color=ACCENT, bold=True, gap=5)
         portfolio = f"https://x132204x-web.github.io/{self.locale}/full/"
         self.paragraph(
             f'{markup(data["location"])}   ·   {markup(contact["phone"])}   ·   '
@@ -217,7 +215,7 @@ class ResumePage:
             f'<link href="{escape(contact["linkedin"])}">{markup(contact["linkedin"].removeprefix("https://www."))}</link>',
             size=9.2, leading=13, color=ACCENT,
         )
-        self.y = PAGE_HEIGHT - 105
+        self.y = PAGE_HEIGHT - header_height
         self.section(self.labels["education"])
         for index, item in enumerate(data["education"]):
             if index:
@@ -227,15 +225,15 @@ class ResumePage:
                 self.paragraph(markup(note), size=9.4, leading=13.2)
 
         self.experience("internship", data["internships"])
+        self.experience("activities", data["activities"])
         self.section(self.labels["projects"])
         for index, project in enumerate(data["projects"]):
             if index:
                 self.y -= 5
             heading = f'{project["name"]} · {project["category"]}'
-            self.entry(heading, project["role"], project.get("period", ""), project.get("publicUrl"), project.get("demo"))
+            self.entry(heading, project["role"], project.get("period", ""), project.get("publicUrl"))
             self.bullets(project["highlights"])
 
-        self.experience("activities", data["activities"])
         self.section(self.labels["skills"])
         for skill in data["skills"]:
             self.paragraph(

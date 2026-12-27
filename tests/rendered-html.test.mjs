@@ -83,8 +83,8 @@ test("résumés distinguish education, employment, projects and campus activitie
   for (const locale of ["zh", "en"]) {
     const html = await output(`/${locale}`);
     const sections = Array.from(html.matchAll(/<section class="resume-section" id="([^"]+)"[\s\S]*?<\/section>/g));
-    assert.deepEqual(sections.map(match => match[1]), ["education", "experience", "work", "activities", "skills"]);
-    const [education, internship, work, activities, skills] = sections.map(match => match[0]);
+    assert.deepEqual(sections.map(match => match[1]), ["education", "experience", "activities", "work", "skills"]);
+    const [education, internship, activities, work, skills] = sections.map(match => match[0]);
     const school = locale === "zh" ? "中国农业大学" : "China Agricultural University";
     assert.ok(education.indexOf(school) >= 0 && education.indexOf(school) < education.indexOf("UC San Diego"));
     assert.equal(internship.match(/<article /g).length, 1);
@@ -103,7 +103,13 @@ test("résumés distinguish education, employment, projects and campus activitie
     hasLink(work, `/${locale}/full/#campus-3d-printing`);
     assert.match(activities, /Student Assistant|学生助管/);
     assert.match(activities, /Lead Course Instructor|课程导师/);
-    assert.match(html, /求职意向 · AI 产品与商业实习|Seeking internships in AI product development and business/);
+    assert.doesNotMatch(html, /求职意向|Seeking internships|校园与社会实践/);
+    assert.match(activities, locale === "zh" ? />实践经历</ : /Campus &amp; volunteering/);
+    assert.match(work, locale === "zh" ? /FinalACE.*校园 3D 打印平台.*云品册/ : /FinalACE.*Campus 3D Printing Platform.*Cloud Catalog/);
+    assert.match(work, locale === "zh"
+      ? /<strong>50–100 人参与，约 5 人付费<\/strong>.*<strong>约 8 名用户<\/strong>/
+      : /<strong>50–100 testers and about 5 paying users<\/strong>.*<strong>about 8 users<\/strong>/);
+    assert.doesNotMatch(skills, /TypeScript|Next\.js|Basic Python|Python（基础）/);
     const homepage = await output(`/${locale}/full`);
     for (const id of ["education", "internship", "activities"]) {
       assert.ok(homepage.includes(`id="${id}"`));
@@ -153,13 +159,14 @@ test("both portfolios show projects and interests without writing or reading lin
   }
 });
 
-test("both resumes link directly to the home player, leaving the case study for design history", async () => {
+test("only the case study links to the FinalACE player, both résumés retain the product link", async () => {
   for (const locale of ["zh", "en"]) {
     const home = await output(`/${locale}/full`);
     const resume = await output(`/${locale}`);
     const detail = await output(`/${locale}/full/projects/finalace`);
-    for (const page of [resume, detail]) hasLink(page, `/${locale}/full/#finalace-demo`);
-    assert.ok(resume.includes(locale === "zh" ? "38 秒演示" : "38s demo"));
+    hasLink(detail, `/${locale}/full/#finalace-demo`);
+    hasLink(resume, "https://finalace.online");
+    assert.doesNotMatch(resume, /#finalace-demo|38 秒演示|38s demo/);
     assert.doesNotMatch(detail, /<video|fd-project-layout|fd-prose-section|fd-learning|fd-workflow/);
     assert.equal(detail.match(/<h2\b/g)?.length, 2);
     for (const [slug, file] of [["finalace", "finalace-demo"], ["cloud-catalog", "cloud-catalog"]]) {
@@ -291,7 +298,8 @@ test("portfolio prioritizes résumé access, relevant experience and skills befo
     hasLink(work, "/printing-community.png");
     assert.doesNotMatch(html, /pf-personal-notes|pf-note-row|earlier-notes/);
     const skills = work.match(/<dl class="pf-skills">[\s\S]*?<\/dl>/)[0];
-    assert.match(skills, /TypeScript/);
+    assert.match(skills, /Python/);
+    assert.doesNotMatch(skills, /TypeScript|Next\.js|Basic Python|Python（基础）/);
     assert.match(skills, /ArcGIS Pro/);
     assert.match(skills, /IELTS|雅思/);
     assert.ok(work.indexOf('class="pf-skills"') < work.indexOf('id="xinjiang"'));
@@ -321,7 +329,7 @@ test("portfolio prioritizes résumé access, relevant experience and skills befo
     hasLink(landing, "#projects");
     hasLink(landing, `/${locale}/`);
     hasLink(landing, "https://www.linkedin.com/in/ashley-xia17/");
-    assert.match(landing, locale === "en" ? /Seeking internships in AI product development and business/ : /求职意向 · AI 产品与商业实习/);
+    assert.doesNotMatch(landing, /Seeking internships|求职意向/);
     assert.doesNotMatch(landing, /FinalACE|智健启能|Zhijian/);
     assert.equal(landing.match(/class="pf-bio"/g).length, 1);
     assert.match(work, locale === "en" ? /FinalACE uses AI[^<]*generates practice questions and step-by-step explanations/ : /FinalACE 利用 AI[^<]*提炼考点[^<]*生成练习题和分步解析/);
