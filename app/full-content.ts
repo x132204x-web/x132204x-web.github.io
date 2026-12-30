@@ -24,8 +24,8 @@ export const portfolioTitle = {
 };
 
 export const personalSummary: Record<FullLocale, string> = {
-  zh: "夏诗淇的个人简历与产品作品集，涵盖 AI 健康产品实习、FinalACE 独立开发、云品册及校园 3D 打印小程序设计经历。",
-  en: "Ashley Xia’s résumé and portfolio in AI product development and geographic information science, with case studies of FinalACE and Cloud Catalog.",
+  zh: "夏诗淇，中国农业大学地理信息科学本科生。独立设计开发 FinalACE 和云品册，参与 AI 健康产品和校园 3D 打印平台的迭代。看我如何从试用反馈改进产品。",
+  en: "Ashley Xia studies GIS and builds AI products. Explore how student feedback shaped FinalACE and how she designed Cloud Catalog for small businesses.",
 };
 
 // Project facts follow the shared résumé and existing project records.
@@ -43,7 +43,7 @@ export const fullProjects: Record<FullLocale, FullProject[]> = {
       role: ["需求分析与产品定位", "需求文档与交互设计", "AI 工作流设计", "全栈开发", "用户测试与迭代"],
       progress: "第二轮内测增加了反馈入口，并调整了课程页、学习看板和 AI 助手。访客无需登录即可体验高数例题及分步解析。",
       features: ["多文件上传与管理", "按章节整理考点", "根据课件生成练习题", "查看解析，重练错题"],
-      learning: "观察用户如何复盘错题后，我将解析的清晰度列为测试重点。对复习工具而言，学生能否定位出错的步骤，直接影响下一轮练习的选择。",
+      learning: "约 5 人愿意付费，是一个早期信号。我更想知道，看完解析的学生，换一道题还会不会漏掉同一步？下一轮测试，我会把第一次出错的位置和重练时的解题过程放在一起看。",
       images: ["/finalace-upload.png", "/finalace-history/2026-12-21-course.png"],
       publicUrl: "https://finalace.online",
       decisions: [
@@ -58,13 +58,13 @@ export const fullProjects: Record<FullLocale, FullProject[]> = {
       type: "中小商家产品资料与协作工具",
       status: "项目演示",
       tone: "wheat",
-      question: "集中管理商品资料，按角色控制信息访问权限",
-      summary: "为解决商品图片、报价和规格分散在相册与表格中的问题，我独立设计并开发了云品册，让商家批量导入已有资料，邀请团队成员共同维护画册。商家可以通过微信向客户分享只读商品目录。",
+      question: "业务员和客户看同一款商品，各自应该看到什么？",
+      summary: "业务员在相册里找图，又要去表格里核对报价。我把两份资料合到一本微信画册里，团队可以共同编辑，客户打开链接就能查看商品。",
       solution: "以定制保温杯为例，业务员可在小程序中查询款式、材质、价格及印标选项。客户收到的画册仅展示对外信息，供应商资料和内部备注由团队保留。",
       role: ["需求梳理", "商品表单设计", "商品信息保存", "批量导入", "成员邀请与权限设计"],
-      progress: "演示版本涵盖商品目录、批量导入、企业入驻、成员邀请和客户只读分享。",
+      progress: "云品册尚未推广，已有约 8 名用户。下一步我想观察一次完整的报价过程，看看业务员从客户发来询价到分享画册，中途还需要几次切回相册和表格。",
       features: ["商品资料集中管理", "相册与表格批量导入", "企业成员协作", "客户只读分享"],
-      learning: "设计分享功能时，我逐项核对了商品字段的查看与编辑权限。即使是同一条商品记录，销售人员和客户需要访问的信息也不同。",
+      learning: "只读链接解决了「谁能改」，还得解决「谁能看」。客户可以看到材质和报价，供应商名称和内部备注则只对团队开放。我逐项核对了每个字段的查看和编辑权限。",
       decisions: [
         { title: "统一商品信息", body: "在同一条记录中关联图片、名称、SKU、材质、颜色和价格，便于业务员按名称或 SKU 检索。" },
         { title: "支持批量导入", body: "将相册图片与表格中的规格信息关联，方便商家复用现有商品资料。" },
@@ -85,7 +85,7 @@ export const fullProjects: Record<FullLocale, FullProject[]> = {
       role: ["Product idea and requirements", "User flows and interface design", "AI workflow", "Full-stack development", "Testing and iteration"],
       progress: "For the second beta, I added a way to send feedback and revised the course page, dashboard and AI assistant. You can now try the calculus question and read the explanation without signing in.",
       features: ["Upload course files", "Review a chapter outline", "Try questions based on the material", "Read explanations and retry missed questions"],
-      learning: "Watching people review incorrect answers changed how I evaluated the product. A useful explanation should help a student identify the missed step and decide what to practice next.",
+      learning: "About 5 people paid for FinalACE. That was an early sign of interest. My next question is whether a student who reads an explanation makes the same mistake on a new problem. I’d compare the steps in both attempts.",
       images: ["/finalace-upload.png", "/finalace-history/2026-12-21-course.png"],
       publicUrl: "https://finalace.online",
       decisions: [
@@ -100,13 +100,13 @@ export const fullProjects: Record<FullLocale, FullProject[]> = {
       type: "Product catalog and collaboration tool for small merchants",
       status: "Product demo",
       tone: "wheat",
-      question: "Managing product data and controlling what customers can see",
-      summary: "I independently designed and built a shared product catalog for merchants who manage photos and specifications across separate files. My work covered product forms, bulk imports, team invitations and read-only customer access.",
+      question: "What should a sales rep and a customer each see for the same product?",
+      summary: "Sales teams kept photos in albums and prices in spreadsheets. I brought both into a WeChat catalog that colleagues can edit together and customers can browse through a read-only link.",
       solution: "For a custom tumbler order, a sales representative can confirm the material, price and branding options in WeChat. The customer receives a read-only catalog that excludes supplier details and internal notes.",
       role: ["Product requirements", "Product forms", "Saving product records", "Bulk imports", "Team access and invitations"],
-      progress: "The demo version includes catalog management, bulk imports, business onboarding, member invitations and read-only customer sharing.",
+      progress: "About 8 people have used Cloud Catalog so far, all before I’ve done any marketing. Next I’d like to watch a sales rep handle a quote from the first inquiry to sharing the catalog, counting how often they still need to switch back to a photo album or spreadsheet.",
       features: ["Centralized product information", "Photo and spreadsheet import", "Team collaboration", "Read-only customer sharing"],
-      learning: "Designing the sharing process taught me to review permissions field by field. A sales representative needs supplier details to prepare a quote, while a customer needs specifications and pricing.",
+      learning: "Read-only access answers the question of who can edit the catalog. I also had to decide who could see each field. Customers see materials and prices. Supplier names and internal notes stay with the team.",
       decisions: [
         { title: "Product records", body: "Each record links photographs with a product name, SKU, material, color and price. Sales staff can search by name or SKU." },
         { title: "Bulk imports", body: "The import process links product photos with specifications from spreadsheets so merchants can reuse existing records." },

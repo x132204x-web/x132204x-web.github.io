@@ -366,6 +366,29 @@ test("portfolio prioritizes résumé access, relevant experience and skills befo
   }
 });
 
+test("both portfolios connect product decisions to the reported beta and catalog results", async () => {
+  for (const locale of ["zh", "en"]) {
+    const base = `/${locale}/full`;
+    const home = await output(base);
+    const resume = await output(`/${locale}`);
+    const zh = locale === "zh";
+    assert.match(home, zh ? /哪一步可以省/ : /Which steps can I remove/);
+    for (const slug of projectSlugs) {
+      const article = home.split(`data-project="${slug}"`)[1].split("</article>")[0];
+      const outcome = article.match(/class="pf-outcome"[^>]*>.*?<strong>(.*?)<\/strong>/)?.[1];
+      assert.ok(outcome && resume.includes(`<strong>${outcome}</strong>`));
+      const detail = await output(`${base}/projects/${slug}`);
+      if (slug === "finalace") {
+        assert.match(outcome, /50–100/);
+        assert.match(detail, zh ? /下一轮想验证什么/ : /What I’d test next/);
+      } else {
+        assert.match(outcome, /8/);
+        assert.match(detail, zh ? /谁能看/ : /who could see/);
+      }
+    }
+  }
+});
+
 test("FinalACE links the five dated homepages and compares course creation in both languages", async () => {
   for (const locale of ["zh", "en"]) {
     const path = `/${locale}/full/projects/finalace/`;

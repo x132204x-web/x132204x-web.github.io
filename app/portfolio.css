@@ -54,7 +54,11 @@
 #pf-title em { color: var(--color-accent); font-weight: 450; position: relative; letter-spacing: -.06em; }
 [lang="zh-CN"] .pf-landing #pf-title { font-size: clamp(2.25rem,4.85vw,4.4rem); letter-spacing: -.055em; font-weight: 600; margin-block: .45em .64em; }
 [lang="zh-CN"] #pf-title em { font-size: .76em; letter-spacing: -.045em; }
-.pf-bio { max-width: min(48ch,91%); color: var(--color-ink-2); font-size: clamp(1.08rem,1.47vw,1.3rem); line-height: 1.65; letter-spacing: -.016em; text-wrap: pretty; }
+.pf-intro .pf-focus {
+  max-width: min(40ch,91%); margin-bottom: var(--space-sm);
+  font-size: clamp(1.15rem,1.75vw,1.55rem); line-height: 1.52; letter-spacing: -.022em; text-wrap: pretty;
+}
+.pf-bio { max-width: min(48ch,91%); color: var(--color-ink-2); font-size: clamp(1rem,1.25vw,1.14rem); line-height: 1.65; letter-spacing: -.016em; text-wrap: pretty; }
 .pf-intro .pf-links { margin-top: var(--space-lg); }
 .pf-links .work-link { background: var(--color-accent); padding-inline: 1.45rem; min-height: 50px; }
 .pf-links .work-link:hover { color: var(--color-paper-2); background: var(--color-ink); }
@@ -105,6 +109,7 @@
   max-width: 50em; margin-bottom: var(--space-lg);
   font-size: clamp(1rem,1.4vw,1.2rem); line-height: 1.8; text-wrap: balance;
 }
+.pf-project-intro p:first-child { color: var(--color-accent); font-weight: 600; }
 .pf-project-intro p + p { margin-top: .45em; color: var(--color-ink-2); }
 .pf-project-grid,.pf-photo-strip { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--space-lg); }
 .pf-project { scroll-margin-top: var(--space-lg); }
@@ -144,6 +149,18 @@
 .pf-project > p + p,.pf-printing p,.pf-timeline p + p,.pf-experiment p,.pf-photo-strip p,.pf-contact p {
   color: var(--color-ink-2); max-width: 60ch; line-height: 1.67; text-wrap: pretty;
 }
+.pf-project .pf-outcome {
+  display: grid; gap: .18rem; margin-top: var(--space-sm); border-left: 2px solid var(--color-accent);
+  padding-left: var(--space-sm); font-size: var(--text-sm);
+}
+.pf-outcome strong { color: var(--color-ink); font-weight: 600; font-size: 1rem; }
+.pf-beta { max-width: 78ch; margin-top: var(--space-md); color: var(--color-ink-2); }
+.pf-beta + .ace-history { margin-top: var(--space-lg); }
+.pf-next-test {
+  max-width: 72ch; margin-top: var(--space-lg); padding-left: var(--space-md);
+  border-left: 2px solid var(--color-accent); text-wrap: pretty;
+}
+.full-detail .pf-next-test .fd-eyebrow { margin-bottom: var(--space-2xs); font-size: var(--text-sm); color: var(--color-accent); }
 .pf-project .pf-links { margin-top: var(--space-2xs); }
 .pf-project .pf-links a:first-child,.pf-link { color: var(--color-accent); }
 .pf-project .pf-links a:hover,.pf-link:hover { text-decoration: underline; }
@@ -331,6 +348,7 @@
   .pf-landing { grid-template-columns: minmax(0,1fr); gap: 3.5rem; padding-block: var(--space-lg) var(--space-xl); }
   .pf-landing #pf-title { font-size: clamp(2.8rem,13.6vw,5.4rem); margin-block: .47em .37em; }
   [lang="zh-CN"] .pf-landing #pf-title { font-size: clamp(1.8rem,9.9vw,4.2rem); }
+  .pf-intro .pf-focus { max-width: 40ch; }
   .pf-bio { max-width: 48ch; font-size: 1rem; }
   .pf-intro .pf-links { margin-top: var(--space-md); justify-content: space-between; max-width: 375px; column-gap: .5rem; }
   .pf-intro .pf-links a { gap: .28em; }

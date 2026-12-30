@@ -91,7 +91,16 @@ export function FullProjectPage({ locale, slug }: DetailProps) {
                 )}
               </div>
             </header>
+            <div className="pf-beta">
+              <p>{zh
+                ? "复习时，我常常整理完一章才发现手边没有配套的题。我借助 AI 编程工具，花 5 天做出首版。两轮内测有 50–100 人参与。有人反馈大型 PPT 解析慢，我就调整了文件解析和 AI 处理流程。"
+                : "I’d finish reviewing a chapter and have no matching questions to practice on. I built the first version in 5 days with AI coding tools. Across two beta rounds, 50–100 people tried it. When testers reported long waits for large slide decks, I revised how the app parsed files and processed them with AI."}</p>
+            </div>
             <FinalaceHistory locale={locale} />
+            <aside className="pf-next-test">
+              <p className="fd-eyebrow">{zh ? "下一轮想验证什么" : "What I’d test next"}</p>
+              <p>{project.learning}</p>
+            </aside>
             <section className="fd-materials" aria-labelledby="project-materials-title">
               <div className="fd-section-heading"><h2 id="project-materials-title">{w.materials}</h2></div>
               <div className="fd-screenshot-list">

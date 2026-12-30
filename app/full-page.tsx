@@ -68,6 +68,9 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
             <h1 id="pf-title">
               {zh ? "夏诗淇" : "Ashley"} <em lang="en">{zh ? "Ashley Xia" : "Xia"}</em>
             </h1>
+            <p className="pf-focus">{zh
+              ? "我独立开发了 AI 备考工具和商家小程序。别人第一次试用时，我会特别留意他们在哪一步停下来。"
+              : "I built an AI study tool and a catalog for small businesses. When someone tries my work for the first time, I pay attention to where they pause."}</p>
             <p className="pf-bio">{zh
               ? "中国农业大学地理信息科学专业本科生，预计 2028 年毕业。2026 年秋季赴加州大学圣迭戈分校交换学习。"
               : "I study Geographic Information Science at China Agricultural University (Class of 2028). I spent fall 2026 as an exchange student at UC San Diego."}</p>
@@ -89,16 +92,16 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
             <h2 id="pf-work-title">{zh ? "项目经历" : "Selected projects"}</h2>
           </div>
           <div className="pf-project-intro">
+            <p>{zh ? "哪一步可以省，哪一步值得留下？" : "Which steps can I remove, and which ones matter?"}</p>
             <p>{zh
-              ? "我是一个实用主义者。我使用 AI 的初衷很简单：用技术解决真正的问题，而不是做出一堆没人用的产品。"
-              : "I’m a pragmatist. I got into AI because I wanted to solve real problems, not build a bunch of products nobody uses."}</p>
-            <p>{zh
-              ? "我喜欢先走进真实场景，看清人们到底卡在哪里，再把 AI 做成小而实用的工具——能收集和整理信息，能减少重复劳动，能让使用者愿意持续用下去。"
-              : "I like to start by watching how people work and where they get stuck. Then I build small AI tools that gather and organize information, cut down on repetitive tasks, and give people a reason to keep using them."}</p>
+              ? "期末复习时，我想省下翻课件、找习题的时间，留住自己动笔解题的那几分钟。做商家画册时，我让系统批量导入商品资料，再逐项核对哪些信息可以分享给客户。"
+              : "Studying for finals, I wanted to spend less time hunting for practice questions and keep the few minutes I needed to work out an answer myself. For a merchant catalog, I automated imports, then checked each field to decide what customers should see."}</p>
           </div>
           <div className="pf-project-grid">
             {projects.map(project => {
               const isStudy = project.slug === "finalace";
+              const record = data.projects.find(item => item.slug === project.slug);
+              const outcome = record?.highlights.find(item => typeof item !== "string");
               const path = `${base}projects/${project.slug}/`;
               return (
                 <article className="pf-project" key={project.slug} id={`${project.slug}-demo`} data-project={project.slug}>
@@ -111,8 +114,16 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
                     <p>{isStudy ? (zh ? "AI 备考工具 · 38 秒演示" : "AI study tool · 38s demo") : (zh ? "商家与客户的共享商品目录 · 16 秒演示" : "Merchant catalog · 16s demo")}</p>
                     <ProjectDemo slug={project.slug} locale={locale} compact />
                   </div>
-                  <p className="project-role">{data.projects.find(item => item.slug === project.slug)?.role}</p>
+                  <p className="project-role">{record?.role}</p>
                   <p>{project.summary}</p>
+                  {outcome && (
+                    <p className="pf-outcome">
+                      <span>{isStudy
+                        ? (zh ? "5 天完成首版，两轮内测" : "First version in 5 days, two beta rounds")
+                        : (zh ? "尚未推广" : "No marketing to date")}</span>
+                      <strong>{outcome.result}</strong>
+                    </p>
+                  )}
                   <div className="pf-links">
                     <a href={isStudy ? `${path}#timeline` : path}>
                       {isStudy ? (zh ? "迭代时间线" : "Design timeline") : (zh ? "项目详情" : "Case study")} <span aria-hidden="true">→</span>
@@ -129,8 +140,8 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
                 <h3 id="printing-title">{printing.name}</h3>
                 <p className="printing-role">{zh ? "团队项目 · 微信小程序" : "Team project · WeChat mini program"}</p>
                 <p>{zh
-                  ? "我参与了校园 3D 打印小程序的需求分析和产品设计，协调开发并测试了两种下单流程。"
-                  : "I helped define requirements and design the campus 3D printing service. I coordinated development and tested two ordering processes."}</p>
+                  ? "学生选好模型后，什么时候可以直接下单？关键在于价格能否提前确定。我参与设计了两条下单流程，协调开发，并在测试时核对报价和预计打印时长。"
+                  : "When can a student order a print without waiting for a quote? It depends on whether we know the price upfront. I helped design both paths, coordinated development and tested the cost and print time estimates."}</p>
                 <h4>{zh ? "自定义模型报价" : "Custom model quotes"}</h4>
                 <p>{zh
                   ? "学生从微信导入 STL 文件后可旋转预览模型。系统根据尺寸、材料和填充率估算费用与打印时间，管理员核价后开放下单。"
@@ -163,7 +174,7 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
           <div className="pf-experiments">
             <div>
               <h3>{zh ? "技术探索" : "Technical explorations"}</h3>
-              <p>{zh ? "我通过实际开发任务评估 AI 工具，重点检查生成结果是否符合需求，并分析偏差的原因。" : "I evaluate AI tools on development tasks by checking their output against product requirements and identifying where it falls short."}</p>
+              <p>{zh ? "试用新的 AI 工具时，我会拿手头的开发任务来试。遇到偏差，我会把任务拆小，逐步检查是哪一步出了问题。" : "I try new AI tools on a task from a project I’m building. When the output misses the mark, I break the task down and check where it went wrong."}</p>
             </div>
             <div>{experiments[locale].map(item => (
               <details className="pf-experiment" key={item.id}>
@@ -194,12 +205,12 @@ export default function FullPage({ locale }: { locale: ResumeLocale }) {
             <figure id="xinjiang"><img src="/portrait-xinjiang-stage.jpg" width="1255" height="760" alt={zh ? "夏诗淇在新疆的山间" : "Ashley in the mountains of Xinjiang"} loading="lazy" /><figcaption className="pf-photo-story">
               <h3>{zh ? "自驾旅行" : "Road trips"}</h3>
               <p className="pf-photo-meta">{zh ? "新疆 · 2026 年 4 月" : "Xinjiang · April 2026"}</p>
-              <p>{zh ? "我喜欢开着车看沿途的地貌变化。第四次去新疆，我一个人从乌鲁木齐出发，沿着天山一路拍下山地、草原和湖泊。" : "I love watching the landscape change on a long drive. On my fourth trip to Xinjiang, I set out solo from Urumqi and photographed the mountains, grasslands and lakes along the Tian Shan."}</p>
+              <p>{zh ? "第四次去新疆，我一个人从乌鲁木齐出发，沿着天山开。远处的雪山像个路标。我沿途拍下山地、草原和湖泊，傍晚还看见了回家的牛羊。" : "On my fourth trip to Xinjiang, I drove solo from Urumqi along the Tian Shan. The snowy peaks in the distance were my landmarks. I stopped to photograph the mountains, grasslands and lakes and watched cattle and sheep head home at dusk."}</p>
             </figcaption></figure>
             <figure id="volunteering"><img src="/teaching-workshop.jpg" width="1400" height="933" alt={zh ? "夏令营期间，在课桌旁一起准备活动" : "Preparing activities together at summer camp"} loading="lazy" /><figcaption className="pf-volunteer-story">
               <h3>{zh ? "志愿教学" : "Volunteer teaching"}</h3>
               <p className="pf-volunteer-meta">{zh ? "种太阳公益夏令营 · 2025" : "Zhong Taiyang Volunteer Summer Camp · 2025"}</p>
-              <p>{zh ? "我喜欢和孩子们一起探索身边的世界。在夏令营里，我为乡村学生设计并讲授地理、美育和科学课程。" : "I love exploring the world through children’s eyes. At summer camp, I designed and taught geography, art and science lessons for rural students."}</p>
+              <p>{zh ? "我为乡村学生设计并讲授地理、美育和科学课程。课前聊起家乡时，有的孩子会扬起眉毛，有的会停一会儿。我慢慢学会了等一等，让他们把想法说完。" : "I designed and taught geography, art and science lessons for rural students. Before class, we talked about home. Some children lit up, others paused. I learned to wait and give them time to finish a thought."}</p>
             </figcaption></figure>
           </div>
           <div id="travel" className="pf-travel">
